@@ -9,8 +9,8 @@ SHA, time, platform, versions, env vars) is in `results/env.tsv`.
 
 Common to every run unless a row says otherwise: a local CPU machine (WSL2) calling the Gemini
 API free tier with `google-genai==3.6.1` (SDK retries off) and raw HTTP; `gemini-decision-1` on
-`POST /v1beta/decisions`, `gemini-3.5-flash-lite` on `generateContent`. Latency is client wall
-time per request (median of the timed calls, min and max) plus the `server-timing` header value.
+`POST /v1beta/decisions`, `gemini-3.5-flash-lite` on `generateContent`. Per-call latency (E12 check) is
+client wall time per request plus the `server-timing` header value.
 Probes from Phase 1 are in `results/probe/` (raw API responses, no tables yet).
 
 ## E1. QUESTION THIS EXPERIMENT ANSWERS

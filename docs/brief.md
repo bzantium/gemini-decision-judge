@@ -1,11 +1,9 @@
 # Brief
 
-- **Topic:** Is Gemini Decision 1 (the Decisions API, released 2026-11-11) a calibrated, cheap
-  pairwise judge or pairwise reward signal? Measured on public human preference labels against a
-  prompted Gemini 3.5 Flash-Lite judge: calibration, accuracy, order swap, whether answers stay
-  the same when a question is asked alone or with many others (and across repeat calls), what
-  happens when several pairs are packed into one request, and latency, cost per verdict and pairs
-  per day on a free key.
+- **Topic:** Can you trust Gemini Decision 1's probabilities (the Decisions API, released
+  2026-11-11) as a pairwise judge, and is it a better deal than prompting Gemini 3.5 Flash-Lite?
+  Measured on public human preference labels: calibration and accuracy, order swap, whether an
+  answer stays the same beside other questions, and cost per verdict on a free key.
 - **Environment:** a free-tier Gemini API key (public models only, `GEMINI_API_KEY`), the public
   `google-genai` 3.6.1 SDK from PyPI, a local CPU WSL machine for analysis. No accelerator needed.
   Free tier only: anything billable stops the run and asks. Google may use free-tier prompts, so
@@ -14,17 +12,12 @@
   (RLAIF, pairwise reward models, DPO-style preference labeling). They know preference data,
   position bias and why judges must be calibrated; they know the Gemini API in outline but have
   not used the Decisions API.
-- **Promise:** On 1,920 HelpSteer3 preference pairs and 1,253 MT-Bench expert-judged items,
-  Gemini Decision 1's probabilities are (or are not) calibrated as a pairwise judge (Brier and ECE
-  X against a prompted Flash-Lite judge's Y, paired on 993 and 400 of them, on HelpSteer3's
-  consensus-filtered labels and on MT-Bench's individual expert votes), its verdict flips with response order Z% of the time, a
-  question's answer is bitwise the same alone, beside 999 other questions and on a repeat call, and
-  one verdict with its probability costs N times less than Flash-Lite's (list prices put the bound
-  near 3x, against the vendor's "nearly 5x") with M pairs a day on a free key, so you can (or
-  cannot) use it as a free-tier pairwise judge or pairwise reward signal, and here is where it
-  breaks.
-- **Main question:** Can a model that answers with probabilities instead of text replace a
-  prompted pairwise LLM judge, and are those probabilities worth trusting as a pairwise reward?
+- **Promise:** On 1,000 HelpSteer3 preference pairs, Gemini Decision 1's probabilities are (or
+  are not) better calibrated than a prompted Flash-Lite judge's, flip with response order less (or
+  more) often, stay bitwise the same beside 999 other questions, and cost N times less per verdict
+  with M pairs a day on a free key, so it is (or is not) the better deal as a pairwise judge.
+- **Main question:** Can you trust Decision 1's probabilities as a pairwise judge, and is it a
+  better deal than prompting Flash-Lite?
 - **Prior work:**
   - Google blog, "Gemini Decisions API: Fast, calibrated multimodal decisions" (2026-11-11),
     https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/ :
@@ -53,12 +46,11 @@
     3.6 Flash and Gemini 3.5 Flash-Lite on, `temperature`, `top_p` and `top_k` are deprecated and
     ignored; 3.5 Flash-Lite's default `thinking_level` is `minimal`.
 - **What this post adds:** an independent calibration measurement of Decision 1 on public human
-  labels with named metrics (Brier, log loss, ECE, AUROC, reliability diagram, and the same after a
-  Platt fit), the first look at it as a pairwise judge or pairwise reward against the cheaper-model
-  baseline Google names, a direct test of the "independent questions" and repeat-call determinism
-  claims (up to 999 companion questions), what packing several pairs into one shared input does
-  (the only way to judge many pairs per request), and latency, cost per verdict and pairs per day
-  on a free key measured from a client, with usage tokens recorded per call.
+  labels with named metrics (Brier, ECE, reliability diagram), the first look at it as a pairwise
+  judge against the cheaper-model baseline Google names, a direct test of the "independent
+  questions" claim (up to 999 companion questions) and of repeat-call determinism (not stated by
+  the vendor), and cost per verdict and
+  pairs per day on a free key from measured usage tokens.
 - **Probe results** (2026-12-02 UTC, 18 calls, all in `results/probe/`, scripts
   `probe.py`, `probe_judge_conf.py` and `probe_big_request.py`, call logs `probe_log.json`,
   `probe_judge_conf_log.json` and `p11_big_log.json`):
@@ -104,72 +96,59 @@
     comes from verbalized probability and from sampling (k samples of its default setting), not
     logprobs; (2) "batched with other questions" can only mean other questions on the same
     input, so the independence test uses same-input companions, and judging many pairs per
-    request is a separate experiment (packing pairs into one input, E6); (3) the cost claim is
+    request would be a separate experiment (packing pairs into one input, parked in round 3); (3) the cost claim is
     tested per verdict from measured usage, because question tokens are billed and the probe
     pair gives about 2.6x, not 5x (544 tokens at $0.10/M vs 471 in + 1 out at $0.30/M and
-    $2.50/M); (4) latency is reported client side and from the `server-timing` header, since
-    this machine is far from the US region the vendor numbers come from; (5) the 999-companion
+    $2.50/M); (4) latency is recorded client side and from the `server-timing` header, since
+    this machine is far from the US region the vendor numbers come from (round 3: per-call
+    latency is a repo check only); (5) the 999-companion
     case stays as planned, since one such request is accepted on the free tier.
-- **Narrative style:** Comparison as the spine (the same judging task done two ways on the same
-  pairs: a model that returns probabilities vs a prompted generating judge), with one explainer
-  section borrowed up front for how a Decisions request is shaped, because the reader leaves with
-  a decision (when to use Decision 1 as a pairwise judge or reward and when not), and the request shape
-  (one input, many typed questions, one prefill, probabilities out) explains why independence,
-  determinism and per-question billing behave as measured.
-- **Hypotheses:** (all probabilities clipped to [0.01, 0.99]; paired bootstrap 95% CIs over pairs)
+- **Narrative style:** Comparison (the same judging task done two ways on the same pairs: a model
+  that returns probabilities vs a prompted generating judge), because the reader leaves with a
+  decision: whether to hand pairwise verdicts to Decision 1. Each section answers the question the
+  one before raises: are the numbers honest; are they about the content or the position; are they
+  about this pair or about what else is in the request (which says whether several questions
+  about one pair can share a request); then what that costs. How a Decisions request is shaped is explained where it is first needed (one
+  paragraph in section 1, the shared input and billed questions in section 4), not as its own
+  section.
+- **Hypotheses:** (all probabilities clipped to [0.01, 0.99]; paired bootstrap 95% CIs over pairs;
+  renumbered in round 3, old H7 is H5; old H5 packing parked, H6 latency dropped, H8 replication now
+  the E4 check in `docs/checks.md`)
   - H1 (calibration): Decision 1's `choice` probability that A is better, averaged over both
-    orders, has ECE (15 equal-width bins) at most 0.05 against the HelpSteer3 majority label on
-    non-tie pairs (consensus-filtered labels), and a lower Brier score than the Flash-Lite judge's
-    best confidence (verbalized or sampled) on the same pairs. False if the bootstrap 95% CI of
-    Decision 1's ECE lies above 0.05, or the CI of the Brier difference (D1 minus FL) lies above 0;
-    inconclusive on the second part if that CI contains 0.
+    orders, has ECE (15 equal-width bins) at most 0.05 against the HelpSteer3 majority label
+    (consensus-filtered), and a lower Brier score than the Flash-Lite judge's verbalized
+    probability on the same pairs. False if the bootstrap 95% CI of Decision 1's ECE lies above
+    0.05, or the CI of the Brier difference (D1 minus FL) lies above 0; inconclusive on the second
+    part if that CI contains 0.
   - H2 (accuracy): Decision 1's agreement with the human majority is within 3 points of the
     Flash-Lite judge's (both order-averaged), tested as an equivalence (TOST style). Supported if
     the paired-bootstrap 95% CI of the difference lies inside [-3, +3] points; false if it lies
-    entirely outside; inconclusive otherwise (possible on 993 pairs).
+    entirely outside; inconclusive otherwise.
   - H3 (order): Decision 1's verdict flips on order swap less often than Flash-Lite's. False if
     its flip rate is equal or higher (paired test on the same pairs). Flash-Lite's flip rate is read
-    against its own repeat-disagreement rate (E8), the noise floor of a sampled judge.
+    against its own repeat-disagreement rate (E8 check).
   - H4 (independence and determinism): a question's answer is bitwise identical whether asked
-    alone, with 9, 99 or 999 unrelated questions, or with 99 related or contradicting ones,
-    whatever the question keys and order, and on repeat calls at least 12 hours apart. False if any of the 100
-    test items (30 for the 999-question case) differs at all while the back-to-back repeat of the
-    alone request is bitwise identical; if that repeat itself differs, companion effects are
-    judged against it as the noise floor.
-  - H5 (packing): packing K pairs into one shared input and asking one question per pair changes
-    answers: at K=5 or more, the mean absolute change in P(A) against K=1 in the same packed
-    format and wording is above 0.02 and accuracy drops. False if the change is at most 0.02 and
-    the paired-bootstrap CI of the accuracy difference contains 0.
-  - H6 (latency): server-side latency at inputs up to 16K tokens is within 20% from 1 to 100
-    questions, as claimed. False if the bootstrap CI of the 100-question / 1-question
-    `server-timing` median ratio lies above 1.2 at any input size.
-  - H7 (cost): one Decision 1 verdict with its probability (`choice` question alone) is at least
-    2.5x cheaper than one Flash-Lite verdict with its probability at `thinking_level=MINIMAL`, at
-    paid-tier list prices from measured usage tokens (output and thought tokens included). List
-    prices bound the ratio near 3x for equal input tokens, so the vendor's "nearly 5x" is framed
-    against that bound. False if the median per-pair ratio is below 2.5. Reported per call (one
-    order) and per order-averaged pair (two calls); the E1 request (choice plus score) and the
-    thinking Flash-Lite judge (E9) as separate lines.
-  - H8 (replication): Decision 1's advantage on the metrics H1 and H3 predict a gap on (Brier, ECE,
-    flip rate) does not reverse on a second dataset (MT-Bench expert judgments) or in a HelpSteer3
-    domain. "Reverses" means the paired-bootstrap CI of the difference excludes 0 in Flash-Lite's
-    favour. False if it reverses on MT-Bench or in two or more of the four domains. Accuracy is not
-    part of H8.
+    alone, with 99 unrelated or 99 related questions, or with 999 unrelated ones, and on a repeat
+    call at least 12 hours later. False if any of the 100 test items (30 for the 999-question case)
+    differs at all while the back-to-back repeat of the alone request is bitwise identical; if that
+    repeat itself differs, companion effects are judged against it as the noise floor.
+  - H5 (cost): one Decision 1 verdict with its probability is at least 2.5x cheaper than one
+    Flash-Lite verdict with its probability at `thinking_level=MINIMAL`, at paid-tier list prices
+    from measured usage tokens (output and thought tokens included). List prices bound the ratio
+    near 3x for equal input tokens, so the vendor's "nearly 5x" is framed against that bound.
+    False if the median per-pair ratio is below 2.5. Reported per call and per order-averaged pair.
 - **Structure:**
 
-  | part | section | job | words |
+  | # | section | its one point (and the question it hands to the next section) | words |
   |---|---|---|---:|
-  | question | A judge that never writes a token | hook: a model that answers with probabilities; can it judge a pair, and can you trust its numbers as a pairwise reward? what I ran; TL;DR | 300 |
-  | shared model (explainer) | One input, many questions, one pass | how a Decisions request is shaped; probabilities per option; what that predicts (independence, determinism, billed questions); why the baseline has no logprobs and ignores temperature | 450 |
-  | setup | About 3,000 pairs people already judged | HelpSteer3 (four domains, consensus-filtered labels) and MT-Bench expert votes; the question wording; the Flash-Lite judge; metrics (Brier first, then ECE, AUROC); free tier only | 350 |
-  | difference 1 (core) | Agreement and calibration | accuracy vs humans next to a longer-wins baseline and the MT-Bench human ceiling, Brier/log loss/ECE/AUROC single-order and order-averaged, reliability diagram (main figure), after a Platt fit, per domain, MT-Bench replication next to Zheng et al.'s GPT-4 numbers, wording sensitivity | 750 |
-  | difference 2 | Swap the responses | flip rate, P(A) shift, both judges; Flash-Lite against its own repeat noise | 400 |
-  | difference 3 | Alone, beside 999 others, and again tomorrow | independence and repeat determinism (bitwise, against a back-to-back noise floor), then packing several pairs into one input | 450 |
-  | difference 4 | What a verdict costs in time, tokens and quota | latency vs questions and input size (client and server), cost per verdict from usage, pairs per day on a free key | 400 |
-  | decision guide | When to hand the verdict to Decision 1 | if your judge does X, expect Y; pairwise only; where it breaks | 300 |
-  | ending | What's left, code link, further reading | | 200 |
+  | 1 | A judge that answers in probabilities | Decision 1 returns a probability per option instead of text; one paragraph on the request; what I ran (1,000 HelpSteer3 pairs, both judges, both orders); TL;DR. Hands on: are those probabilities honest? | 400 |
+  | 2 | Are the probabilities honest? | Brier, ECE and the reliability diagram (main figure) for both judges, accuracy next to them and the longer-wins baseline in one sentence; labels are consensus-filtered. Hands on: honest about the content, or about which response came first? | 650 |
+  | 3 | Swap the responses | flip rate of each judge on the same pairs. Hands on: is the answer about this pair, or about what else is in the request? | 400 |
+  | 4 | Alone or beside 999 others | one input with many questions; the answer is bitwise the same alone, beside 99 related questions on the same pair, and 12 hours later; 99 and 999 unrelated fillers test the vendor's "independent questions" claim. Hands on: so several criteria about one pair can share a request (packing many pairs into one input was not tested, one limitation sentence); what does a verdict cost? | 450 |
+  | 5 | What a verdict costs | $ per verdict from usage tokens (questions are billed) and pairs per day on a free key, for both judges | 400 |
+  | 6 | When to hand the verdict to Decision 1 | the decision in one table, where it breaks, then the "How it was measured" note: two or three sentences in total, at most one per check (FL's repeat noise, sampled confidence, MT-Bench expert votes, single-order and Platt-fit numbers), linking `docs/checks.md` in the repo | 400 |
 
-- **One post or a series:** one post (about 3,600 prose words).
+- **One post or a series:** one post (about 2,700 prose words).
 - **Title candidates:**
   1. "A Judge That Never Writes a Token: Gemini Decision 1 on Human Preference Pairs" (recommended)
   2. "Is Gemini Decision 1 a Calibrated Pairwise Judge?"
@@ -180,23 +159,21 @@
   the title): "one pass, probabilities out". Picture ideas: (a) a single input block fanning out
   into many short probability bars; (b) a reliability diagram's diagonal with points hugging or
   leaving it; (c) a mirrored A/B pair with a swap arrow and two bars that should match; (d) a
-  balance scale with probability weights; (e) a token stream next to a single bar; (f) a
-  stopwatch over a fan of questions. Draw (a), (b), (c).
+  balance scale with probability weights; (e) a token stream next to a single bar. Draw (a), (b), (c).
 - **Out of scope:** training a policy with Decision 1 as the reward (an RL run); pointwise
-  scoring of single responses as a reward model or best-of-n reranker would (parked in
-  `docs/notes.md`); MT-Bench tie and split items (parked); multimodal judging; paid tiers and any
-  spend; judges from other vendors (Zheng et al.'s GPT-4 agreement is cited, not re-run); prompt
-  optimization of the question wording beyond one fixed wording and two paraphrases; RewardBench
-  2's best-of-4 format (parked); stronger Gemini models as judges; latency at 1,000 questions per
-  request (the 999-companion case is tested for independence only).
+  scoring of single responses (parked in `docs/notes.md`); packing several pairs into one input
+  (parked); MT-Bench tie and split items (parked); RewardBench 2's best-of-4 format (parked);
+  Flash-Lite with more thinking (one limitation sentence: MINIMAL is its default); question
+  wording sensitivity (one fixed wording); latency (per-call latency in `docs/checks.md` only);
+  per-domain results; multimodal judging; paid tiers and any spend; judges from other vendors and
+  stronger Gemini models.
 - **Companion repo:** `gemini-decision-judge` (working name, local only, no remote until Gate A).
 - **Published:** not yet; **Announced:** not yet
 
 ## Gate A
 
 - **Approved:** pending
-- **Compute cap (proposed):** free tier only, USD 0; at most 12,500 Decision 1 requests and 28M
-  input tokens, at most 7,500 Flash-Lite requests and 12M tokens (8,020 and 5,386 requests, about
-  18.5M and 8.5M tokens planned, caps 39-56% above plan), over at most 7 calendar days. Anything
-  billable, or a free-tier limit that forces more days, stops and asks. Details in
-  `docs/plan.md`.
+- **Compute cap (proposed):** free tier only, USD 0; at most 5,000 Decision 1 requests and 12.5M
+  input tokens, at most 5,000 Flash-Lite requests and 7M tokens (3,230 and 3,300 requests, about
+  8.2M and 4.8M tokens planned, about 50% margin), over at most 7 calendar days. Anything billable,
+  or a free-tier limit that forces more days, stops and asks. Details in `docs/plan.md`.
