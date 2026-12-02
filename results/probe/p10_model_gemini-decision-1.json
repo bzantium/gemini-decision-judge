@@ -1,0 +1,15 @@
+{
+  "probe": "p10_model_gemini-decision-1",
+  "model": {
+    "name": "models/gemini-decision-1",
+    "display_name": "Gemini Decision 1",
+    "description": "Gemini Decision 1",
+    "version": "gemini-decision-1",
+    "tuned_model_info": {},
+    "input_token_limit": 262144,
+    "output_token_limit": 1,
+    "supported_actions": [
+      "createDecision"
+    ]
+  }
+}

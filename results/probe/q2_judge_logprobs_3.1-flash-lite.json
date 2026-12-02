@@ -1,0 +1,16 @@
+{
+  "probe": "q2_judge_logprobs_3.1-flash-lite",
+  "model": "gemini-3.1-flash-lite",
+  "config": {
+    "max_output_tokens": 256,
+    "temperature": 0.0,
+    "response_logprobs": true,
+    "logprobs": 5,
+    "thinking_config": {
+      "thinking_level": "MINIMAL"
+    }
+  },
+  "status": 400,
+  "latency_ms": 480.92378600267693,
+  "error": "ClientError(\"400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Logprobs is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}\")"
+}

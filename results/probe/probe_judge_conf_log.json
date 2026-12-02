@@ -1,0 +1,20 @@
+{
+  "n_calls": 3,
+  "calls": [
+    {
+      "probe": "q1_judge_logprobs_2.5-flash-lite",
+      "status": 404,
+      "ms": 241.9
+    },
+    {
+      "probe": "q2_judge_logprobs_3.1-flash-lite",
+      "status": 400,
+      "ms": 480.9
+    },
+    {
+      "probe": "q3_judge_verbalized_3.5-flash-lite",
+      "status": 200,
+      "ms": 450.5
+    }
+  ]
+}
