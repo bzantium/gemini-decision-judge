@@ -1,0 +1,12 @@
+2026-12-02T23:54:46Z == E1
+2026-12-02T23:54:47Z E1 (gemini-decision-1): 5 tasks, 0 done, 5 to go; cap so far 9 requests, 61,000 tokens
+2026-12-02T23:55:05Z E1: 5/5 sent this run (5 ok, 0 gave up); cap 14 req, 70,256 tok
+2026-12-02T23:55:05Z E1 finished: {'ok': 5, 'failed': 0, 'todo': 5}
+2026-12-02T23:55:05Z == E4_d1
+2026-12-02T23:55:06Z E4_d1 (gemini-decision-1): 5 tasks, 0 done, 5 to go; cap so far 14 requests, 70,256 tokens
+2026-12-02T23:55:12Z E4_d1: 5/5 sent this run (5 ok, 0 gave up); cap 19 req, 74,588 tok
+2026-12-02T23:55:12Z E4_d1 finished: {'ok': 5, 'failed': 0, 'todo': 5}
+2026-12-02T23:55:13Z == E5
+2026-12-02T23:55:13Z E5 (gemini-decision-1): 6 tasks, 0 done, 6 to go; cap so far 19 requests, 74,588 tokens
+2026-12-02T23:57:10Z E5: 6/6 sent this run (6 ok, 0 gave up); cap 25 req, 144,826 tok
+2026-12-02T23:57:10Z E5 finished: {'ok': 6, 'failed': 0, 'todo': 6}

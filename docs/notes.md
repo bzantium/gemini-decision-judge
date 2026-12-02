@@ -20,6 +20,47 @@ are noise.
     `4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769`, 3,355 judgments.
   - RewardBench 2 (https://huggingface.co/datasets/allenai/reward-bench-2, ODC-BY): README only.
 
+## Run harness (Phase 2, round 4)
+
+- `bench/run.py --tag <tag> --exp <E1|E2|E5|E8|E3|E4_d1|E4_fl> [--smoke]`, chained by
+  `scripts/run_all.sh` (D1: E1, E4_d1, E5; FL: E2, E8, E4_fl, E3; the two chains in parallel),
+  started detached by `scripts/launch.sh`, watched with `scripts/status.sh <tag>`. A `STOP` file
+  in the run folder stops every runner before its next request.
+- One JSON line per request (successes and failures) in `results/raw/<tag>/<exp>.jsonl`; resume
+  skips request ids with an `ok` record. Provenance per process in `<exp>.meta.jsonl`.
+- Cap counter: every record of a model in every run folder plus the probes (D1 9 requests, FL 7),
+  checked before each request; a 429 counts as a request with 0 tokens, a 5xx/timeout with its
+  estimated tokens.
+- D1 pacing: 180 RPM (burst 5) and a 40k TPM bucket that starts empty and may go negative; tokens
+  estimated from characters plus about 40 + text/4 per question, corrected per (domain,
+  condition) from `usage.total_input_tokens`. Short inputs carry a fixed overhead of a few hundred
+  tokens (727 characters billed 714 tokens), so the first estimate of a new key is low until
+  corrected.
+- FL pacing: 10 RPM until a 429 says otherwise; per-minute limits set the rate to 80% of the
+  quota value, a per-day limit makes the runner count its requests since midnight Pacific and
+  sleep to the reset; every limit seen is appended to `results/raw/<tag>/fl_limits.jsonl`. A
+  daily limit under 286 (E2's 2,000 requests in 7 days) writes `STOP`.
+- Stop signs (write `STOP`): HTTP 402; 401/403 or other unexpected 4xx; a 429 whose quota id is
+  not a free-tier quota, or a quota value of 0. An ordinary free-tier 429 says "check your plan
+  and billing details", so that phrase alone is not treated as a sign.
+- FL request: `response_mime_type=application/json` with a JSON schema (`better` enum A/B, `p_a`
+  integer 0-100), `thinking_level=MINIMAL`, `max_output_tokens=1024` as a runaway bound; no
+  sampling parameters.
+- MTB rendering: turn-1 items as HS3 (first user turn, then each model's answer); turn-2 items
+  put the first user turn in the conversation and each model's first answer, the second user turn
+  and its second answer in its response block, so both judges see the same three-part input.
+- E1 sends the 100 E5 pairs first, so E5's 12 h gate (from E1's last first-order call on those
+  pairs) starts early; E4_d1 runs in the gap. E1/E2 cannot interleave by day as the plan hoped:
+  D1 finishes E1 in about 80 minutes while FL is paced by its daily limit.
+- Flash-Lite responses carry `x-gemini-service-tier: standard`, as the 2026-12-02 probes on this
+  free key did; it names the processing tier (standard, flex, priority), not a billing tier. D1
+  responses have no such header.
+
+### Flash-Lite free-tier limits observed
+
+- Smoke (2026-12-02 23:54-23:57 UTC, 20 requests at 10 RPM): no 429, so no limit seen yet.
+- Full run: see `results/raw/free-2026-12-03/fl_limits.jsonl` (filled on the first 429).
+
 ## Parked threads
 
 ### Other Gate 0 candidates (2026-12-03, `~/project/ideas/post-2026-12-03.md`)

@@ -1,0 +1,16 @@
+2026-12-02T23:54:46Z == E2
+2026-12-02T23:54:47Z E2 (gemini-3.5-flash-lite): 5 tasks, 0 done, 5 to go; cap so far 7 requests, 3,000 tokens
+2026-12-02T23:55:21Z E2: 5/5 sent this run (5 ok, 0 gave up); cap 12 req, 12,207 tok
+2026-12-02T23:55:21Z E2 finished: {'ok': 5, 'failed': 0, 'todo': 5}
+2026-12-02T23:55:21Z == E8
+2026-12-02T23:55:22Z E8 (gemini-3.5-flash-lite): 5 tasks, 0 done, 5 to go; cap so far 12 requests, 12,207 tokens
+2026-12-02T23:55:56Z E8: 5/5 sent this run (5 ok, 0 gave up); cap 17 req, 20,293 tok
+2026-12-02T23:55:56Z E8 finished: {'ok': 5, 'failed': 0, 'todo': 5}
+2026-12-02T23:55:56Z == E4_fl
+2026-12-02T23:55:57Z E4_fl (gemini-3.5-flash-lite): 5 tasks, 0 done, 5 to go; cap so far 17 requests, 20,293 tokens
+2026-12-02T23:56:31Z E4_fl: 5/5 sent this run (5 ok, 0 gave up); cap 22 req, 24,571 tok
+2026-12-02T23:56:31Z E4_fl finished: {'ok': 5, 'failed': 0, 'todo': 5}
+2026-12-02T23:56:31Z == E3
+2026-12-02T23:56:31Z E3 (gemini-3.5-flash-lite): 5 tasks, 0 done, 5 to go; cap so far 22 requests, 24,571 tokens
+2026-12-02T23:57:06Z E3: 5/5 sent this run (5 ok, 0 gave up); cap 27 req, 32,670 tok
+2026-12-02T23:57:06Z E3 finished: {'ok': 5, 'failed': 0, 'todo': 5}
