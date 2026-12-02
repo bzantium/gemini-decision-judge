@@ -11,3 +11,6 @@ results/raw/**/hlo/
 *.env
 
 .cache/
+
+# Process ids of a running launch
+results/raw/**/logs/*.pid
