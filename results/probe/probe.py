@@ -177,7 +177,9 @@ def main() -> None:
                     "B if Response B is better.\n\n")
 
     def judge(name: str, text: str, logprobs: bool, thinking: str | None) -> dict:
-        cfg = {"max_output_tokens": 256, "temperature": 0.0}
+        # The 2026-12-02 run also sent "temperature": 0.0 (see each record's config). 3.5 Flash-Lite
+        # ignores temperature/top_p/top_k (Gemini 3.6 release notes), so no sampling parameter is set.
+        cfg = {"max_output_tokens": 256}
         if logprobs:
             cfg.update(response_logprobs=True, logprobs=5)
         if thinking:

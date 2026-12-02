@@ -1,0 +1,52 @@
+{
+  "probe": "p11_big_999",
+  "time_utc": "2026-12-02T23:13:49.958727+00:00",
+  "model": "gemini-decision-1",
+  "transport": "google-genai SDK",
+  "google-genai": "3.6.1",
+  "n_fillers": 999,
+  "n_questions": 1000,
+  "input_chars": 1807,
+  "filler_template": "Does Response {A|B} contain at least {k+1} sentences?",
+  "accepted": true,
+  "status": 200,
+  "latency_ms": 1609.6853710041614,
+  "headers": {
+    "content-type": "application/json",
+    "vary": "Origin, X-Origin, Referer",
+    "content-encoding": "gzip",
+    "date": "Wed, 02 Dec 2026 23:13:54 GMT",
+    "server": "scaffolding on HTTPServer2",
+    "x-xss-protection": "0",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "server-timing": "gfet4t7; dur=1267",
+    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "transfer-encoding": "chunked"
+  },
+  "usage": {
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 51385
+      }
+    ],
+    "total_input_tokens": 51385,
+    "total_output_tokens": 0,
+    "total_tokens": 51385
+  },
+  "n_answers": 1000,
+  "pref_choice": {
+    "choice": "A",
+    "confidence": 0.8590990473333733,
+    "probabilities": {
+      "A": 0.8590990473333733,
+      "B": 0.14090095266662678
+    },
+    "type": "choice"
+  },
+  "p3_pref_choice_alone": {
+    "A": 0.8590990473333733,
+    "B": 0.14090095266662678
+  }
+}

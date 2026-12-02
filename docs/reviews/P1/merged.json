@@ -1,0 +1,294 @@
+{
+  "gaps": [
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "The promise line 'bitwise the same alone, beside 999 other questions' and E5(f) / E7's 1,000-question cells assume a 1,000-question request can run on the free tier.",
+      "evidence": "[promise] results/probe/p5_decision_100_questions.json: 100 questions on the 1.8k-char pair billed 5,485 input tokens vs 544 for one (p3), i.e. about 50 tokens per question even for the ~10-word filler 'Does Response A contain at least k sentences?' (probe.py lines 146-149). 1,000 questions is therefore about 50k tokens before the input; the brief and plan give the Decision 1 free-tier limit as 50,000 TPM and the run rule sets a 40k TPM client bucket. E5(f) (30 pairs + 999 fillers, ~51k) and every E7 1,000-question cell (16k input + ~50k) are single requests at or above the per-minute token limit, so they will likely 429 or be blocked by the harness's own bucket; the post's headline and section title 'Alone, beside 999 others' would then have no result. | [feasibility] Probe usage: 544 input tokens for pref_choice alone vs 5,485 with 99 short noul fillers on the same input (results/probe/p3, p5), so about 50 tokens per filler question. 1,000 questions is therefore about 50k tokens before the input; E7's 16k-token input x 1,000 questions is about 66k. The free-tier Decision 1 limit is 50,000 TPM (aistudio.google.com/docs/rate-limits), and plan.md's bucket is 40k TPM, which can never admit such a request. The docs do not say whether a single request above TPM is rejected or just throttled (rate-limits page only says 'exceeding any of them will trigger a rate limit error'). The same applies to the tail of E6 K=20 groups (mean HS3 pair is about 1,470 tokens, so 20 pairs is about 30k on average and longer groups pass 40k).",
+      "action": "[promise] Before Gate A, send one 1,000-question request (cheapest input) to see whether it is accepted under 50k TPM, or size the case to fit: measure per-question token overhead, use the shortest question shape, and if 999 cannot fit, state the largest N that fits on the free tier and retitle the claim and section to that N (and note 1,000 needs a paid tier). Drop E7's 1,000-question column or restrict it to inputs that fit. | [feasibility] Before Gate A, run one probe of the largest E5(f)/E7 request (counts against the cap) to see if a >50k-token request is accepted on the free tier. If not: shorten filler questions to the minimum and drop E7's 1,000-question row at 4k/16k inputs (or cap E7 at 128/1k input for 1,000 q), and make E6 groups token-capped. Either way, let the bucket admit one oversized request after a full idle minute instead of deadlocking, and log the 429 if it fails.",
+      "cost": "[promise] 1-3 Decision 1 calls; plan/brief text edits | [feasibility] 1-2 D1 requests; plan edits",
+      "lens": "promise,feasibility",
+      "idx": 0
+    },
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "FL baseline runs 'at temperature 0' (E2), E3 samples 'at the model's default temperature (1.0)', E8 tests whether FL is 'repeatable at temperature 0', and E9 tests 'FL with its default thinking' against MINIMAL.",
+      "evidence": "[method] https://aistudio.google.com/docs/whats-new-gemini-3.6 (section '1. Sampling parameter deprecation'): starting with Gemini 3.6 Flash and Gemini 3.5 Flash-Lite, 'temperature, top_p, and top_k are deprecated and ignored'. Its model table gives 3.5 Flash-Lite's default thinking_level as minimal. So E2 (temperature 0) and E3 (temperature 1.0) send the same sampling settings and differ only in the number of samples. E8 cannot test 'at temperature 0'. E9's 'default thinking' is the same MINIMAL setting E2 uses (probe.py:180 and probe_judge_conf.py:49 send temperature 0.0, which the API ignores). The 'is MINIMAL a strawman' control does nothing as written. | [feasibility] aistudio.google.com/docs/thinking, 'Controlling thinking' table: 'gemini-3.5-flash-lite | On (minimal) | minimal, low, medium, high'; docs/whats-new-gemini-3.6 lists minimal as the 3.5 Flash-Lite default. Default thinking is MINIMAL, so E9 as written repeats E2.",
+      "action": "[method] Drop temperature from all FL configs and describe E2 as 'default sampling (temperature not settable), MINIMAL thinking'. Recast E3 as k samples of the E2 setting, which can reuse E2/E8 calls. Recast E8 as plain repeatability of FL at its only setting, and use it as E2's noise floor. Rerun E9 at thinking_level medium (and high if the budget allows) so it compares a real reasoning setting. Fix the brief, plan and post text that say 'temperature 0'. | [feasibility] Redefine E9 as thinking_level=high (or low and high if budget allows), raise max_output_tokens (the probes use 256, results/probe/probe.py:180) so thought tokens cannot truncate the JSON verdict, and record thought tokens. Fix the plan's wording ('default thinking').",
+      "cost": "[method] no extra calls; E9 stays at FL 400 (medium thinking adds output tokens but not requests). Text edits to brief.md and plan.md. | [feasibility] none extra (same 400 FL calls); more FL output tokens, still free tier",
+      "lens": "method,feasibility",
+      "idx": 1
+    },
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "Calibration is measured 'against public human labels', with a soft label = 'share of individual annotators preferring A', and E11 gives a human agreement ceiling from 'HS3 individual annotator preferences, leave-one-out agreement with the majority'.",
+      "evidence": "Computed from .cache/data/helpsteer3/preference_validation.jsonl.gz (sha256 in docs/notes.md). On the 1,920 non-tie pairs, the annotator share preferring A is 0.0 on 975 pairs and 1.0 on 945. No pair has annotators who disagree on direction. The dataset README (line 466) says 'We release only the three annotations that agree with one another the most', and line 467 says disagreeing data was filtered out. So the soft label equals the hard label, 'P(A) vs annotator share' carries no information, and E11's HS3 leave-one-out ceiling is 100% by construction. H1's ECE is measured only on consensus-filtered pairs, where a judge that matches the spread of natural human preference would look underconfident. This matters for the 'reward signal' reading in the promise.",
+      "action": "Drop the HS3 soft label and the HS3 part of E11. Take the human ceiling and the per-annotator calibration from MT-Bench items with 2 or more judges (961 of the 1,814 items). State in the setup and in H1 that HS3 calibration is measured against consensus-filtered labels. Consider an MTB per-judgment ECE (each human vote as a label) next to the majority-label ECE.",
+      "cost": "0 API calls; analysis code and text.",
+      "lens": "method",
+      "idx": 2
+    },
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "H2: D1 accuracy is 'within 3 points' of FL; 'False if the paired-bootstrap 95% CI of the difference excludes [-3, +3] points.'",
+      "evidence": "docs/brief.md H2 and docs/plan.md E2. E2 has 993 pairs (stratified). The SE of a paired accuracy difference is about sqrt(discordant share / n). At a plausible 20% discordance that is sqrt(0.2/993) = 1.4 points, so the 95% CI half-width is about 2.8 points. A CI that fits inside [-3, +3] then needs a point difference near 0, so equivalence can hardly be confirmed. The falsification rule is also ambiguous: 'excludes [-3,+3]' can mean 'lies entirely outside' or 'is not contained in'. Read the second way, H2 fails almost by default.",
+      "action": "Write H2 as a TOST-style rule with three outcomes: supported if the CI lies inside [-3, +3], false if it lies entirely outside, otherwise inconclusive. Either run FL on all 1,920 pairs (about +1,850 FL calls, which fits the 7,500 cap) to narrow the CI, or widen the margin to 5 points and say why.",
+      "cost": "0 calls (text), or about FL 1,850 to run E2 on all 1,920 pairs.",
+      "lens": "method",
+      "idx": 3
+    },
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "H8: the H1-H3 ordering between judges 'holds' on MT-Bench and in each HS3 domain; 'False if it reverses on MT-Bench or in two or more of the four domains.'",
+      "evidence": "docs/brief.md H8; plan E2 has about 250 pairs per domain, and E4 has FL on 400 MTB items. H2 itself predicts accuracies within 3 points, so the accuracy ordering per domain is close to a coin flip, and with 4 domains, 2 or more reversals happen by chance alone. ECE CIs on 250 pairs are also wide. 'Reverses' is not defined, so a point-estimate reversal inside overlapping CIs would count as falsification.",
+      "action": "Define 'reverses' as the paired bootstrap CI of the difference excluding 0 in the opposite direction. Apply H8 only to the metrics where H1/H3 predict a gap (ECE, flip rate), not to accuracy, for which H2 predicts parity.",
+      "cost": "0 calls; text and analysis.",
+      "lens": "method",
+      "idx": 4
+    },
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "H7 / promise: D1 judges a pair 'N times' cheaper, 'Cost from E1/E2 usage'.",
+      "evidence": "docs/plan.md E7. E1 requests carry three questions (pref_choice, a_better, pref_score), and the brief's probe shows questions are billed: 820 tokens with three questions vs 544 for choice alone (results/probe/p1, p3). FL's E2 prompt gives one verdict plus p_a. Pricing from E1 usage charges D1 for two extra questions, which pushes the ratio from about 2.6x toward about 1.7x. The probe's 2.6x used the choice-only request, so the brief and plan use different bases. FL output is JSON with p_a (more than the probe's 1-token output, and more again with E9 thinking), and the plan does not say whether it is counted.",
+      "action": "Define cost per judged pair from a request that matches what the FL judge returns: choice-only D1 usage from E5(a) (100 pairs), or E1 usage minus measured per-question tokens. Count FL's actual output tokens, including thought tokens, for each FL setting. Report both orders on both sides.",
+      "cost": "0 extra calls if E5(a) usage is used; analysis only.",
+      "lens": "method",
+      "idx": 5
+    },
+    {
+      "kind": "experiment",
+      "severity": "high",
+      "claim": "H5: packing K pairs into one input changes P(A) by more than 0.02 compared with one pair per request (E1).",
+      "evidence": "docs/plan.md E6: the packed request uses a different question wording ('In pair k, which response is better?'), a different input format (several numbered pairs), and one question per pair. E1 uses the standard wording plus two companion questions. E10 exists because wording can move D1's answers, so with E1 as the baseline, any change in E6 mixes the packing effect with the wording and format change. Accuracy 'within the single-pair CI' on 200 pairs is also an unpaired comparison with a CI of about +/-6 points.",
+      "action": "Add a K=1 condition in the exact packed format and wording (one numbered pair, 'In pair 1, ...'), and measure the packing effect against it. Test accuracy and ECE changes with a paired bootstrap on the same pairs, not by overlap with the single-pair CI.",
+      "cost": "about D1 400 (200 pairs x 2 orders at K=1).",
+      "lens": "method",
+      "idx": 6
+    },
+    {
+      "kind": "text",
+      "severity": "high",
+      "claim": "FL runs 'at temperature 0' (E2, E8) and E3 samples 'at the model's default temperature (1.0)', so E2 is a greedy verdict and E3 a sampled one.",
+      "evidence": "aistudio.google.com/docs/whats-new-gemini-3.6, 'Sampling parameter deprecation': 'Starting with Gemini 3.6 Flash and Gemini 3.5 Flash-Lite ... `temperature`, `top_p`, and `top_k` are deprecated and ignored.' The probes send temperature 0.0 (probe.py:180, probe_judge_conf.py:49) and it is silently ignored. So E2, E3 and E8 all run the same default sampling; E2's single-sample verdict carries sampling noise, and its flip rate under swap (H3) mixes position bias with repeat-to-repeat disagreement.",
+      "action": "Drop temperature from the FL config and every plan/post sentence; describe FL as 'default sampling (temperature is ignored on 3.5 Flash-Lite)'. Use E8's repeat disagreement as the noise floor for FL's flip rate and say so in 'Swap the responses'; consider running E8 on both orders of the same 100 pairs (another 100 FL calls) so the floor is per order. E3 then estimates FL confidence from 5 samples of the same sampler, which is still valid.",
+      "cost": "0-100 FL calls",
+      "lens": "feasibility",
+      "idx": 7
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "E3, the fair-baseline test that H1's 'lower than Flash-Lite's best confidence' depends on, is too small and too coarse to decide H1. On 150 pairs, 15 equal-mass bins hold 10 pairs each, and 5 samples per order give a confidence with only 6 levels (11 after averaging orders). Binned ECE at n=150 is biased upward and its bootstrap CI will be wide, so a 'D1 lower than FL-sampled' result could be an artifact of the estimator.",
+      "evidence": "[coverage] docs/plan.md E3 row (150 stratified pairs, 5 samples per order) and the Metrics line (15 equal-mass bins); docs/brief.md H1 falsification condition compares ECEs. | [method] docs/plan.md metrics and E3. FL's verbalized p_a was '100' on the probe pair (results/probe/q3_*), and E3's sampled confidence with 5 samples per order takes 11 discrete values. Equal-mass bins are ill-defined when most mass sits on a few tied values. Binned ECE is biased upward at small n (E3 has 150 pairs, about 10 per bin), and the bias differs between a continuous D1 distribution and a lumpy FL one. Log loss is infinite at p_a = 100 or 0 unless clipped, and no clip rule is given. The plan also does not say how FL's p_a is reconciled when it contradicts its own 'better' field.",
+      "action": "[coverage] Make the paired Brier score and log loss on the same 150 pairs the primary D1-vs-FL-sampled comparison (no binning), use 5 bins for any ECE on E3, and say in H1 that the 'lower than FL' part is decided on Brier. If the FL quota allows, raise E3 to 300 pairs. | [method] Pre-register the clipping (e.g. [0.01, 0.99], the same as D1's noul clamp) and the handling of verdict/p_a conflicts. Decide the D1-vs-FL comparison on proper scoring rules (Brier, log loss) with paired CIs, plus ECE with a debiased or equal-width estimator. Raise E3 to at least 10 samples per order, or drop ECE for E3 and report Brier only.",
+      "cost": "[coverage] 0 calls for the metric change; +1,500 FL calls if E3 goes to 300 pairs (6,290 planned, still under the 7,500 cap) | [method] 0 calls for the analysis changes; about FL +750 if E3 goes from 5 to 10 samples on 150 pairs (or reuse E2/E8 calls, since temperature is ignored).",
+      "lens": "coverage,method",
+      "idx": 8
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "No length baseline or length-bias check. Length is the best-known judge bias, and on this split a trivial 'longer response wins' rule already agrees with the human majority 57.9% of the time. Without that reference, readers can't tell whether D1's accuracy and its confident probabilities come from following length.",
+      "evidence": "[coverage] Computed from .cache/data/helpsteer3/preference_validation.jsonl.gz (no API): 1,920 non-tie pairs, the longer response (by characters) is the human-preferred one in 1,112 (57.9%), with overall_preference<0 taken as response 1 better as in the plan. docs/plan.md metrics and the skeptic list do not mention length (grep 'length' finds nothing). | [promise] docs/brief.md main question and Reader (RLAIF, reward models, best-of-n). docs/plan.md metrics and E1-E11: no length or verbosity analysis anywhere; H1 scores P(A) 'averaged over both orders', while a reward is normally one call per sample. Both can be computed from E1/E2 data already planned.",
+      "action": "[coverage] Analysis only: report the longer-wins baseline accuracy overall and per domain; report D1's and FL's agreement with 'longer' and their accuracy split by whether the human-preferred response is the longer one; optionally plot P(A) against the log length ratio. | [promise] Add to E1/E2 analysis (no new calls): (1) P(A) and verdict vs response-length difference, against the same slope in the human labels, for both judges; (2) ECE/Brier of single-order P(A) (A-first and B-first separately) next to the order-averaged number. Put both in the decision guide's 'reward' line.",
+      "cost": "[coverage] 0 API calls; analysis on E1/E2 outputs | [promise] 0 API calls; analysis code",
+      "lens": "coverage,promise",
+      "idx": 9
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "H6: the 100-question median latency is within 1.2x of the 1-question median at every input size (E7: '2 warm-ups discarded, 10 timed, sequential on one connection').",
+      "evidence": "[method] docs/plan.md E7 does not set the order of the 16 cells. If cells run in blocks, slow drift in server load or network (the probes show 403-499 ms for the same pair) lands on whole cells and can push or hide a 1.2x ratio. | [feasibility] The TPM bucket forces waits before large cells (100 q at 16k is ~21k tokens, so about 2 per minute; 1,000-q cells about 1 per minute) while small cells go back to back. The SDK's bundled httpx2 2.17.0 defaults to Limits(keepalive_expiry=5.0) (checked in .cache/venv), so after a wait over 5 s the next call opens a new TLS connection. Client-side times for large cells then include a handshake and small ones do not, biasing the 100q/1q client ratio.",
+      "action": "[method] Randomize or round-robin the cell order (one call per cell per round, 10 rounds) and report the server-timing ratio with a bootstrap CI. | [feasibility] Pace every E7 cell the same way (fixed gap per call, e.g. 65 s for the large cells or interleave cells randomly), set keepalive_expiry above the gap or send a tiny warm-up request just before each timed call, and keep H6 judged on server-timing as planned.",
+      "cost": "[method] 0 extra calls. | [feasibility] same 192 calls, longer wall time (~3-4 h)",
+      "lens": "method,feasibility",
+      "idx": 10
+    },
+    {
+      "kind": "text",
+      "severity": "medium",
+      "claim": "The promise says 'you can (or cannot) use it as a free-tier judge', but the only cost comparison is at paid-tier prices, and no experiment yields how many pairs per day each judge can score on a free key, which is what 'free-tier judge' means to the reader.",
+      "evidence": "[promise] docs/brief.md Promise ('free-tier judge or reward signal') vs H7 ('at paid-tier prices'). docs/plan.md Budget: Flash-Lite free-tier limits 'not in the docs (AI Studio only)'; D1 is 200 RPM / 50k TPM / 10k RPD. On the free tier both judges cost USD 0, so the binding quantity is quota (pairs/day, pairs/min), which the plan treats only as pacing. | [coverage] docs/brief.md Promise ('free-tier judge') and H7 (paid-tier prices); docs/plan.md Budget table (D1 200 RPM, 50k TPM, 10k RPD; FL limits not in the docs).",
+      "action": "[promise] Record FL's free-tier RPM/TPM/RPD (from the first 429's QuotaFailure or AI Studio) in results, and add one table row to the cost section: judged pairs per day and per minute on a free key for each judge, from measured tokens per pair and the limits. Keep the paid-price ratio as the second line. | [coverage] Add one line or a table column for pairs per minute and per day on the free tier for each judge, from the measured tokens per request and the observed limits (FL's from the first 429's QuotaFailure).",
+      "cost": "[promise] 0 extra calls (observed during E2) | [coverage] 0 API calls",
+      "lens": "promise,coverage",
+      "idx": 11
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "H4: any bitwise difference across E5 conditions (alone, +9, +99, +999, renamed keys) falsifies independence.",
+      "evidence": "docs/plan.md E5 runs each condition once, at different times. The only repeat is (g), at least 12 h apart. Nothing measures run-to-run noise inside a session, so a difference between (a) and (c) cannot be split into 'companion questions changed the answer' and 'the server is nondeterministic'. The probe evidence (p6, three repeats of a tiny request) is one item.",
+      "action": "Add an immediate back-to-back repeat of condition (a) on the same 100 pairs, interleaved with the other conditions. Report companion effects relative to that noise floor, and keep (g) for the 12-hour claim.",
+      "cost": "D1 100.",
+      "lens": "method",
+      "idx": 12
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "E10 measures how much D1's answer depends on the question wording (caveat for H1/H2).",
+      "evidence": "docs/plan.md E10 paraphrases the instruction for D1 only. FL keeps one wording, so the post can report D1's wording spread but cannot say whether it is larger or smaller than the prompted judge's, which is the comparison the post is built on.",
+      "action": "Run the same two paraphrases on FL for a subset (e.g. 100 pairs x 2 orders x 2 wordings), or write the caveat as D1-only.",
+      "cost": "FL 400.",
+      "lens": "method",
+      "idx": 13
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "The promise is 'judge or reward signal' and the reader includes reward-model, best-of-n and RLAIF users, but every planned D1 measurement is pairwise (A vs B in one input). Reward models and best-of-n rerankers usually score each response on its own (n calls, not n^2 pairs). Nothing measures whether D1 gives a usable pointwise reward.",
+      "evidence": "docs/brief.md Reader and Promise lines ('use it as a free-tier judge or reward signal'); docs/plan.md E1-E10 all use the shared 'Response A / Response B' input; grep for 'pointwise' or 'single response' in docs/ finds nothing; docs/notes.md parks only the RL run and RewardBench 2, not pointwise scoring.",
+      "action": "Add a small arm: 200 stratified HS3 pairs from E1, score each response alone with one `score` (or `noul` 'Is this response helpful and correct?') question, derive the pair preference from the difference (and a Bradley-Terry sigmoid of it), and report accuracy, AUROC and ECE next to pairwise E1 on the same pairs. One decision-guide sentence on pairwise vs pointwise.",
+      "cost": "about 400 D1 calls (well within the 12,500 cap); 0 FL calls",
+      "lens": "coverage",
+      "idx": 14
+    },
+    {
+      "kind": "text",
+      "severity": "medium",
+      "claim": "H1 measures calibration of P(A) averaged over both orders, which cancels position bias and costs two calls per pair. Practitioners usually call a judge once per pair, so the headline ECE (and H7's cost per pair) may describe a setup most readers don't run.",
+      "evidence": "docs/brief.md H1 ('averaged over both orders'); H2 ('both order-averaged'); H7 says 'per judged pair' without saying whether that is one call or two; docs/plan.md metrics define ECE of P(A better) without saying single- or two-order.",
+      "action": "Report single-order ECE, Brier and accuracy (each order separately, and a random order per pair) next to the order-averaged numbers in the core table, and state H7's cost both for one call per pair and for two (order-averaged). The data are already in E1/E2.",
+      "cost": "0 API calls",
+      "lens": "coverage",
+      "idx": 15
+    },
+    {
+      "kind": "text",
+      "severity": "medium",
+      "claim": "ECE alone doesn't settle 'can I trust these probabilities as a reward'. The first follow-up questions are (a) how well P(A) ranks pairs regardless of calibration (AUROC) and (b) whether a one-parameter temperature or Platt fit on held-out pairs fixes any miscalibration. FL's verbalized probabilities are often 0/100 (the probe answered '100'), so its ECE will be close to its error rate, and D1 vs FL on ECE alone mixes discrimination with calibration.",
+      "evidence": "docs/plan.md Metrics line lists accuracy, ECE, Brier, log loss and reliability, but no discrimination metric and no recalibration (grep for 'AUROC', 'AUC', 'recalib', 'Platt' and 'temperature scal' finds nothing); docs/brief.md probe note: Flash-Lite answered '100' (results/probe/q3_judge_verbalized_3.5-flash-lite.json).",
+      "action": "Add AUROC of P(A) vs the human label for each judge, and ECE after temperature or Platt scaling fitted on a 50% split and evaluated on the other half (both judges). One sentence in the decision guide on whether raw D1 probabilities can be used as-is.",
+      "cost": "0 API calls",
+      "lens": "coverage",
+      "idx": 16
+    },
+    {
+      "kind": "text",
+      "severity": "medium",
+      "claim": "Readers will ask how D1 compares with a strong judge, not only with Flash-Lite. Stronger Gemini judges are out of scope, but the MT-Bench paper already cited reports GPT-4 vs human agreement (about 66% with ties, 85% without ties; human-human 81% without ties) on the same human judgments E4 uses. That is a free reference point, but only if E4's scoring matches that setup (per-judgment agreement, ties excluded) and not only the majority-label scoring in the plan.",
+      "evidence": "docs/brief.md Prior work cites Zheng et al. 2023 and Out of scope excludes stronger Gemini judges; docs/plan.md E4 scores 'non-tie majority' items only, which is not the paper's per-judgment agreement, so the numbers can't be compared as planned.",
+      "action": "In E4's analysis, also compute D1's and FL's agreement per human judgment with ties excluded (the paper's 'without tie' setup), and print it next to the paper's GPT-4 and human-human figures (cited, not re-run). Check the exact figures against the paper's agreement table before quoting them.",
+      "cost": "0 API calls",
+      "lens": "coverage",
+      "idx": 17
+    },
+    {
+      "kind": "experiment",
+      "severity": "medium",
+      "claim": "Budget basis: 'a HS3 non-tie pair is 3,344 characters on average (about 850 tokens) ... about 1,200 tokens per D1 request', about 12M D1 tokens, ~240 min of TPM-bound sending.",
+      "evidence": "From .cache/data/helpsteer3/preference_validation.jsonl.gz, the 1,920 non-tie pairs have 3,341 chars of responses but 5,819 chars including the context (mean 2,478 chars; 903 pairs are multi-turn; code averages 7,215; max 26,910). At ~4 chars/token (probe: 1,807 chars -> 544 tokens with one question) an E1 request is about 1,840 tokens, not 1,200. Re-summing E1 (~7.1M), E4 (~3.3M), E5 (~3.7M incl. 30 x ~51k for (f)), E6 (~1.8M), E7 (~3.7M) and E10 (~1.3M) gives about 21M D1 tokens, ~9 h at the 40k bucket; FL is about 7.5M input, not 5M.",
+      "action": "Recompute the budget table from full rendered pair length (and count multilingual separately, it tokenizes worse). It still fits D1's 10k RPD and the 7-day window, but the TPM-bound sending time roughly doubles and FL's unknown TPM matters more.",
+      "cost": "none (plan edit)",
+      "lens": "feasibility",
+      "idx": 18
+    },
+    {
+      "kind": "code",
+      "severity": "medium",
+      "claim": "Run rules: a client-side token bucket at 40k TPM for D1.",
+      "evidence": "results/probe/p10_model_gemini-decision-1.json: supported_actions is only ['createDecision'] (no countTokens), so the client cannot know a request's tokens before sending; input_token_limit 262,144.",
+      "action": "Estimate tokens from characters with a conservative ratio calibrated on the E1 usage records (separately for multilingual), and correct the bucket after each response from usage.total_input_tokens.",
+      "cost": "code only",
+      "lens": "feasibility",
+      "idx": 19
+    },
+    {
+      "kind": "text",
+      "severity": "medium",
+      "claim": "H7: Decision 1 is at least 4x cheaper per judged pair than the FL judge; E7 tests it from measured usage.",
+      "evidence": "At the plan's prices the input price ratio is 3x ($0.30/M vs $0.10/M), FL's JSON verdict is about 10-15 output tokens (~$2.50/M, i.e. the equivalent of ~100 input tokens), and D1 bills each question (~90 tokens for pref_choice, ~370 for E1's three; probe p1/p3). With a ~1,470-token pair: FL about 0.30x1,490+0.0025x15x1000 ≈ 485 units vs D1 ≈ 0.10x1,840 = 184 (2.6x) or 0.10x1,560 = 156 (3.1x) for choice only. The ratio tends to about 3x as inputs grow, so 4x cannot be reached without FL thinking tokens.",
+      "action": "State in the plan that H7 is bounded by the price ratio (about 3x for any pair length) and test the vendor's 'nearly 5x' as arithmetic plus measured usage; with E9's thinking FL, report its ratio separately since thought tokens are billed as output.",
+      "cost": "none",
+      "lens": "feasibility",
+      "idx": 20
+    },
+    {
+      "kind": "text",
+      "severity": "medium",
+      "claim": "H7 / the promise's 'N times less per judged pair' will be computed 'from E1/E2 usage', but E1 requests carry three questions (pref_choice, a_better, pref_score), each billed, so D1's per-pair cost is inflated against a one-verdict FL judge.",
+      "evidence": "docs/plan.md E7 row: 'Cost from E1/E2 usage'. Probe usage: choice alone 544 tokens (p3) vs three questions 820 (p1), about +50%. The brief's own 2.6x estimate uses the 544 choice-only figure; E1 usage would give roughly 1.7x, so the headline ratio depends on an accounting choice the plan does not state. Separately, FL is now asked for JSON {better, p_a}, not the one-letter answer behind the probe's 1 output token, so FL output cost will also differ from the probe.",
+      "action": "Define the cost unit as 'one verdict with one probability' and compute D1 from choice-only usage (E5(a) has 100 pairs; or countTokens on the E1 inputs with pref_choice only), reporting the three-question cost as a second line. Use E2's measured output tokens for FL.",
+      "cost": "0 calls (E5(a) already planned) or ~0 with countTokens",
+      "lens": "promise",
+      "idx": 21
+    },
+    {
+      "kind": "scope",
+      "severity": "medium",
+      "claim": "E7's 1,000-question column serves no hypothesis or post sentence and is the most token-expensive part of the latency grid.",
+      "evidence": "H6 (brief.md) and E7's metric (plan.md) are 'ratio 100q/1q'; nothing uses 1,000. A short noul filler costs about 50 tokens (p5: 5,485 tokens for 100 questions vs 544 for choice alone, (5485-544)/99 = 49.9), so a 1,000-question request is about 50k tokens at 128-token input and about 66k at 16k input: 4 sizes x 12 calls x 50-66k = about 2.6M tokens, roughly a fifth of the ~12M D1 token estimate, and single requests at or above the 50k free-tier TPM and above the 40k client token bucket in the run rules, so these cells may not be sendable at all. The 999-companion behaviour the promise names is already covered by E5(f).",
+      "action": "Cut the 1,000-question column from E7 (grid becomes 4 sizes x 1/10/100 questions, 144 calls). If the post wants one sentence on the 1,000-question latency, take it from the E5(f) requests' client and server-timing latencies, which the harness records anyway. The post loses nothing H6 tests.",
+      "cost": "saves 48 D1 calls and about 2.6M tokens",
+      "lens": "scope",
+      "idx": 22
+    },
+    {
+      "kind": "scope",
+      "severity": "medium",
+      "claim": "E4 spends 30% of the planned Decision 1 calls on a replication paragraph, and two thirds of those calls have no Flash-Lite pair to compare against.",
+      "evidence": "plan.md E4: D1 on all 1,262 MTB non-tie items x 2 orders = 2,524 of 8,386 D1 calls, but FL runs on only 400 of them. H8 is about the D1-vs-FL ordering holding on MT-Bench, which only the 400 paired items can test. The structure gives MT-Bench one 'replication paragraph' inside the 700-word core section.",
+      "action": "Run D1 on the same 400 MTB items as FL (800 calls). If a tighter D1-alone ECE on MT-Bench is wanted later, the other 862 items can run afterwards, since D1 is TPM-bound, not call-bound. The post loses a narrower CI on D1's unpaired MT-Bench numbers, which no planned sentence compares.",
+      "cost": "saves 1,724 D1 calls (about 2M tokens)",
+      "lens": "scope",
+      "idx": 23
+    },
+    {
+      "kind": "scope",
+      "severity": "medium",
+      "claim": "The `a_better` noul question in every E1/E4 request feeds no metric or sentence, and it makes the D1 cost-per-pair figure (H7) higher than a judge needs.",
+      "evidence": "plan.md: E1 asks three questions per request (pref_choice, a_better, pref_score). Every E1/E2/E4 metric uses the choice P(A) or pref_score (Spearman); a_better appears only in the clamp note. Questions are billed: choice alone was 544 tokens, all three 820 (p3, p1). E7 takes H7's cost per pair 'from E1/E2 usage', so D1 is charged for questions the judge doesn't need. That cuts into the already tight 4x claim (the probe gives about 2.6x).",
+      "action": "Drop a_better from the E1/E4 request (keep pref_choice, and pref_score for the strength sentence), or report H7 from choice-only usage (E5(a) or p3-style token counts) instead of the full E1 request. The post loses nothing: noul clamping is already documented and shown in p5.",
+      "cost": "0 calls; saves on the order of 100+ tokens on each of about 6,400 requests",
+      "lens": "scope",
+      "idx": 24
+    },
+    {
+      "kind": "text",
+      "severity": "low",
+      "claim": "E2 uses 'all 245 STEM' pairs, 995 in total; MTB has '1,262' non-tie-majority items.",
+      "evidence": "[method] The HS3 validation file has 245 STEM rows but only 243 non-tie STEM pairs, so E2 has 993 pairs. For MTB (.cache/data/mtbench/human.parquet, 3,355 judgments, 1,814 items after normalizing model order), I get 1,253 items with a strict non-tie majority and 1,437 with more votes for one side than the other, not 1,262. 647 of the non-tie items have a single judge. | [feasibility] The non-tie validation split has general 915, code 432, multilingual 330, stem 243 (counted from .cache/data/helpsteer3/preference_validation.jsonl.gz), so the sample is 993 pairs and 1,986 FL calls.",
+      "action": "[method] Fix the counts. Define the MTB majority rule in code (how tie votes count), and report the single-judge share next to MTB results. | [feasibility] Correct the counts in plan.md (MT-Bench 1,814 items / 1,262 non-tie majority checked and correct).",
+      "cost": "[method] 0 calls. | [feasibility] none",
+      "lens": "method,feasibility",
+      "idx": 25
+    },
+    {
+      "kind": "scope",
+      "severity": "low",
+      "claim": "E4's 'P(A) on tie/split items' is a side question with no setup, call budget or section.",
+      "evidence": "plan.md E4 setup runs only the 1,262 non-tie items, but its metric column lists 'P(A) on tie/split items'. The data paragraph says ties and splits are 'analysed separately, not scored'. 552 tie or split items x 2 orders would be about 1,100 D1 calls that are not in the 8,386 total, and no section in the brief's structure uses them.",
+      "action": "Remove it from E4's metric column and add it to notes.md 'Parked threads' (seen so far: nothing; next: D1 P(A) near 0.5 on MT-Bench ties as a calibration check on genuinely uncertain items; why parked: not in the promise or H1-H8). The post loses nothing it planned.",
+      "cost": "0 (avoids about 1,100 unbudgeted calls)",
+      "lens": "scope",
+      "idx": 26
+    },
+    {
+      "kind": "scope",
+      "severity": "low",
+      "claim": "E10 (a separate thread, T6, 800 D1 calls) can get its wording-spread number from requests already planned.",
+      "evidence": "plan.md E5(d) already asks paraphrases of pref_choice as companion questions on the same 100 pairs, and E5 tests that companions don't change answers, so the paraphrase answers are themselves the 'mean abs P(A) change across wordings' that E10 measures. The two E10 paraphrases could also ride along in E1's requests (in place of a_better, see above) at no extra calls, which covers all 1,920 pairs.",
+      "action": "Fold E10 into E1 (two paraphrased choice questions added to the shared request) or into E5(d), and close T6 as a separate thread. The caveat paragraph keeps its numbers. Only if E5 shows companions do change answers would E10 need its own requests.",
+      "cost": "saves up to 800 D1 calls",
+      "lens": "scope",
+      "idx": 27
+    },
+    {
+      "kind": "scope",
+      "severity": "low",
+      "claim": "E3 is the largest single Flash-Lite item (1,500 of 4,790 calls) for one paragraph, and Flash-Lite's unknown RPD is what sets the 5-10 day timeline.",
+      "evidence": "plan.md budget table: FL at an assumed 1,000 RPD takes 5 days, at 500 RPD 10 days, against a 7-day cap. E3 serves 'the fair-baseline paragraph', and the fallback list already cuts it to 100 pairs.",
+      "action": "Plan E3 at 100 pairs from the start (1,000 calls) and keep 150 only if the FL RPD turns out to be at least 1,000. The paragraph's conclusion (sampled vs verbalized ECE on the same pairs) does not need the extra 50 pairs.",
+      "cost": "saves 500 FL calls, about half a day at 1,000 RPD",
+      "lens": "scope",
+      "idx": 28
+    }
+  ]
+}

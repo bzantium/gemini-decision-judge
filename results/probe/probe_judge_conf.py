@@ -46,7 +46,9 @@ def main() -> None:
     ]
     log = []
     for name, model, prompt, extra in runs:
-        cfg = {"max_output_tokens": 256, "temperature": 0.0, **extra}
+        # The 2026-12-02 run also sent "temperature": 0.0 (kept in each record's config); 3.5
+        # Flash-Lite ignores it (Gemini 3.6 release notes), so no sampling parameter is set here.
+        cfg = {"max_output_tokens": 256, **extra}
         rec = {"probe": name, "model": model, "config": cfg}
         t0 = time.perf_counter()
         try:
