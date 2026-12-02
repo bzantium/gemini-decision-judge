@@ -1,0 +1,58 @@
+{
+  "probe": "p9_judge_repeat",
+  "model": "gemini-3.5-flash-lite",
+  "config": {
+    "max_output_tokens": 256,
+    "temperature": 0.0,
+    "thinking_config": {
+      "thinking_level": "MINIMAL"
+    }
+  },
+  "status": 200,
+  "latency_ms": 391.8243770021945,
+  "sdk_http_headers": {
+    "x-gemini-service-tier": "standard",
+    "content-type": "application/json; charset=UTF-8",
+    "vary": "Origin, X-Origin, Referer",
+    "content-encoding": "gzip",
+    "date": "Wed, 02 Dec 2026 22:58:18 GMT",
+    "server": "scaffolding on HTTPServer2",
+    "x-xss-protection": "0",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "server-timing": "gfet4t7; dur=390",
+    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "transfer-encoding": "chunked"
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "A",
+              "thought_signature": "EqQBCqEBAVjVB3seFlmSb2tV4ECY1ruqVXsBf_zigXEsgejN7iK_eJ6HMboolkw3MtR6I32fHN4cK5XQWB7_LjscRRESfZsx_zCHy1x0Us7lFkCyKuMKXTdOQf6F1NHyM_yAcI2Uf0opKmTjw1H_u2LG3n3-RlEfVr-9DFvjHZX1s0hcC5S1QbNE_ZhdD7OZMMBStefEYilNIAXLP6qRL6GlGQgo5AU="
+            }
+          ],
+          "role": "model"
+        },
+        "finish_reason": "STOP",
+        "index": 0
+      }
+    ],
+    "model_version": "gemini-3.5-flash-lite",
+    "response_id": "iqIQa5vnI-LD0-kPgMKr0Aw",
+    "usage_metadata": {
+      "candidates_token_count": 1,
+      "prompt_token_count": 471,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 471
+        }
+      ],
+      "total_token_count": 472
+    },
+    "automatic_function_calling_history": []
+  }
+}

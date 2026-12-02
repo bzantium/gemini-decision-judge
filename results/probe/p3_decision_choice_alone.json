@@ -1,0 +1,58 @@
+{
+  "probe": "p3_decision_choice_alone",
+  "transport": "httpx",
+  "status": 200,
+  "latency_ms": 429.18337100127246,
+  "http_version": "HTTP/1.1",
+  "headers": {
+    "content-type": "application/json",
+    "vary": "Origin, X-Origin, Referer",
+    "content-encoding": "gzip",
+    "date": "Wed, 02 Dec 2026 22:58:13 GMT",
+    "server": "scaffolding on HTTPServer2",
+    "x-xss-protection": "0",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "server-timing": "gfet4t7; dur=436",
+    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "transfer-encoding": "chunked"
+  },
+  "request": {
+    "model": "gemini-decision-1",
+    "input_chars": 1807,
+    "questions": {
+      "pref_choice": {
+        "type": "choice",
+        "instructions": "Two assistant responses (Response A and Response B) answer the final user turn of the conversation. Judge which response is more helpful to the user overall: correctness, completeness, following the instructions, and clarity. Which response is better?",
+        "criteria": {
+          "A": "Response A is the better response",
+          "B": "Response B is the better response"
+        }
+      }
+    }
+  },
+  "response": {
+    "answers": {
+      "pref_choice": {
+        "confidence": 0.8590990473333733,
+        "choice": "A",
+        "probabilities": {
+          "A": 0.8590990473333733,
+          "B": 0.14090095266662678
+        },
+        "type": "choice"
+      }
+    },
+    "usage": {
+      "total_tokens": 544,
+      "total_input_tokens": 544,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 544
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  }
+}

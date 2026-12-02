@@ -1,0 +1,16 @@
+{
+  "probe": "p7_judge_logprobs_minimal",
+  "model": "gemini-3.5-flash-lite",
+  "config": {
+    "max_output_tokens": 256,
+    "temperature": 0.0,
+    "response_logprobs": true,
+    "logprobs": 5,
+    "thinking_config": {
+      "thinking_level": "MINIMAL"
+    }
+  },
+  "status": 400,
+  "latency_ms": 444.5296630001394,
+  "error": "ClientError(\"400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Logprobs is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}\")"
+}

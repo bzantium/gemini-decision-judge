@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "time_utc": "2026-12-02T22:58:10.919301+00:00",
+    "python": "3.15.2",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "google-genai": "3.6.1",
+    "httpx": "2.17.0",
+    "item": {
+      "index": 1109,
+      "chars": 1781,
+      "overall_preference": -3
+    },
+    "note": "HelpSteer3 overall_preference < 0 means response1 is preferred; unswapped input puts response1 as Response A."
+  },
+  "n_calls": 14,
+  "calls": [
+    {
+      "probe": "p1_decision_three_types",
+      "status": 200,
+      "ms": 498.6
+    },
+    {
+      "probe": "p3_decision_choice_alone",
+      "status": 200,
+      "ms": 429.2
+    },
+    {
+      "probe": "p4_decision_swapped",
+      "status": 200,
+      "ms": 403.5
+    },
+    {
+      "probe": "p5_decision_100_questions",
+      "status": 200,
+      "ms": 471.1
+    },
+    {
+      "probe": "p6_decision_tiny_0",
+      "status": 200,
+      "ms": 287.2
+    },
+    {
+      "probe": "p6_decision_tiny_1",
+      "status": 200,
+      "ms": 260.9
+    },
+    {
+      "probe": "p6_decision_tiny_2",
+      "status": 200,
+      "ms": 270.7
+    },
+    {
+      "probe": "p2_decision_sdk_repeat",
+      "status": 200,
+      "ms": 988.1
+    },
+    {
+      "probe": "p7_judge_logprobs_minimal",
+      "status": 400,
+      "ms": 444.5
+    },
+    {
+      "probe": "p7b_judge_nologprobs_minimal",
+      "status": 200,
+      "ms": 380.2
+    },
+    {
+      "probe": "p8_judge_swapped",
+      "status": 200,
+      "ms": 557.5
+    },
+    {
+      "probe": "p9_judge_repeat",
+      "status": 200,
+      "ms": 391.8
+    },
+    {
+      "probe": "p10_model_gemini-decision-1",
+      "status": 200,
+      "ms": 89.5
+    },
+    {
+      "probe": "p10_model_gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 78.9
+    }
+  ]
+}

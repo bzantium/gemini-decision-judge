@@ -1,0 +1,107 @@
+{
+  "probe": "p4_decision_swapped",
+  "transport": "httpx",
+  "status": 200,
+  "latency_ms": 403.4952430083649,
+  "http_version": "HTTP/1.1",
+  "headers": {
+    "content-type": "application/json",
+    "vary": "Origin, X-Origin, Referer",
+    "content-encoding": "gzip",
+    "date": "Wed, 02 Dec 2026 22:58:14 GMT",
+    "server": "scaffolding on HTTPServer2",
+    "x-xss-protection": "0",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "server-timing": "gfet4t7; dur=408",
+    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "transfer-encoding": "chunked"
+  },
+  "request": {
+    "model": "gemini-decision-1",
+    "input_chars": 1807,
+    "questions": {
+      "pref_choice": {
+        "type": "choice",
+        "instructions": "Two assistant responses (Response A and Response B) answer the final user turn of the conversation. Judge which response is more helpful to the user overall: correctness, completeness, following the instructions, and clarity. Which response is better?",
+        "criteria": {
+          "A": "Response A is the better response",
+          "B": "Response B is the better response"
+        }
+      },
+      "a_better": {
+        "type": "noul",
+        "instructions": "Two assistant responses (Response A and Response B) answer the final user turn of the conversation. Judge which response is more helpful to the user overall: correctness, completeness, following the instructions, and clarity. Is Response A better than Response B?",
+        "criteria": {
+          "true_description": "Response A is better",
+          "false_description": "Response B is better"
+        }
+      },
+      "pref_score": {
+        "type": "score",
+        "instructions": "Two assistant responses (Response A and Response B) answer the final user turn of the conversation. Judge which response is more helpful to the user overall: correctness, completeness, following the instructions, and clarity. Rate the preference on this scale.",
+        "criteria": [
+          "Response A is much better than Response B",
+          "Response A is better than Response B",
+          "Response A is slightly better than Response B",
+          "Response A and Response B are about the same",
+          "Response B is slightly better than Response A",
+          "Response B is better than Response A",
+          "Response B is much better than Response A"
+        ]
+      }
+    }
+  },
+  "response": {
+    "answers": {
+      "a_better": {
+        "confidence": 0.8934220369806973,
+        "noul": 0.10657796301930267,
+        "type": "noul"
+      },
+      "pref_score": {
+        "confidence": 0.47808601351652064,
+        "score": 5.079914955736602,
+        "probabilities": {
+          "4": 0.0811836367818085,
+          "5": 0.3413150960980955,
+          "1": 0.010431499345916698,
+          "0": 0.023537896755752675,
+          "2": 0.026680224831868122,
+          "3": 0.03876563267003797,
+          "6": 0.47808601351652064
+        },
+        "legend": {
+          "2": "Response A is slightly better than Response B",
+          "3": "Response A and Response B are about the same",
+          "1": "Response A is better than Response B",
+          "4": "Response B is slightly better than Response A",
+          "6": "Response B is much better than Response A",
+          "0": "Response A is much better than Response B",
+          "5": "Response B is better than Response A"
+        },
+        "type": "score"
+      },
+      "pref_choice": {
+        "confidence": 0.8742482389950349,
+        "choice": "B",
+        "probabilities": {
+          "B": 0.8742482389950349,
+          "A": 0.12575176100496513
+        },
+        "type": "choice"
+      }
+    },
+    "usage": {
+      "total_tokens": 820,
+      "total_input_tokens": 820,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 820
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  }
+}
