@@ -75,3 +75,53 @@
   - New totals: D1 8,020 calls / ~18.5M tokens, FL 5,386 calls / ~8.5M tokens, both inside the
     proposed cap (12,500 / 28M and 7,500 / 12M).
 - **Next:** Gate A (`docs/gate_a.md`).
+
+## Round 3: slim the plan to one story, 2026-12-03
+
+- **Ran:** nothing; plan, brief, ledger, notes, `docs/checks.md` and `gate_a.md` rewritten.
+- **Compute:** 0 calls (total 18). USD 0.
+- **Review:** none; author request after the last post drifted (too many comparisons, too much
+  detail, repeated "they agree"). New skill rules: `where` column, about four `body` experiments,
+  rigor in the repo. Then one fresh subagent consistency read of all state files.
+- **One question:** can you trust Decision 1's probabilities as a pairwise judge, and is it a
+  better deal than prompting Flash-Lite? Each section hands the next its question: honest
+  numbers, then position, then companions (what makes batching safe), then cost.
+- **Decisions (one line each):**
+  - E1 body: D1 on HS3 both orders feeds calibration/accuracy and the flip headline; now
+    `pref_choice` alone, since `pref_score`'s Spearman fed no sentence and a choice-only request is
+    also the per-verdict cost basis; its first-order calls double as E5(g), the 12 h repeat.
+  - E1/E2 on the same 1,000 random HS3 pairs (was D1 1,920, FL 993 stratified): one set of numbers
+    in the body instead of full-set and paired-subset versions; stratification only served
+    per-domain results, which are cut.
+  - E2 body: the comparison column; without it there is no "better deal".
+  - E5 body (independence): kept alone, back-to-back repeat, +99 unrelated, +99 related, +999 on
+    30, repeat 12 h apart (E1's call reused, -100 D1); cut +9 (between alone and 99, changes no sentence) and renamed keys (no
+    post sentence); D1 wording spread no longer analysed (E10 cut).
+  - E7 body, cost part only: $ per verdict and pairs/day from E1/E2 usage, 0 new calls.
+  - E7 latency grid cut: the vendor's "flat from 1 to 100 questions" is not part of the deal
+    question; per-call latency from E1/E2 logs goes to `docs/checks.md`.
+  - E8 repo: FL's flip rate means little without its repeat noise; one sentence.
+  - E3 repo, cut to 100 pairs x 5 samples, first order (300 FL, was 1,600): one sentence answering
+    "verbalized confidence is weak"; a body section would be a detour.
+  - E4 repo, cut to 400 MTB items for both judges (D1 800, FL 800; was D1 2,506, FL 800):
+    consensus-filtered HS3 labels make "calibrated" easy to doubt, so one sentence on expert votes
+    that disagree; Zheng et al. comparison, per-judgment and turn splits cut.
+  - E6 packing parked (`docs/notes.md`): a different request design, reads as a detour.
+  - E9 (FL medium thinking) cut: MINIMAL is FL's default; one limitation sentence instead.
+  - E10 (wording) cut: one fixed wording, stated in out of scope; no sentence needs the spread.
+  - E11 (MTB human ceiling) cut: HS3 has no ceiling and nothing in the body compares to MTB's.
+  - E12 new repo row, 0 calls: single-order, log loss, AUROC, Platt fit, `p_a` conflicts, latency
+    from E1/E2 records; one sentence in "How it was measured".
+  - Hypotheses renumbered to the five the body tests: H1 calibration, H2 accuracy, H3 order, H4
+    independence (+9 and key renaming removed), H5 cost (was H7). Old H5 packing (parked), H6
+    latency (cut), H8 replication (now the E4 check).
+  - Structure: six short sections (about 2,700 words, was 3,600), one point each; the explainer
+    section folded into sections 1 and 4 where it is needed; the "How it was measured" note in
+    the last section links `docs/checks.md`.
+  - New totals: D1 3,230 calls / ~8.2M tokens, FL 3,300 / ~4.8M (was 8,020 / 18.5M and 5,386 /
+    8.5M). Proposed cap shrinks to 5,000 / 12.5M (D1) and 5,000 / 7M (FL), USD 0, 7 days.
+- **Consistency read:** one fresh subagent, 16 items; all fixed (E5(g) reuses E1, "batching
+  safe" narrowed to several questions about one pair, packing gets a limitation sentence, "a day
+  later" made "12 h", thread ids defined, check-sentence rule unified, ledger `where`/status and
+  out-of-scope lists aligned, leftover latency text removed).
+- **Next:** Gate A (`docs/gate_a.md`).

@@ -51,20 +51,32 @@ are noise.
 ### Pointwise scoring: Decision 1 as a reward model on single responses
 
 - **Seen so far:** nothing run; every planned measurement is pairwise (plan review P1, P1-15).
-- **Next experiment:** 200 stratified HS3 pairs from E1, each response scored alone with one
+- **Next experiment:** 200 of the 1,000 E1 pairs, each response scored alone with one
   `score` (or `noul` "Is this response helpful and correct?") question; pair preference from the
   difference (and a Bradley-Terry sigmoid of it); accuracy, AUROC and ECE next to pairwise E1 on
   the same pairs (about 400 D1 calls).
-- **Why parked:** the promise is narrowed to a pairwise judge and pairwise reward signal; reward
+- **Why parked:** the promise is narrowed to a pairwise judge; reward
   models and best-of-n rerankers that score one response at a time are a different use.
 - **Own post?** Possibly, together with the RL-run thread, for reward-model readers.
+
+### Packing several pairs into one input (old E6)
+
+- **Seen so far:** nothing run. The Decisions API asks many questions about one shared input, so
+  judging many pairs per request means packing K pairs into one input with one question per pair.
+- **Next experiment:** 200 HS3 pairs, both orders, K = 1, 2, 5, 20 pairs per input in one packed
+  format (K=1 in the same format as the control), positions shuffled, groups capped at 45k tokens;
+  mean abs change of P(A), accuracy and Brier vs K=1 (about 700 D1 calls).
+- **Why parked:** the post tests same-input companion questions (E5); packing is a
+  different request design and would read as a detour from "can you trust it, and is it cheaper"
+  (round 3 slimming).
+- **Own post?** Possibly, with throughput, as "judging 1,000 pairs per request".
 
 ### MT-Bench tie and split items
 
 - **Seen so far:** nothing run; 561 of the 1,814 MTB items have no majority under the plan's rule.
 - **Next experiment:** D1 P(A) on those items in both orders (about 1,100 calls); does it sit near
   0.5 where humans are genuinely split?
-- **Why parked:** not in the promise or H1-H8, and no section of the post uses it (plan review P1,
+- **Why parked:** not in the promise or H1-H5, and no section of the post uses it (plan review P1,
   P1-27).
 - **Own post?** No; a paragraph in a follow-up at most.
 
