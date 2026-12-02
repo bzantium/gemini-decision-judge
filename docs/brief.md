@@ -167,13 +167,13 @@
   wording sensitivity (one fixed wording); latency (per-call latency in `docs/checks.md` only);
   per-domain results; multimodal judging; paid tiers and any spend; judges from other vendors and
   stronger Gemini models.
-- **Companion repo:** `gemini-decision-judge` (working name, local only, no remote until Gate A).
+- **Companion repo:** `gemini-decision-judge`, private GitHub repo `bzantium/gemini-decision-judge` (approved at Gate A).
 - **Published:** not yet; **Announced:** not yet
 
 ## Gate A
 
-- **Approved:** pending
-- **Compute cap (proposed):** free tier only, USD 0; at most 5,000 Decision 1 requests and 12.5M
+- **Approved:** 2026-12-03. The user's answer: "Decision 1 진행해. 상한이나 이런건 모르겠고 하다가 막히면 말해" (go ahead with Decision 1; don't worry about the cap and such, tell me if you get stuck). Read as: the plan as proposed is approved; the proposed cap below is the working cap; public CC-BY data only; repo name as proposed. Anything billable, or a limit that blocks the plan, stops and asks.
+- **Compute cap (working):** free tier only, USD 0; at most 5,000 Decision 1 requests and 12.5M
   input tokens, at most 5,000 Flash-Lite requests and 7M tokens (3,230 and 3,300 requests, about
   8.2M and 4.8M tokens planned, about 50% margin), over at most 7 calendar days. Anything billable,
   or a free-tier limit that forces more days, stops and asks. Details in `docs/plan.md`.
