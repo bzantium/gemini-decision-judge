@@ -1,0 +1,13 @@
+{
+  "item_index": 1109,
+  "n_requests": 1,
+  "requests": [
+    {
+      "n_fillers": 999,
+      "accepted": true,
+      "status": 200,
+      "latency_ms": 1609.7,
+      "input_tokens": 51385
+    }
+  ]
+}
