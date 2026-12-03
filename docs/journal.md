@@ -195,3 +195,9 @@
 - 12 verified gaps recorded as D2-1..D2-12 in `docs/ledger.md` (10 done, 2 moot). Author decisions: title "A Steadier, Cheaper Judge: Gemini Decision 1 on Human Preference Pairs"; no free/paid tier wording anywhere in the post (cost at list price only; repo keeps the tier record); cover switched to B (fan-out), redrawn inside the 80 px margin; E3 closed as dropped.
 - New repo table `e8_decomp` (FL repeat noise next to its order swap on the same 100 pairs) in `docs/checks.md`.
 - The post's snippet was run once as written (1 Decisions call, the only API call since the runs finished): `{'A': 0.9828789370888875, 'B': 0.017121062911112504}`, pasted under it.
+
+## 2026-12-03: cover message and readability pass
+
+- Cover (author): message without numbers, "swap the two responses: one verdict swings, the other holds"; dials kept, left dial labeled "prompted Flash-Lite" (the post's name for the baseline); margins re-measured (top 82, bottom 130, sides 137 px).
+- Readability review applied to the post: FL's ignored sampling parameters stated where its settings are (Gemini 3.6 release notes); P(response 1 better) scoped to calibration and accuracy, clip detail left to `analysis/summary.py`; repeat sizes explained (FL 200 = 100 pairs x 2 orders, D1 100 = first order); MT-Bench introduced and both judges named; opening tightened; calibration section compressed with "differently wrong" first; repeat test moved before the swap ("Ask twice, then swap the order"), companion section retitled; TL;DR split into rerun and companion items; one baseline name ("prompted Flash-Lite"); description "a third of the cost"; "bitwise" once; Platt glossed; "Where this can break" as a bold lead-in.
+- Figures: baseline named "Flash-Lite (prompted)"; reliability labels placed away from the curve, diagonal, points and each other; title "Calibration error: a tie within the intervals, leaning opposite ways".
