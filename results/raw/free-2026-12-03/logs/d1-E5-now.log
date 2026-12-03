@@ -1,0 +1,20 @@
+2026-12-03T05:57:16Z E5 (gemini-decision-1): 430 tasks, 0 done, 430 to go; cap so far 2826 requests, 3,989,288 tokens
+2026-12-03T06:06:04Z E5: 25/430 sent this run (25 ok, 0 gave up); cap 2851 req, 4,336,908 tok
+2026-12-03T06:15:38Z E5: 50/430 sent this run (50 ok, 0 gave up); cap 2876 req, 4,700,193 tok
+2026-12-03T06:25:17Z E5: 75/430 sent this run (75 ok, 0 gave up); cap 2901 req, 5,067,288 tok
+2026-12-03T06:34:43Z E5: 100/430 sent this run (100 ok, 0 gave up); cap 2926 req, 5,427,373 tok
+2026-12-03T06:43:52Z E5: 125/430 sent this run (125 ok, 0 gave up); cap 2951 req, 5,773,543 tok
+2026-12-03T06:53:34Z E5: 150/430 sent this run (150 ok, 0 gave up); cap 2976 req, 6,145,028 tok
+2026-12-03T06:57:01Z E5: 175/430 sent this run (175 ok, 0 gave up); cap 3001 req, 6,260,453 tok
+2026-12-03T06:59:43Z E5: 200/430 sent this run (200 ok, 0 gave up); cap 3026 req, 6,363,194 tok
+2026-12-03T07:02:01Z E5: 225/430 sent this run (225 ok, 0 gave up); cap 3051 req, 6,450,866 tok
+2026-12-03T07:04:47Z E5: 250/430 sent this run (250 ok, 0 gave up); cap 3076 req, 6,556,072 tok
+2026-12-03T07:07:35Z E5: 275/430 sent this run (275 ok, 0 gave up); cap 3101 req, 6,661,054 tok
+2026-12-03T07:10:09Z E5: 300/430 sent this run (300 ok, 0 gave up); cap 3126 req, 6,757,916 tok
+2026-12-03T07:13:00Z E5: 325/430 sent this run (325 ok, 0 gave up); cap 3151 req, 6,865,659 tok
+2026-12-03T07:15:28Z E5: 350/430 sent this run (350 ok, 0 gave up); cap 3176 req, 6,959,204 tok
+2026-12-03T07:17:46Z E5: 375/430 sent this run (375 ok, 0 gave up); cap 3201 req, 7,046,999 tok
+2026-12-03T07:20:41Z E5: 400/430 sent this run (400 ok, 0 gave up); cap 3226 req, 7,157,132 tok
+2026-12-03T07:23:00Z E5: 425/430 sent this run (425 ok, 0 gave up); cap 3251 req, 7,244,984 tok
+2026-12-03T07:23:32Z E5: 430/430 sent this run (430 ok, 0 gave up); cap 3256 req, 7,265,240 tok
+2026-12-03T07:23:32Z E5 finished: {'ok': 430, 'failed': 0, 'todo': 430}

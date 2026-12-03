@@ -1,0 +1,10 @@
+2026-12-03T05:29:30Z E8 (gemini-3.5-flash-lite): 200 tasks, 0 done, 200 to go; cap so far 1218 requests, 1,871,892 tokens
+2026-12-03T05:29:57Z E8: 25/200 sent this run (25 ok, 0 gave up); cap 1243 req, 1,925,840 tok
+2026-12-03T05:30:24Z E8: 50/200 sent this run (50 ok, 0 gave up); cap 1268 req, 1,971,276 tok
+2026-12-03T05:30:49Z E8: 75/200 sent this run (75 ok, 0 gave up); cap 1293 req, 2,028,373 tok
+2026-12-03T05:31:16Z E8: 100/200 sent this run (100 ok, 0 gave up); cap 1318 req, 2,055,926 tok
+2026-12-03T05:31:44Z E8: 125/200 sent this run (125 ok, 0 gave up); cap 1343 req, 2,094,071 tok
+2026-12-03T05:32:10Z E8: 150/200 sent this run (150 ok, 0 gave up); cap 1368 req, 2,129,209 tok
+2026-12-03T05:32:35Z E8: 175/200 sent this run (175 ok, 0 gave up); cap 1393 req, 2,155,770 tok
+2026-12-03T05:33:02Z E8: 200/200 sent this run (200 ok, 0 gave up); cap 1418 req, 2,186,938 tok
+2026-12-03T05:33:02Z E8 finished: {'ok': 200, 'failed': 0, 'todo': 200}

@@ -1,0 +1,14 @@
+2026-12-03T05:52:07Z E3 (gemini-3.5-flash-lite): 300 tasks, 0 done, 300 to go; cap so far 2628 requests, 3,800,027 tokens
+2026-12-03T05:52:34Z E3: 25/300 sent this run (25 ok, 0 gave up); cap 2653 req, 3,847,361 tok
+2026-12-03T05:53:00Z E3: 50/300 sent this run (50 ok, 0 gave up); cap 2678 req, 3,908,921 tok
+2026-12-03T05:53:25Z E3: 75/300 sent this run (75 ok, 0 gave up); cap 2703 req, 3,949,115 tok
+2026-12-03T05:53:52Z E3: 100/300 sent this run (100 ok, 0 gave up); cap 2728 req, 4,011,067 tok
+2026-12-03T05:54:18Z E3: 125/300 sent this run (125 ok, 0 gave up); cap 2753 req, 4,053,372 tok
+2026-12-03T05:54:44Z E3: 150/300 sent this run (150 ok, 0 gave up); cap 2778 req, 4,076,110 tok
+2026-12-03T05:55:11Z E3: 175/300 sent this run (175 ok, 0 gave up); cap 2803 req, 4,114,741 tok
+2026-12-03T05:55:37Z E3: 200/300 sent this run (200 ok, 0 gave up); cap 2828 req, 4,152,291 tok
+2026-12-03T05:56:03Z E3: 225/300 sent this run (225 ok, 0 gave up); cap 2853 req, 4,186,046 tok
+2026-12-03T05:56:30Z E3: 250/300 sent this run (250 ok, 0 gave up); cap 2878 req, 4,210,956 tok
+2026-12-03T05:56:56Z E3: 275/300 sent this run (275 ok, 0 gave up); cap 2903 req, 4,251,394 tok
+2026-12-03T05:57:21Z E3: 300/300 sent this run (300 ok, 0 gave up); cap 2928 req, 4,272,663 tok
+2026-12-03T05:57:21Z E3 finished: {'ok': 300, 'failed': 0, 'todo': 300}

@@ -1,0 +1,124 @@
+2026-12-02T23:58:36Z == E1
+2026-12-02T23:58:37Z E1 (gemini-decision-1): 2000 tasks, 0 done, 2000 to go; cap so far 25 requests, 144,826 tokens
+2026-12-02T23:59:46Z E1: 25/2000 sent this run (25 ok, 0 gave up); cap 50 req, 185,669 tok
+2026-12-03T00:01:00Z E1: 50/2000 sent this run (50 ok, 0 gave up); cap 75 req, 230,962 tok
+2026-12-03T00:02:05Z E1: 75/2000 sent this run (75 ok, 0 gave up); cap 100 req, 269,676 tok
+2026-12-03T00:02:55Z E1: 100/2000 sent this run (100 ok, 0 gave up); cap 125 req, 299,932 tok
+2026-12-03T00:04:12Z E1: 125/2000 sent this run (125 ok, 0 gave up); cap 150 req, 346,196 tok
+2026-12-03T00:04:57Z E1: 150/2000 sent this run (150 ok, 0 gave up); cap 175 req, 373,968 tok
+2026-12-03T00:05:43Z E1: 175/2000 sent this run (175 ok, 0 gave up); cap 200 req, 400,284 tok
+2026-12-03T00:07:21Z E1: 200/2000 sent this run (200 ok, 0 gave up); cap 225 req, 461,380 tok
+2026-12-03T00:08:38Z E1: 225/2000 sent this run (225 ok, 0 gave up); cap 250 req, 504,717 tok
+2026-12-03T00:09:25Z E1: 250/2000 sent this run (250 ok, 0 gave up); cap 275 req, 534,228 tok
+2026-12-03T00:10:27Z E1: 275/2000 sent this run (275 ok, 0 gave up); cap 300 req, 569,306 tok
+2026-12-03T00:11:27Z E1: 300/2000 sent this run (300 ok, 0 gave up); cap 325 req, 607,826 tok
+2026-12-03T00:12:22Z E1: 325/2000 sent this run (325 ok, 0 gave up); cap 350 req, 639,859 tok
+2026-12-03T00:13:31Z E1: 350/2000 sent this run (350 ok, 0 gave up); cap 375 req, 680,962 tok
+2026-12-03T00:14:32Z E1: 375/2000 sent this run (375 ok, 0 gave up); cap 400 req, 719,084 tok
+2026-12-03T00:15:56Z E1: 400/2000 sent this run (400 ok, 0 gave up); cap 425 req, 767,666 tok
+2026-12-03T00:17:11Z E1: 425/2000 sent this run (425 ok, 0 gave up); cap 450 req, 814,124 tok
+2026-12-03T00:18:35Z E1: 450/2000 sent this run (450 ok, 0 gave up); cap 475 req, 864,964 tok
+2026-12-03T00:19:41Z E1: 475/2000 sent this run (475 ok, 0 gave up); cap 500 req, 903,674 tok
+2026-12-03T00:21:12Z E1: 500/2000 sent this run (500 ok, 0 gave up); cap 525 req, 957,524 tok
+2026-12-03T00:22:06Z E1: 525/2000 sent this run (525 ok, 0 gave up); cap 550 req, 991,092 tok
+2026-12-03T00:22:59Z E1: 550/2000 sent this run (550 ok, 0 gave up); cap 575 req, 1,021,234 tok
+2026-12-03T00:24:04Z E1: 575/2000 sent this run (575 ok, 0 gave up); cap 600 req, 1,062,285 tok
+2026-12-03T00:25:10Z E1: 600/2000 sent this run (600 ok, 0 gave up); cap 625 req, 1,101,902 tok
+2026-12-03T00:26:00Z E1: 625/2000 sent this run (625 ok, 0 gave up); cap 650 req, 1,130,379 tok
+2026-12-03T00:26:56Z E1: 650/2000 sent this run (650 ok, 0 gave up); cap 675 req, 1,165,396 tok
+2026-12-03T00:27:54Z E1: 675/2000 sent this run (675 ok, 0 gave up); cap 700 req, 1,199,353 tok
+2026-12-03T00:28:58Z E1: 700/2000 sent this run (700 ok, 0 gave up); cap 725 req, 1,236,892 tok
+2026-12-03T00:30:13Z E1: 725/2000 sent this run (725 ok, 0 gave up); cap 750 req, 1,281,855 tok
+2026-12-03T00:31:11Z E1: 750/2000 sent this run (750 ok, 0 gave up); cap 775 req, 1,318,330 tok
+2026-12-03T00:32:11Z E1: 775/2000 sent this run (775 ok, 0 gave up); cap 800 req, 1,354,809 tok
+2026-12-03T00:32:59Z E1: 800/2000 sent this run (800 ok, 0 gave up); cap 825 req, 1,385,727 tok
+2026-12-03T00:33:58Z E1: 825/2000 sent this run (825 ok, 0 gave up); cap 850 req, 1,424,402 tok
+2026-12-03T00:34:58Z E1: 850/2000 sent this run (850 ok, 0 gave up); cap 875 req, 1,462,307 tok
+2026-12-03T00:36:05Z E1: 875/2000 sent this run (875 ok, 0 gave up); cap 900 req, 1,505,607 tok
+2026-12-03T00:36:58Z E1: 900/2000 sent this run (900 ok, 0 gave up); cap 925 req, 1,539,652 tok
+2026-12-03T00:37:47Z E1: 925/2000 sent this run (925 ok, 0 gave up); cap 950 req, 1,570,961 tok
+2026-12-03T00:38:44Z E1: 950/2000 sent this run (950 ok, 0 gave up); cap 975 req, 1,607,380 tok
+2026-12-03T00:40:00Z E1: 975/2000 sent this run (975 ok, 0 gave up); cap 1000 req, 1,656,715 tok
+2026-12-03T00:40:52Z E1: 1000/2000 sent this run (1000 ok, 0 gave up); cap 1025 req, 1,690,067 tok
+2026-12-03T00:41:56Z E1: 1025/2000 sent this run (1025 ok, 0 gave up); cap 1050 req, 1,731,186 tok
+2026-12-03T00:42:53Z E1: 1050/2000 sent this run (1050 ok, 0 gave up); cap 1075 req, 1,768,863 tok
+2026-12-03T00:43:41Z E1: 1075/2000 sent this run (1075 ok, 0 gave up); cap 1100 req, 1,800,195 tok
+2026-12-03T00:44:44Z E1: 1100/2000 sent this run (1100 ok, 0 gave up); cap 1125 req, 1,841,531 tok
+2026-12-03T00:45:58Z E1: 1125/2000 sent this run (1125 ok, 0 gave up); cap 1150 req, 1,890,364 tok
+2026-12-03T00:45:59Z E1:hs3-1710:21: HTTP 503, retry 1 in 4 s
+2026-12-03T00:46:50Z E1: 1150/2000 sent this run (1150 ok, 0 gave up); cap 1176 req, 1,925,636 tok
+2026-12-03T00:47:46Z E1: 1175/2000 sent this run (1175 ok, 0 gave up); cap 1201 req, 1,963,121 tok
+2026-12-03T00:48:51Z E1: 1200/2000 sent this run (1200 ok, 0 gave up); cap 1226 req, 2,006,330 tok
+2026-12-03T00:50:09Z E1: 1225/2000 sent this run (1225 ok, 0 gave up); cap 1251 req, 2,057,815 tok
+2026-12-03T00:51:00Z E1: 1250/2000 sent this run (1250 ok, 0 gave up); cap 1276 req, 2,092,110 tok
+2026-12-03T00:52:10Z E1: 1275/2000 sent this run (1275 ok, 0 gave up); cap 1301 req, 2,135,907 tok
+2026-12-03T00:53:11Z E1: 1300/2000 sent this run (1300 ok, 0 gave up); cap 1326 req, 2,179,344 tok
+2026-12-03T00:54:03Z E1: 1325/2000 sent this run (1325 ok, 0 gave up); cap 1351 req, 2,214,174 tok
+2026-12-03T00:55:01Z E1: 1350/2000 sent this run (1350 ok, 0 gave up); cap 1376 req, 2,252,803 tok
+2026-12-03T00:56:05Z E1: 1375/2000 sent this run (1375 ok, 0 gave up); cap 1401 req, 2,295,556 tok
+2026-12-03T00:56:56Z E1: 1400/2000 sent this run (1400 ok, 0 gave up); cap 1426 req, 2,329,565 tok
+2026-12-03T00:58:04Z E1: 1425/2000 sent this run (1425 ok, 0 gave up); cap 1451 req, 2,375,057 tok
+2026-12-03T00:59:02Z E1: 1450/2000 sent this run (1450 ok, 0 gave up); cap 1476 req, 2,413,787 tok
+2026-12-03T00:59:57Z E1: 1475/2000 sent this run (1475 ok, 0 gave up); cap 1501 req, 2,450,708 tok
+2026-12-03T01:00:50Z E1: 1500/2000 sent this run (1500 ok, 0 gave up); cap 1526 req, 2,485,661 tok
+2026-12-03T01:01:44Z E1: 1525/2000 sent this run (1525 ok, 0 gave up); cap 1551 req, 2,521,339 tok
+2026-12-03T01:02:45Z E1: 1550/2000 sent this run (1550 ok, 0 gave up); cap 1576 req, 2,561,927 tok
+2026-12-03T01:03:35Z E1: 1575/2000 sent this run (1575 ok, 0 gave up); cap 1601 req, 2,595,736 tok
+2026-12-03T01:04:38Z E1: 1600/2000 sent this run (1600 ok, 0 gave up); cap 1626 req, 2,637,475 tok
+2026-12-03T01:05:13Z E1: 1625/2000 sent this run (1625 ok, 0 gave up); cap 1651 req, 2,661,038 tok
+2026-12-03T01:05:58Z E1: 1650/2000 sent this run (1650 ok, 0 gave up); cap 1676 req, 2,690,646 tok
+2026-12-03T01:07:03Z E1: 1675/2000 sent this run (1675 ok, 0 gave up); cap 1701 req, 2,734,200 tok
+2026-12-03T01:08:15Z E1: 1700/2000 sent this run (1700 ok, 0 gave up); cap 1726 req, 2,781,183 tok
+2026-12-03T01:09:03Z E1: 1725/2000 sent this run (1725 ok, 0 gave up); cap 1751 req, 2,813,540 tok
+2026-12-03T01:09:45Z E1: 1750/2000 sent this run (1750 ok, 0 gave up); cap 1776 req, 2,841,931 tok
+2026-12-03T01:10:30Z E1: 1775/2000 sent this run (1775 ok, 0 gave up); cap 1801 req, 2,871,798 tok
+2026-12-03T01:11:29Z E1: 1800/2000 sent this run (1800 ok, 0 gave up); cap 1826 req, 2,910,756 tok
+2026-12-03T01:12:49Z E1: 1825/2000 sent this run (1825 ok, 0 gave up); cap 1851 req, 2,964,900 tok
+2026-12-03T01:13:55Z E1: 1850/2000 sent this run (1850 ok, 0 gave up); cap 1876 req, 3,008,639 tok
+2026-12-03T01:15:04Z E1: 1875/2000 sent this run (1875 ok, 0 gave up); cap 1901 req, 3,054,694 tok
+2026-12-03T01:16:00Z E1: 1900/2000 sent this run (1900 ok, 0 gave up); cap 1926 req, 3,091,273 tok
+2026-12-03T01:17:07Z E1: 1925/2000 sent this run (1925 ok, 0 gave up); cap 1951 req, 3,136,375 tok
+2026-12-03T01:18:06Z E1: 1950/2000 sent this run (1950 ok, 0 gave up); cap 1976 req, 3,175,742 tok
+2026-12-03T01:18:55Z E1: 1975/2000 sent this run (1975 ok, 0 gave up); cap 2001 req, 3,209,277 tok
+2026-12-03T01:20:09Z E1: 2000/2000 sent this run (2000 ok, 0 gave up); cap 2026 req, 3,258,328 tok
+2026-12-03T01:20:09Z E1 finished: {'ok': 2000, 'failed': 0, 'todo': 2000}
+2026-12-03T01:20:09Z == E4_d1
+2026-12-03T01:20:10Z E4_d1 (gemini-decision-1): 800 tasks, 0 done, 800 to go; cap so far 2026 requests, 3,258,328 tokens
+2026-12-03T01:20:45Z E4_d1: 25/800 sent this run (25 ok, 0 gave up); cap 2051 req, 3,281,707 tok
+2026-12-03T01:21:22Z E4_d1: 50/800 sent this run (50 ok, 0 gave up); cap 2076 req, 3,306,240 tok
+2026-12-03T01:22:02Z E4_d1: 75/800 sent this run (75 ok, 0 gave up); cap 2101 req, 3,332,567 tok
+2026-12-03T01:22:36Z E4_d1: 100/800 sent this run (100 ok, 0 gave up); cap 2126 req, 3,355,628 tok
+2026-12-03T01:23:06Z E4_d1: 125/800 sent this run (125 ok, 0 gave up); cap 2151 req, 3,375,432 tok
+2026-12-03T01:23:33Z E4_d1: 150/800 sent this run (150 ok, 0 gave up); cap 2176 req, 3,393,770 tok
+2026-12-03T01:24:01Z E4_d1: 175/800 sent this run (175 ok, 0 gave up); cap 2201 req, 3,411,653 tok
+2026-12-03T01:24:27Z E4_d1: 200/800 sent this run (200 ok, 0 gave up); cap 2226 req, 3,429,514 tok
+2026-12-03T01:24:55Z E4_d1: 225/800 sent this run (225 ok, 0 gave up); cap 2251 req, 3,448,473 tok
+2026-12-03T01:25:29Z E4_d1: 250/800 sent this run (250 ok, 0 gave up); cap 2276 req, 3,471,036 tok
+2026-12-03T01:26:11Z E4_d1: 275/800 sent this run (275 ok, 0 gave up); cap 2301 req, 3,498,765 tok
+2026-12-03T01:26:42Z E4_d1: 300/800 sent this run (300 ok, 0 gave up); cap 2326 req, 3,519,224 tok
+2026-12-03T01:27:19Z E4_d1: 325/800 sent this run (325 ok, 0 gave up); cap 2351 req, 3,544,477 tok
+2026-12-03T01:28:00Z E4_d1: 350/800 sent this run (350 ok, 0 gave up); cap 2376 req, 3,571,546 tok
+2026-12-03T01:28:38Z E4_d1: 375/800 sent this run (375 ok, 0 gave up); cap 2401 req, 3,597,049 tok
+2026-12-03T01:29:10Z E4_d1: 400/800 sent this run (400 ok, 0 gave up); cap 2426 req, 3,618,798 tok
+2026-12-03T01:29:48Z E4_d1: 425/800 sent this run (425 ok, 0 gave up); cap 2451 req, 3,643,271 tok
+2026-12-03T01:30:15Z E4_d1: 450/800 sent this run (450 ok, 0 gave up); cap 2476 req, 3,661,420 tok
+2026-12-03T01:30:52Z E4_d1: 475/800 sent this run (475 ok, 0 gave up); cap 2501 req, 3,686,297 tok
+2026-12-03T01:31:32Z E4_d1: 500/800 sent this run (500 ok, 0 gave up); cap 2526 req, 3,712,400 tok
+2026-12-03T01:32:10Z E4_d1: 525/800 sent this run (525 ok, 0 gave up); cap 2551 req, 3,737,992 tok
+2026-12-03T01:32:45Z E4_d1: 550/800 sent this run (550 ok, 0 gave up); cap 2576 req, 3,760,906 tok
+2026-12-03T01:33:20Z E4_d1: 575/800 sent this run (575 ok, 0 gave up); cap 2601 req, 3,784,938 tok
+2026-12-03T01:33:52Z E4_d1: 600/800 sent this run (600 ok, 0 gave up); cap 2626 req, 3,806,074 tok
+2026-12-03T01:34:24Z E4_d1: 625/800 sent this run (625 ok, 0 gave up); cap 2651 req, 3,827,723 tok
+2026-12-03T01:35:06Z E4_d1: 650/800 sent this run (650 ok, 0 gave up); cap 2676 req, 3,855,492 tok
+2026-12-03T01:35:42Z E4_d1: 675/800 sent this run (675 ok, 0 gave up); cap 2701 req, 3,879,710 tok
+2026-12-03T01:36:15Z E4_d1: 700/800 sent this run (700 ok, 0 gave up); cap 2726 req, 3,901,804 tok
+2026-12-03T01:36:43Z E4_d1: 725/800 sent this run (725 ok, 0 gave up); cap 2751 req, 3,920,333 tok
+2026-12-03T01:37:18Z E4_d1: 750/800 sent this run (750 ok, 0 gave up); cap 2776 req, 3,943,638 tok
+2026-12-03T01:37:50Z E4_d1: 775/800 sent this run (775 ok, 0 gave up); cap 2801 req, 3,964,921 tok
+2026-12-03T01:38:27Z E4_d1: 800/800 sent this run (800 ok, 0 gave up); cap 2826 req, 3,989,288 tok
+2026-12-03T01:38:27Z E4_d1 finished: {'ok': 800, 'failed': 0, 'todo': 800}
+2026-12-03T01:38:28Z == E5
+2026-12-03T01:38:28Z E5 (gemini-decision-1): 430 tasks, 0 done, 430 to go; cap so far 2826 requests, 3,989,288 tokens
+2026-12-03T01:38:28Z sleeping 628.9 min: E5 gate: 12 h after the last E1 first-order call on the E5 pairs (2026-12-03T12:07:21.274680+00:00)
+Terminated
+2026-12-03T05:57:13Z E5 exited 143
