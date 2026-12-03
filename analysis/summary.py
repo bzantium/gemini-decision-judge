@@ -285,11 +285,12 @@ def e5_independence(R):
     e5 = R.exp("E5")
     base = {r["pair_id"]: r for r in e5 if r["condition"] == "a"}
     header = ["condition", "what is in the request", "pairs", "bitwise_same_as_alone", "choice_changed",
-              "max_abs_diff_p_a"]
+              "max_abs_diff_p_a", "mean_input_tokens"]
     rows = []
+    tok = lambda c: round(float(np.mean([_tokens(r)[0] for r in e5 if r["condition"] == c])), 1)  # noqa: E731
     for cond, desc in E5_CONDITIONS:
         if cond == "a":
-            rows.append([cond, desc, len(base), "", "", ""])
+            rows.append([cond, desc, len(base), "", "", "", tok(cond)])
             continue
         other = {r["pair_id"]: r for r in e5 if r["condition"] == cond}
         ids = sorted(set(base) & set(other))
@@ -302,7 +303,7 @@ def e5_independence(R):
             same += pa == pb
             changed += base[i]["answers"]["pref_choice"].get("choice") != other[i]["answers"]["pref_choice"].get("choice")
             diff = max(diff, abs(float(pa["A"]) - float(pb["A"])))
-        rows.append([cond, desc, len(ids), *((same, changed, f"{diff:.3g}") if ids else ("", "", ""))])
+        rows.append([cond, desc, len(ids), *((same, changed, f"{diff:.3g}") if ids else ("", "", "")), tok(cond)])
     return header, rows
 
 
@@ -365,6 +366,50 @@ def e7_throughput(R):
         per_day = bounds[bind]
         rows.append([name, ", ".join(f"{k}={v:,}" for k, v in lim.items()), round(tok, 1), bind,
                      per_day, per_day, per_day // 2])  # fmt: skip
+    return header, rows
+
+
+def order_swap(R):
+    """How far each judge's P(response 1 better) moves when the order is swapped, on the common
+    pairs: flips, pairs whose two orders differ by 0.5 or more, and pairs that go from one end
+    (<= 0.2) to the other (>= 0.8); among the flipped pairs, the median gap between the two orders
+    and the share with both orders inside [0.35, 0.65]."""
+    d1, fl, common = _judges(R)
+    header = ["judge", "pairs", "flips", "flip_rate", "gap_ge_0_5", "end_to_end", "median_gap", "max_gap",
+              "flipped_median_gap", "flipped_near_half"]
+    rows = []
+    for name, prs in ((D1, d1), (FL, fl)):
+        if not common:
+            break
+        a = np.array([prs[i]["p"]["12"] for i in common])
+        b = np.array([prs[i]["p"]["21"] for i in common])
+        _, _, flip = arrays(prs, common)
+        gap = np.abs(a - b)
+        ends = ((a <= 0.2) & (b >= 0.8)) | ((a >= 0.8) & (b <= 0.2))
+        f = flip.astype(bool)
+        near = (np.abs(a - 0.5) <= 0.15) & (np.abs(b - 0.5) <= 0.15)
+        rows.append([name, len(common), int(flip.sum()), r4(flip.mean()), int((gap >= 0.5).sum()),
+                     int(ends.sum()), r4(np.median(gap)), r4(gap.max()), r4(np.median(gap[f])),
+                     r4(near[f].mean())])  # fmt: skip
+    return header, rows
+
+
+def order_grid(R, bins=10):
+    """Pairs per cell of (p1 with response 1 shown first, p1 with it shown second), 10 x 10 equal
+    bins on [0, 1], per judge, on the common pairs. The data of figure order_swap."""
+    d1, fl, common = _judges(R)
+    header = ["judge", "bin_12", "bin_21", "lo_12", "lo_21", "n"]
+    rows = []
+    for name, prs in ((D1, d1), (FL, fl)):
+        if not common:
+            break
+        a = np.array([prs[i]["p"]["12"] for i in common])
+        b = np.array([prs[i]["p"]["21"] for i in common])
+        h, _, _ = np.histogram2d(a, b, bins=bins, range=[[0, 1], [0, 1]])
+        for i in range(bins):
+            for j in range(bins):
+                if h[i, j]:
+                    rows.append([name, i, j, round(i / bins, 2), round(j / bins, 2), int(h[i, j])])
     return header, rows
 
 
@@ -480,7 +525,8 @@ def failures(R):
 
 TABLES = {  # name -> function; the name is the TSV file and the AUTO key
     "progress": progress, "headline": headline, "paired": paired, "reliability": reliability,
-    "length_baseline": length_baseline, "e5_independence": e5_independence, "e7_cost": e7_cost,
+    "length_baseline": length_baseline, "order_swap": order_swap, "order_grid": order_grid,
+    "e5_independence": e5_independence, "e7_cost": e7_cost,
     "e7_throughput": e7_throughput, "e8_repeat": e8_repeat, "e4_headline": e4_headline,
     "e4_paired": e4_paired, "single_order": single_order, "platt": platt, "latency": latency,
     "fl_outputs": fl_outputs, "failures": failures,

@@ -19,14 +19,14 @@ share of repeated calls that pick the other response, next to FL's flip rate on 
 
 ## FL sampled confidence (E3)
 
-Dropped: the Flash-Lite free tier allows 500 requests a day (`docs/notes.md`), and E3 was second
-on the cut list agreed at Gate A.
+Run (300 calls: 100 pairs, first order, k = 5 samples at Flash-Lite's defaults) after billing was
+linked; not summarized here and not cited by the post. Records: `results/raw/free-2026-12-03/E3.jsonl`.
 
 ## Expert votes that disagree (E4)
 
 HelpSteer3's labels are consensus-filtered. Do the calibration and accuracy comparisons hold on
-MT-Bench expert-judged items, where votes can disagree? D1 runs the 400 sampled items, FL the
-first 200 of them (cut list); the tables use the items both judges completed.
+MT-Bench expert-judged items, where votes can disagree? Both judges run the same 400 sampled
+items in both orders; the tables use the items both judges completed.
 
 <!-- AUTO:e4_headline -->
 | judge | pairs | accuracy | brier | log_loss | ece_15 | auroc | flip_rate | mean_confidence | no_preference | source |

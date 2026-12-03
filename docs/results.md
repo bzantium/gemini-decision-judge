@@ -21,9 +21,11 @@ same rendered pair and the same instruction sentence, in both orders. Probes fro
 
 ## Run progress
 
-Requests with an `ok` record per experiment, against the plan (E3 was dropped and E4_fl cut to 200
-items after the Flash-Lite free tier turned out to be 500 requests a day, `docs/notes.md`). Every
-table below covers only what is listed here.
+Requests with an `ok` record per experiment, against the plan. Decision 1 ran entirely on the free
+tier. Flash-Lite started on the free tier, which turned out to allow 500 requests a day; billing
+was linked to the same project on 2026-12-03 04:29 UTC and its remaining calls ran on the paid
+tier (same model and settings; `docs/journal.md`). Every table below covers only what is listed
+here.
 
 <!-- AUTO:progress -->
 | exp | judge | ok_requests | planned | failed_records | first_call_utc | last_call_utc | source |
@@ -117,20 +119,37 @@ The longer-wins baseline: pick the response with more characters.
 | pairs in the headline table | 1,000 | 0.61 |
 <!-- /AUTO:length_baseline -->
 
-## E5. Is an answer the same alone, beside other questions, and 12 hours later?
+## E1/E2. How far does a probability move when the order is swapped?
+
+P(response 1 better) from the call with response 1 shown first against the call with it shown
+second, per pair. `flips` counts pairs whose picked response changes; `gap_ge_0_5` pairs whose two
+probabilities differ by 0.5 or more; `end_to_end` pairs at or below 0.2 in one order and at or above
+0.8 in the other; `flipped_median_gap` and `flipped_near_half` describe only the flipped pairs
+(the median gap between the two orders, and the share with both orders inside [0.35, 0.65]). The grid behind the figure is `results/order_grid.tsv`
+(`docs/figures/order_swap.png`).
+
+<!-- AUTO:order_swap -->
+| judge | pairs | flips | flip_rate | gap_ge_0_5 | end_to_end | median_gap | max_gap | flipped_median_gap | flipped_near_half |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| D1 | 1,000 | 132 | 0.132 | 0 | 0 | 0.0516 | 0.4114 | 0.1215 | 0.75 |
+| FL | 1,000 | 183 | 0.183 | 121 | 89 | 0.05 | 0.98 | 0.6 | 0.1038 |
+<!-- /AUTO:order_swap -->
+
+## E5. Is an answer the same alone and beside other questions?
 
 On 100 of the pairs (first order), the `pref_choice` probabilities of each condition compared with
 the same question asked alone. `bitwise_same_as_alone` counts pairs whose probabilities are
 equal to the last bit; condition `a2` is the noise floor (the alone request sent again).
+`mean_input_tokens` is the billed input per request: every question's text is billed.
 
 <!-- AUTO:e5_independence -->
-| condition | what is in the request | pairs | bitwise_same_as_alone | choice_changed | max_abs_diff_p_a |
-|---|---|---:|---|---|---|
-| a | alone | 100 |  |  |  |
-| a2 | alone, repeated back to back (noise floor) | 100 | 100 | 0 | 0 |
-| d | +99 related questions on the same pair | 100 | 100 | 0 | 0 |
-| c | +99 unrelated short questions | 100 | 100 | 0 | 0 |
-| f | +999 unrelated short questions (30 pairs) | 30 | 30 | 0 | 0 |
+| condition | what is in the request | pairs | bitwise_same_as_alone | choice_changed | max_abs_diff_p_a | mean_input_tokens |
+|---|---|---:|---|---|---|---:|
+| a | alone | 100 |  |  |  | 1,582.8 |
+| a2 | alone, repeated back to back (noise floor) | 100 | 100 | 0 | 0 | 1,582.8 |
+| d | +99 related questions on the same pair | 100 | 100 | 0 | 0 | 7,189.8 |
+| c | +99 unrelated short questions | 100 | 100 | 0 | 0 | 6,523.8 |
+| f | +999 unrelated short questions (30 pairs) | 30 | 30 | 0 | 0 | 52,934.8 |
 <!-- /AUTO:e5_independence -->
 
 ## E7. What a verdict costs
