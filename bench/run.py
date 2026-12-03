@@ -40,7 +40,7 @@ CAP = {J.D1_MODEL: {"requests": 5000, "tokens": 12_500_000},
 PROBES = {J.D1_MODEL: {"requests": 9, "tokens": 61_000}, J.FL_MODEL: {"requests": 7, "tokens": 3_000}}
 
 D1_LIMITS = {"rpm": 180, "tpm": 40_000}  # client side, below 200 RPM / 50k TPM (rate-limits page)
-FL_START_RPM = 10  # FL free-tier limits are not in the docs; adapted from the first 429
+FL_START_RPM = int(os.environ.get("FL_START_RPM", "10"))  # free-tier limits are undocumented; adapted from the first 429; raise on the paid tier
 MAX_TRANSIENT = 8  # attempts per request on 5xx / timeouts / per-minute 429s
 MAX_HARD_FAILS = 5  # consecutive non-retryable errors before the runner gives up
 E5_GAP_S = 12 * 3600
