@@ -137,7 +137,14 @@ def candidate_dials():
     _dial(ax, s, 44, 21, 30, ps["FL"], s.accent, "prompted Flash-Lite")
     _dial(ax, s, 116, 21, 30, ps["D1"], s.accent2, "Decision 1")
     assert int(sw["D1"]["end_to_end"]) == 0 < int(sw["FL"]["end_to_end"])
-    pk.cover_message(ax, s, 80, 75, "swap the two responses:\none verdict swings, the other holds", ha="center")
+    # which needle is which: solid = response 1 shown first (as A), dotted = shown second (as B)
+    pk.cover_label(ax, s, 22, 25.5, "A first", size=11, color=s.ink)
+    pk.cover_label(ax, s, 66, 25.5, "B first", size=11, color=s.ink, ha="right")
+    a_mid = np.pi * (1 - sum(ps["D1"]) / 2)
+    pk.cover_label(ax, s, 116 + 30 * 0.5 * np.cos(a_mid), 21 + 30 * 0.5 * np.sin(a_mid) + 4.5,
+                   "A first, B first", size=11, color=s.ink, ha="right")  # fmt: skip
+    pk.cover_message(ax, s, 80, 75, "swap the order: one judge flips with confidence,\nthe other barely moves",
+                     ha="center")  # fmt: skip
     return fig
 
 
