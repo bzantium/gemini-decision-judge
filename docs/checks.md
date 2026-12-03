@@ -12,7 +12,9 @@ swap (H3) is read against this rate. 100 pairs, both orders, one repeat: `verdic
 share of repeated calls that pick the other response, next to FL's flip rate on the same pairs.
 
 <!-- AUTO:e8_repeat -->
-(no rows)
+| calls | verdict_changed | mean_abs_p_a_change | same_text | fl_flip_rate_same_pairs | pairs |
+|---:|---:|---:|---:|---:|---:|
+| 200 | 0.07 | 0.063 | 0.47 | 0.17 | 100 |
 <!-- /AUTO:e8_repeat -->
 
 ## FL sampled confidence (E3)
@@ -27,11 +29,22 @@ MT-Bench expert-judged items, where votes can disagree? D1 runs the 400 sampled 
 first 200 of them (cut list); the tables use the items both judges completed.
 
 <!-- AUTO:e4_headline -->
-(no rows)
+| judge | pairs | accuracy | brier | log_loss | ece_15 | auroc | flip_rate | mean_confidence | no_preference | source |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| D1 | 200 | 0.855 | 0.1062 | 0.3395 | 0.1018 | 0.9403 | 0.085 | 0.8046 | 0 | free-2026-12-03/E4_d1.jsonl |
+| FL | 200 | 0.835 | 0.123 | 0.4231 | 0.0972 | 0.9155 | 0.13 | 0.8905 | 10 | free-2026-12-03/E4_fl.jsonl |
 <!-- /AUTO:e4_headline -->
 
 <!-- AUTO:e4_paired -->
-(no rows)
+| metric | pairs | d1 | d1_ci | fl | fl_ci | d1_minus_fl | diff_ci |
+|---|---:|---:|---|---:|---|---:|---|
+| accuracy | 200 | 0.855 | [0.8050, 0.9000] | 0.835 | [0.7850, 0.8825] | 0.02 | [-0.0200, 0.0575] |
+| brier | 200 | 0.1062 | [0.0850, 0.1310] | 0.123 | [0.0879, 0.1604] | -0.0168 | [-0.0390, 0.0050] |
+| log_loss | 200 | 0.3395 | [0.2848, 0.4035] | 0.4231 | [0.2980, 0.5615] | -0.0836 | [-0.1800, 0.0076] |
+| ece_15 | 200 | 0.1018 | [0.0850, 0.1520] | 0.0972 | [0.0670, 0.1490] | 0.0046 | [-0.0368, 0.0552] |
+| auroc | 200 | 0.9403 | [0.9061, 0.9679] | 0.9155 | [0.8721, 0.9534] | 0.0248 | [-0.0025, 0.0539] |
+| mean_confidence | 200 | 0.8046 | [0.7850, 0.8248] | 0.8905 | [0.8697, 0.9099] | -0.0859 | [-0.1028, -0.0692] |
+| flip_rate | 200 | 0.085 | [0.0500, 0.1250] | 0.13 | [0.0900, 0.1800] | -0.045 | [-0.0950, 0.0000] |
 <!-- /AUTO:e4_paired -->
 
 ## Single order, ranking, recalibration, latency (E12)
@@ -42,14 +55,14 @@ order-averaged numbers of the post, on the same pairs:
 <!-- AUTO:single_order -->
 | judge | view | pairs | accuracy | brier | ece_15 | log_loss | auroc |
 |---|---|---:|---:|---:|---:|---:|---:|
-| D1 | order 12 only | 234 | 0.7821 | 0.1521 | 0.0836 | 0.4649 | 0.8735 |
-| D1 | order 21 only | 234 | 0.7863 | 0.1527 | 0.0974 | 0.4674 | 0.879 |
-| D1 | one random order | 234 | 0.7479 | 0.1516 | 0.1037 | 0.4645 | 0.8749 |
-| D1 | order-averaged | 234 | 0.7991 | 0.1498 | 0.0986 | 0.4615 | 0.8847 |
-| FL | order 12 only | 234 | 0.7479 | 0.1872 | 0.1144 | 0.5924 | 0.8139 |
-| FL | order 21 only | 234 | 0.765 | 0.1813 | 0.1259 | 0.5969 | 0.8222 |
-| FL | one random order | 234 | 0.7308 | 0.1999 | 0.1521 | 0.6389 | 0.8007 |
-| FL | order-averaged | 234 | 0.7628 | 0.1623 | 0.0679 | 0.5105 | 0.8437 |
+| D1 | order 12 only | 890 | 0.7685 | 0.156 | 0.069 | 0.4741 | 0.8625 |
+| D1 | order 21 only | 890 | 0.7831 | 0.1595 | 0.0595 | 0.484 | 0.8549 |
+| D1 | one random order | 890 | 0.7764 | 0.1569 | 0.0677 | 0.4781 | 0.86 |
+| D1 | order-averaged | 890 | 0.7764 | 0.1553 | 0.0685 | 0.4737 | 0.864 |
+| FL | order 12 only | 890 | 0.7534 | 0.1854 | 0.1147 | 0.5889 | 0.8177 |
+| FL | order 21 only | 890 | 0.7713 | 0.177 | 0.1026 | 0.572 | 0.8302 |
+| FL | one random order | 890 | 0.764 | 0.1805 | 0.1047 | 0.5818 | 0.8268 |
+| FL | order-averaged | 890 | 0.7691 | 0.1607 | 0.0592 | 0.5037 | 0.8501 |
 <!-- /AUTO:single_order -->
 
 ECE and Brier after a Platt fit (a sigmoid of the log-odds) on a random half of the pairs, scored
@@ -58,8 +71,8 @@ on the other half:
 <!-- AUTO:platt -->
 | judge | fit_pairs | eval_pairs | ece_raw | ece_platt | brier_raw | brier_platt | a | b |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| D1 | 117 | 117 | 0.1173 | 0.1251 | 0.1384 | 0.1398 | 1.789 | 0.466 |
-| FL | 117 | 117 | 0.0951 | 0.1109 | 0.1511 | 0.1589 | 0.673 | 0.378 |
+| D1 | 445 | 445 | 0.0627 | 0.0612 | 0.1617 | 0.1572 | 1.662 | 0.001 |
+| FL | 445 | 445 | 0.0852 | 0.0802 | 0.1763 | 0.1719 | 0.808 | 0.071 |
 <!-- /AUTO:platt -->
 
 Flash-Lite's verbalized `p_a`: how often it contradicts its own `better` field (then `p_a` is
@@ -69,7 +82,9 @@ values (`value:count`):
 <!-- AUTO:fl_outputs -->
 | exp | calls | p_a_contradicts_better | p_a_is_50 | unparsed | p_a_0_or_100 | most_common_p_a |
 |---|---:|---:|---:|---:|---:|---|
-| E2 | 468 | 1 | 0 | 0 | 58 | 95:99 10:80 85:38 0:35 30:28 5:28 |
+| E2 | 1,781 | 3 | 8 | 0 | 235 | 95:389 10:307 0:153 85:123 5:108 20:91 |
+| E8 | 200 | 0 | 1 | 0 | 18 | 95:54 10:31 85:17 40:13 20:12 5:12 |
+| E4_fl | 400 | 1 | 2 | 0 | 192 | 0:106 100:86 95:73 10:40 5:24 85:11 |
 <!-- /AUTO:fl_outputs -->
 
 Per-call latency from this machine (far from the US region the vendor quotes), client wall time
@@ -79,6 +94,7 @@ and the `server-timing` header:
 | exp | judge | calls | client_p50_ms | client_p90_ms | server_p50_ms | server_p90_ms |
 |---|---|---:|---:|---:|---:|---:|
 | E1 | D1 | 2,000 | 463.2 | 556.5 | 432.0 | 494.1 |
-| E2 | FL | 468 | 753.5 | 944.5 | 662.0 | 838.9 |
+| E2 | FL | 1,781 | 798.7 | 969.9 | 762.0 | 879.0 |
 | E4_d1 | D1 | 800 | 483.6 | 645.6 | 435.0 | 595.1 |
+| E4_fl | FL | 400 | 775.2 | 857.9 | 762.0 | 845.1 |
 <!-- /AUTO:latency -->

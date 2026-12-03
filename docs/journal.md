@@ -170,3 +170,8 @@
 - Pace: FL_START_RPM 10 (unchanged), so E2 finishes ~07:00 UTC and E8/E4_fl ~08:00 UTC. Expected cost ~USD 1-2 for FL plus E5 on D1.
 - 05:26 UTC: FL start rate made configurable (`FL_START_RPM` env, default 10) and the FL chain restarted at 60 RPM on the paid tier (the runner is sequential, ~0.75 s per call, so ~57 calls/min observed, no 429s). E2 resumes at 1,040/2,000; E2+E8+E4_fl expected done by ~06:00 UTC.
 - 05:29 UTC: E8 and E4_fl started as separate processes in parallel with E2 (each 60 RPM; ~170 calls/min total on the paid tier). The chain will find them complete when it reaches them.
+
+## 2026-12-03 05:45 UTC: promise revised (author approved)
+- Interim on 890 complete pairs: accuracy D1 .776 vs FL .769 (diff CI [-.012, .030]), Brier .155 vs .161 (CI [-.016, .004]), ECE tie, flip rate .134 vs .188 (CI [-.082, -.026]), FL same-input repeat changes 7% of verdicts (E8), D1 3.3x cheaper per pair. MT-Bench E4 interim (200/400) D1 .855 vs FL .835.
+- The calibration claim ("better calibrated") is not supported: it is a tie. Per the skill this is a new story, so the author was asked; approved: "same accuracy and calibration, flips less, same answer every time, ~3x cheaper". H1 stays in the post as a tie, reported honestly.
+- Next: final summarize when E2 and E4_fl finish (~05:55 UTC); E5 at ~12:00 UTC; then draft against the revised promise.
