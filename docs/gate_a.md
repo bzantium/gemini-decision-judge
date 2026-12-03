@@ -24,7 +24,7 @@ Full detail: `docs/brief.md`, `docs/plan.md`, `docs/checks.md`, `docs/ledger.md`
 **Experiments** (D1 = Decision 1, FL = Flash-Lite; calls planned):
 - E1 `body`: D1 on 1,000 random HS3 pairs x 2 orders: Brier, ECE, accuracy, flip rate, length baseline (D1 2,000).
 - E2 `body`: FL on the same pairs x 2 orders (FL 2,000).
-- E5 `body`: alone, back-to-back repeat, +99 unrelated, +99 related, +999 (30 pairs), 12 h repeat (reuses E1), on 100 pairs (D1 430).
+- E5 `body`: alone, back-to-back repeat, +99 unrelated, +99 related, +999 (30 pairs), on 100 pairs (D1 430).
 - E7 `body`: $ per verdict and pairs per day from E1/E2 usage (0 calls).
 - E8 `repo`: FL plain repeat, noise floor for its flip rate (FL 200).
 - E3 `repo`: FL sampled confidence, 100 pairs x 5 samples (FL 300).

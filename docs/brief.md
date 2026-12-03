@@ -130,8 +130,7 @@
     its flip rate is equal or higher (paired test on the same pairs). Flash-Lite's flip rate is read
     against its own repeat-disagreement rate (E8 check).
   - H4 (independence and determinism): a question's answer is bitwise identical whether asked
-    alone, with 99 unrelated or 99 related questions, or with 999 unrelated ones, and on a repeat
-    call at least 12 hours later. False if any of the 100 test items (30 for the 999-question case)
+    alone, with 99 unrelated or 99 related questions, or with 999 unrelated ones. False if any of the 100 test items (30 for the 999-question case)
     differs at all while the back-to-back repeat of the alone request is bitwise identical; if that
     repeat itself differs, companion effects are judged against it as the noise floor.
   - H5 (cost): one Decision 1 verdict with its probability is at least 2.5x cheaper than one
@@ -146,7 +145,7 @@
   | 1 | A judge that answers in probabilities | Decision 1 returns a probability per option instead of text; one paragraph on the request; what I ran (1,000 HelpSteer3 pairs, both judges, both orders); TL;DR. Hands on: are those probabilities honest? | 400 |
   | 2 | Are the probabilities honest? | Brier, ECE and the reliability diagram (main figure) for both judges, accuracy next to them and the longer-wins baseline in one sentence; labels are consensus-filtered. Hands on: honest about the content, or about which response came first? | 650 |
   | 3 | Swap the responses | flip rate of each judge on the same pairs. Hands on: is the answer about this pair, or about what else is in the request? | 400 |
-  | 4 | Alone or beside 999 others | one input with many questions; the answer is bitwise the same alone, beside 99 related questions on the same pair, and 12 hours later; 99 and 999 unrelated fillers test the vendor's "independent questions" claim. Hands on: so several criteria about one pair can share a request (packing many pairs into one input was not tested, one limitation sentence); what does a verdict cost? | 450 |
+  | 4 | Alone or beside 999 others | one input with many questions; the answer is bitwise the same alone, beside 99 related questions on the same pair; 99 and 999 unrelated fillers test the vendor's "independent questions" claim. Hands on: so several criteria about one pair can share a request (packing many pairs into one input was not tested, one limitation sentence); what does a verdict cost? | 450 |
   | 5 | What a verdict costs | $ per verdict from usage tokens (questions are billed) and pairs per day on a free key, for both judges | 400 |
   | 6 | When to hand the verdict to Decision 1 | the decision in one table, where it breaks, then the "How it was measured" note: two or three sentences in total, at most one per check (FL's repeat noise, sampled confidence, MT-Bench expert votes, single-order and Platt-fit numbers), linking `docs/checks.md` in the repo | 400 |
 
