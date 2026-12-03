@@ -162,3 +162,9 @@
 ## 2026-12-03 (KST ~12:30): author decision on Flash-Lite pacing
 
 - Author declined a second project (would breach the Gemini API terms on circumventing quotas) and paid tier. Decision: body first. E2 (FL, 1,000 pairs x 2 orders) keeps running first at 500 RPD; when E2 completes (~2026-12-06 afternoon KST), final analysis and the draft start immediately. E8 and E4_fl (repo checks) keep running afterwards and fill the repo tables when done; the post does not wait for them.
+
+## 2026-12-03 04:29 UTC: billing linked, Flash-Lite moves to the paid tier
+
+- Author linked billing to the project (same key). Cap for paid calls: USD 5 (proposed to the author; stop and ask if it would be exceeded). Paid-tier data is not used for training.
+- The sleeping FL chain (free-tier 500 RPD) was stopped; `fl_limits.jsonl` (the learned free-tier day limit) was moved to `fl_limits.jsonl.free-tier` so the new runner doesn't apply it; a FL-only chain (E2, E8, E4_fl; E3 still skipped) restarted at 04:29:52 UTC on the same tag and resumed E2 at 468/2000. Records before 04:29 UTC are free tier, after are paid tier; same model, merged as one set.
+- Pace: FL_START_RPM 10 (unchanged), so E2 finishes ~07:00 UTC and E8/E4_fl ~08:00 UTC. Expected cost ~USD 1-2 for FL plus E5 on D1.
