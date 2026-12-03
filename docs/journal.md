@@ -178,3 +178,12 @@
 - 05:50 UTC: E2 complete (2,000/2,000). The free-tier fallbacks in `plan_override.json` (E4_fl cut to 200 items, E3 skipped) were quota-driven, not scope decisions; on the paid tier they are lifted (old file kept as `plan_override.json.free-tier`). E4_fl extends to the full 400 MT-Bench items (matching E4_d1) and E3 runs (FL sampled confidence, 300 calls), ~1,100 FL calls, < USD 1.
 - 06:00 UTC: E5 started now instead of waiting for the 12 h gate (E5_GAP_S=0). Author decision: the late repeat E5(g) is dropped from the post and the repo (no new calls were tied to it); H4 is now "bitwise the same alone and beside 99/999 other questions", with the back-to-back repeat (a') as the noise floor. summary.py no longer reports (g).
 - 07:24 UTC: E5 complete (430/430, 0 failures). pref_choice probabilities bitwise identical to the alone request in every pair: back-to-back repeat 100/100, +99 related 100/100, +99 unrelated 100/100, +999 unrelated 30/30. H4 holds. All planned experiments done; next: draft against the revised promise.
+
+## 2026-12-03: Phase 3, the post draft
+
+- Draft filled against the revised promise (blog branch `decision1-judge`, `_posts/2026-12-07-gemini-decision-judge.md`); title "A Steadier Judge, Not a Better One: Gemini Decision 1 on Human Preference Pairs".
+- New analysis tables, no new calls: `order_swap` and `order_grid` (how far P(response 1 better) moves between the two orders; D1 never by 0.5 or more, FL 89 pairs end to end), and `mean_input_tokens` per E5 condition (1,583 alone, 52,935 with 999 fillers). New figure `docs/figures/order_swap.png`; reliability figure retitled to the tie.
+- Cover: three candidates in `docs/figures/covers.png` (A ruler on paper, cost; B fan-out on night, bitwise answers; C order-swap fields on ink); A picked, it adds the cost the title doesn't say.
+- Stale text fixed: E3 ran (300 calls, not summarized, not cited); E4_fl covers all 400 items; Flash-Lite's tier switch noted in results.md; E5 heading without the dropped 12 h repeat; README filled.
+- Fresh-eyes passes: reader and checker. Fixed: averaging defined, AUROC edge stated, MT-Bench Brier stated as the one CI that excludes zero, "much of why" softened, free-key numbers attributed (documented limit vs observed 429), E5 first order stated, Platt numbers for both judges.
+- Not run: the post's code block (no API calls in this phase); run it before publishing.

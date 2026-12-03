@@ -4,8 +4,7 @@
 #   RUN_TAG=free-2026-12-03 bash scripts/launch.sh             # background, survives the shell
 # Decision 1 and Flash-Lite have separate quotas, so their chains run in parallel; inside a chain
 # each experiment is its own process (bench/run.py), which resumes from its JSONL on restart.
-# D1: E1, E4_d1, then E5 (E5 waits until 12 h after E1's first-order calls on its 100 pairs, so
-# E4 runs in that gap). FL: E2, E8, E4_fl, E3.
+# D1: E1, E4_d1, E5. FL: E2, E8, E4_fl, E3.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 : "${RUN_TAG:?set RUN_TAG, e.g. free-<YYYY-MM-DD>}"
