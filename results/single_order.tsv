@@ -1,0 +1,9 @@
+judge	view	pairs	accuracy	brier	ece_15	log_loss	auroc
+D1	order 12 only	234	0.7821	0.1521	0.0836	0.4649	0.8735
+D1	order 21 only	234	0.7863	0.1527	0.0974	0.4674	0.879
+D1	one random order	234	0.7479	0.1516	0.1037	0.4645	0.8749
+D1	order-averaged	234	0.7991	0.1498	0.0986	0.4615	0.8847
+FL	order 12 only	234	0.7479	0.1872	0.1144	0.5924	0.8139
+FL	order 21 only	234	0.765	0.1813	0.1259	0.5969	0.8222
+FL	one random order	234	0.7308	0.1999	0.1521	0.6389	0.8007
+FL	order-averaged	234	0.7628	0.1623	0.0679	0.5105	0.8437
