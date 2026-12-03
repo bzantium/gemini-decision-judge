@@ -40,6 +40,8 @@ def reliability(size="blog"):
     head = _headline()
     t = pk.current()
     n = head["D1"]["pairs"]
+    ece = next(r for r in tsv("paired") if r["metric"] == "ece_15")
+    lo, hi = (float(v) for v in ece["diff_ci"].strip("[]").split(","))
     title = ("Calibration error: a tie within the intervals, leaning opposite ways"
              if _lean(head["D1"]) != _lean(head["FL"])
              else f"Calibration error: a tie within the intervals, both {_lean(head['D1'])}confident")  # fmt: skip
@@ -47,7 +49,9 @@ def reliability(size="blog"):
         size, ncols=2, height=7.2, title=title,
         subtitle=(f"Human share for response 1 by the judge's P(response 1 better), both orders averaged; "
                   f"{int(n):,} pairs, 15 bins"),
-        note="Numbers next to the points are pairs per bin. Source: results/reliability.tsv", wspace=0.18,
+        note=(f"ECE difference, Decision 1 minus Flash-Lite: 95% interval [{lo:.3f}, {hi:.3f}]"
+              f"{' includes zero' if lo <= 0 <= hi else ''}. Labels: pairs per bin. "
+              "Source: results/reliability.tsv, paired.tsv"), wspace=0.18,
     )  # fmt: skip
     for ax, (judge, color) in zip(axes, (("D1", t.blue), ("FL", t.orange))):
         pk.style_axes(ax, "Humans preferred response 1" if judge == "D1" else None,
