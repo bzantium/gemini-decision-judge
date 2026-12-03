@@ -94,8 +94,106 @@ def candidate_fields():
     return fig
 
 
+# ---- round 2 (author: show the judge's advantage: holds under a swap, same accuracy, a third of
+# the price). Real values only: one real pair for the dials, real counts for the fields.
+EXAMPLE_PAIR = "hs3-0031"  # FL: P(response 1 better) 0.01 in one order, 0.99 in the other; D1 0.795 / 0.822
+
+
+def _pair_probs(pid):
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import summary as S
+    R = S.Records([os.path.join(ROOT, "results", "raw", "free-2026-12-03")])
+    d1, fl, _ = S._judges(R)
+    return {"FL": (fl[pid]["p"]["12"], fl[pid]["p"]["21"]), "D1": (d1[pid]["p"]["12"], d1[pid]["p"]["21"])}
+
+
+def _dial(ax, s, cx, cy, r, ps, color, label, ghost_ls=(0, (2.2, 1.6))):
+    """A half-circle gauge for P(response 1 better), 0 on the left, 1 on the right, with one
+    needle per order (solid: response 1 shown first; dotted: swapped)."""
+    from matplotlib.patches import Arc, Wedge
+    ax.add_patch(Arc((cx, cy), 2 * r, 2 * r, theta1=0, theta2=180, color=s.ink2, lw=2.2, zorder=2))
+    for k in range(11):
+        a = np.pi * (1 - k / 10)
+        t = 0.9 if k % 5 else 0.84
+        ax.plot([cx + r * t * np.cos(a), cx + r * np.cos(a)], [cy + r * t * np.sin(a), cy + r * np.sin(a)],
+                color=s.ink2, lw=1.4 if k % 5 == 0 else 0.9, zorder=2)
+    a0, a1 = sorted(180 * (1 - p) for p in ps)
+    ax.add_patch(Wedge((cx, cy), r * 0.8, a0, a1, width=r * 0.8, facecolor=color, alpha=0.16, lw=0, zorder=1))
+    for p, ls in zip(ps, ("-", ghost_ls)):
+        a = np.pi * (1 - p)
+        ax.plot([cx, cx + r * 0.78 * np.cos(a)], [cy, cy + r * 0.78 * np.sin(a)], color=color, lw=4,
+                ls=ls, solid_capstyle="round", dash_capstyle="round", zorder=4)
+    ax.add_patch(Circle((cx, cy), 1.6, color=s.ink, lw=0, zorder=5))
+    pk.cover_label(ax, s, cx, cy - 6, label, size=14, ha="center", color=s.ink)
+
+
+def candidate_dials():
+    """(A) One real pair, asked in both orders. The prompted judge's needle swings from one end to
+    the other; Decision 1's two needles sit almost on top of each other."""
+    ps = _pair_probs(EXAMPLE_PAIR)
+    sw = {r["judge"]: r for r in tsv("order_swap")}
+    fig, ax, s = pk.cover_canvas("paper")
+    _dial(ax, s, 44, 21, 30, ps["FL"], s.accent, "prompted judge")
+    _dial(ax, s, 116, 21, 30, ps["D1"], s.accent2, "Decision 1")
+    assert int(sw["D1"]["end_to_end"]) == 0
+    pk.cover_message(ax, s, 80, 75, f"swap the two responses: {int(sw['FL']['end_to_end'])} confident\n"
+                                    "reversals, none from Decision 1", ha="center")  # fmt: skip
+    return fig
+
+
+def candidate_coins():
+    """(B) The price of 1,000 pairs in both orders as stacks of 10-cent coins at true count."""
+    c = _cost()
+    h = {r["judge"]: float(r["accuracy"]) for r in tsv("headline")}
+    fig, ax, s = pk.cover_canvas("mint")
+    w, t = 22, 3.4  # coin width and thickness, in units
+    for cx, judge, col, name in ((62, "FL", s.ink2, "prompted judge"), (122, "D1", s.accent, "Decision 1")):
+        n = round(c[judge] / 0.10)
+        for i in range(n):
+            y = 16 + i * t
+            ax.add_patch(FancyBboxPatch((cx - w / 2, y), w, t - 0.6, boxstyle="round,pad=0,rounding_size=1.2",
+                                        facecolor=pk.shade(col, 0.15 if i % 2 else 0), lw=0, zorder=3))  # fmt: skip
+        ax.plot([cx - w / 2 - 4, cx + w / 2 + 4], [15.4, 15.4], color=s.ink2, lw=1.2, zorder=2)
+        pk.cover_label(ax, s, cx, 10, f"{name}  ${c[judge]:.2f}", size=13, ha="center", color=s.ink)
+    assert abs(h["D1"] - h["FL"]) < 0.02
+    pk.cover_message(ax, s, 10, 74, "same accuracy,\na third of the price")
+    return fig
+
+
+def candidate_split_fields():
+    """(C) 1,000 swapped pairs per judge, one tile each, in pair order. Lit tiles: the judge says
+    0.2 or less in one order and 0.8 or more in the other (results/order_swap.tsv)."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import summary as S
+    R = S.Records([os.path.join(ROOT, "results", "raw", "free-2026-12-03")])
+    d1, fl, common = S._judges(R)
+
+    def ends(prs):
+        return [(lambda a, b: (a <= 0.2 and b >= 0.8) or (a >= 0.8 and b <= 0.2))(prs[i]["p"]["12"], prs[i]["p"]["21"])
+                for i in common]  # fmt: skip
+
+    fig, ax, s = pk.cover_canvas("paper")
+    cols, rows, c = 40, 25, 1.55
+    for x0, flags, col, name in ((10, ends(fl), s.accent, "prompted judge"), (88, ends(d1), s.accent2, "Decision 1")):
+        y0 = 18
+        for k, on in enumerate(flags):
+            i, j = k % cols, k // cols
+            ax.add_patch(FancyBboxPatch((x0 + i * c + 0.25, y0 + (rows - 1 - j) * c + 0.25), c - 0.5, c - 0.5,
+                                        boxstyle="round,pad=0,rounding_size=0.3",
+                                        facecolor=col if on else s.line, lw=0, zorder=2))  # fmt: skip
+        pk.cover_label(ax, s, x0, y0 - 5, f"{name}  {sum(flags)}", size=13, color=s.ink)
+    pk.cover_message(ax, s, 10, 74, "1,000 pairs, swapped:\nwho reverses with confidence")
+    return fig
+
+
 if __name__ == "__main__":
     fns = (candidate_ruler, candidate_fanout, candidate_fields)
     paths = [pk.save_cover(f(), os.path.join(FIG, f"cover_{f.__name__.removeprefix('candidate_')}.png"))
              for f in fns]  # fmt: skip
     print("wrote", pk.contact_sheet(paths, os.path.join(FIG, "covers.png"), title=TITLE))
+    fns2 = (candidate_dials, candidate_coins, candidate_split_fields)
+    paths2 = [pk.save_cover(f(), os.path.join(FIG, f"cover_{f.__name__.removeprefix('candidate_')}.png"))
+              for f in fns2]  # fmt: skip
+    print("wrote", pk.contact_sheet(paths2, os.path.join(FIG, "covers_v2.png"), title=TITLE))
