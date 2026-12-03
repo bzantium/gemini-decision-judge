@@ -430,6 +430,35 @@ def e8_repeat(R):
                      r4(flip.mean()) if len(flip) else None, len(ids)]]  # fmt: skip
 
 
+def e8_decomp(R):
+    """FL repeat noise next to its order swap on the same 100 pairs. 'repeat': each E8 call against
+    the E2 call with the same pair and order (200 comparisons). 'swap': each pair's two E2 orders
+    (100 comparisons). Counts compare P(response 1 better) of two calls: the picked response
+    changes, the two differ by 0.5 or more, or one is <= 0.2 and the other >= 0.8."""
+    e2 = {(r["pair_id"], r["order"]): r for r in R.exp("E2")}
+    rep = [(e2[(r["pair_id"], r["order"])], r) for r in R.exp("E8") if (r["pair_id"], r["order"]) in e2]
+    header = ["comparison", "comparisons", "pick_changed", "gap_ge_0_5", "end_to_end", "pick_changed_rate",
+              "end_to_end_rate"]
+    if not rep:
+        return header, []
+
+    def p1(rec):
+        return float(M.clip(M.p_first(p_a(rec), rec["order"])))
+
+    def row(name, two):
+        a = np.array([p1(x) for x, _ in two])
+        b = np.array([p1(y) for _, y in two])
+        ch = sum(chosen(x) != chosen(y) for x, y in two)
+        g = np.abs(a - b)
+        ends = ((a <= 0.2) & (b >= 0.8)) | ((a >= 0.8) & (b <= 0.2))
+        return [name, len(two), int(ch), int((g >= 0.5).sum()), int(ends.sum()), r4(ch / len(two)),
+                r4(ends.sum() / len(two))]
+
+    ids = sorted({x["pair_id"] for x, _ in rep})
+    swap = [(e2[(i, "12")], e2[(i, "21")]) for i in ids if (i, "12") in e2 and (i, "21") in e2]
+    return header, [row("repeat, same order (E8 vs E2)", rep), row("order swapped (E2, same pairs)", swap)]
+
+
 def e4_headline(R):
     return headline(R, "E4_d1", "E4_fl")
 
@@ -527,7 +556,7 @@ TABLES = {  # name -> function; the name is the TSV file and the AUTO key
     "progress": progress, "headline": headline, "paired": paired, "reliability": reliability,
     "length_baseline": length_baseline, "order_swap": order_swap, "order_grid": order_grid,
     "e5_independence": e5_independence, "e7_cost": e7_cost,
-    "e7_throughput": e7_throughput, "e8_repeat": e8_repeat, "e4_headline": e4_headline,
+    "e7_throughput": e7_throughput, "e8_repeat": e8_repeat, "e8_decomp": e8_decomp, "e4_headline": e4_headline,
     "e4_paired": e4_paired, "single_order": single_order, "platt": platt, "latency": latency,
     "fl_outputs": fl_outputs, "failures": failures,
 }
