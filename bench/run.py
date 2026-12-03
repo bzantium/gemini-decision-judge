@@ -43,7 +43,7 @@ D1_LIMITS = {"rpm": 180, "tpm": 40_000}  # client side, below 200 RPM / 50k TPM 
 FL_START_RPM = int(os.environ.get("FL_START_RPM", "10"))  # free-tier limits are undocumented; adapted from the first 429; raise on the paid tier
 MAX_TRANSIENT = 8  # attempts per request on 5xx / timeouts / per-minute 429s
 MAX_HARD_FAILS = 5  # consecutive non-retryable errors before the runner gives up
-E5_GAP_S = 12 * 3600
+E5_GAP_S = int(os.environ.get("E5_GAP_S", 0))  # E5(g), the late repeat, was dropped (2026-12-03); set to re-enable the gate
 
 EXPS = {"E1": J.D1_MODEL, "E2": J.FL_MODEL, "E5": J.D1_MODEL, "E8": J.FL_MODEL, "E3": J.FL_MODEL,
         "E4_d1": J.D1_MODEL, "E4_fl": J.FL_MODEL}

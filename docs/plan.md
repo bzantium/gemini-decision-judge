@@ -40,7 +40,7 @@ ECE and Brier after a Platt fit on a 50% split, per-call latency.
 |---|---|---|---|---|---|---|---:|---:|---|
 | E1 | H1, H2, H3, H5: D1 verdicts and probabilities on HS3 | "Are the probabilities honest?" (reliability diagram, main figure), "Swap the responses", cost basis in "What a verdict costs" | body | T1 | D1, the 1,000 HS3 pairs x 2 orders, `pref_choice` alone per request | accuracy, Brier, ECE, reliability, order-averaged; flip rate; length baseline; usage tokens per verdict | 1 per order | D1 2,000 | running |
 | E2 | H1, H2, H3, H5: the FL judge on the same pairs | the comparison column of the same three sections | body | T1 | FL, the same 1,000 pairs x 2 orders | same as E1 | 1 per order | FL 2,000 | running |
-| E5 | H4: is a question's answer the same alone, beside other questions, and 12 hours later? | "Alone or beside 999 others" | body | T3 | 100 of the 1,000 pairs (random), first order: (a) `pref_choice` alone; (a') (a) repeated back to back, interleaved with the others (noise floor); (c) +99 unrelated short fillers; (d) +99 related questions on the same pair (paraphrases of `pref_choice`, the reversed "Is B better?"); (f) +999 short fillers on 30 pairs (one such request was accepted, `results/probe/p11_big_999.json`); (g) the E1 first-order call on the same 100 pairs, sent at least 12 h apart from the E5 session (no new calls) | bitwise equality of `probabilities` against (a), max abs difference if not, read against (a) vs (a'); the post leads with (d), the judging use, and reads (c)/(f) as a test of the vendor's claim | 1 per condition | D1 430 | running |
+| E5 | H4: is a question's answer the same alone, and beside other questions? | "Alone or beside 999 others" | body | T3 | 100 of the 1,000 pairs (random), first order: (a) `pref_choice` alone; (a') (a) repeated back to back, interleaved with the others (noise floor); (c) +99 unrelated short fillers; (d) +99 related questions on the same pair (paraphrases of `pref_choice`, the reversed "Is B better?"); (f) +999 short fillers on 30 pairs (one such request was accepted, `results/probe/p11_big_999.json`) | bitwise equality of `probabilities` against (a), max abs difference if not, read against (a) vs (a'); the post leads with (d), the judging use, and reads (c)/(f) as a test of the vendor's claim | 1 per condition | D1 430 | running |
 | E7 | H5: cost per verdict and pairs per day on a free key | "What a verdict costs" | body | T5 | no new calls: E1 and E2 usage on the same 1,000 pairs at paid list prices ($0.10/M for D1; $0.30/M in, $2.50/M out incl. thoughts for FL, pricing page 2026-12-03); pairs per day from measured tokens per request and the free-tier limits (FL's from AI Studio or the first 429) | $ per verdict per judge, one call and order-averaged; pairs/day per judge | n/a | 0 | open |
 | E8 | H3 check: how often does FL's verdict change on a plain repeat? | "How it was measured" (FL's flip rate against its repeat noise) | repo | T3 | FL repeat of the E2 requests on the 100 E5 pairs, both orders | repeat-disagreement rate of verdict, mean abs `p_a` change | 1 repeat | FL 200 | running |
 | E3 | H1 check: is FL only behind because verbalized confidence is weak? | "How it was measured" (one sentence on sampled confidence) | repo | T1 | the 100 E5 pairs, first order, 5 FL samples (E2 and E8 calls are samples 1 and 2, 3 new); confidence = share of samples for A | paired Brier vs E1/E2 on the same 100 | 5 samples | FL 300 | running |
@@ -66,7 +66,7 @@ E5(g) (E1's call is reused), the length splits (only the longer-wins baseline st
   noise (E8).
 - "It just prefers the longer answer": the longer-wins baseline (E1/E2, no calls).
 - "Consensus-filtered labels are too easy": E4 (MT-Bench expert votes).
-- Nondeterminism: E5(a') and E5(g) for D1, E8 for FL.
+- Nondeterminism: E5(a') for D1, E8 for FL.
 - "Calibrated but useless for ranking", "a Platt fit fixes it", "nobody runs both orders": E12.
 
 ## Budget (free tier only, USD 0)
@@ -95,7 +95,7 @@ characters per domain and corrects from each response's `usage.total_input_token
 
 | model | planned calls | cap | planned tokens | cap | free-tier limit (source) | pacing |
 |---|---:|---:|---:|---:|---|---|
-| gemini-decision-1 | 3,230 | **5,000** | 8.2M | **12.5M** | 200 RPM, 50k TPM, 10k RPD (rate-limits page) | TPM-bound: about 3.4 h of sending at the 40k TPM bucket; 2 days (E5(g) needs 12 h) |
+| gemini-decision-1 | 3,230 | **5,000** | 8.2M | **12.5M** | 200 RPM, 50k TPM, 10k RPD (rate-limits page) | TPM-bound: about 3.4 h of sending at the 40k TPM bucket |
 | gemini-3.5-flash-lite | 3,300 | **5,000** | 4.8M | **7M** | **not in the docs** (AI Studio only) | at an assumed 1,000 RPD: 3.3 days; at 500 RPD: 6.6 days |
 
 Per-thread calls: T1 (E1, E2, E3, E4, E12) D1 2,800, FL 3,100; T3 (E5, E8) D1 430, FL 200; T5

@@ -54,7 +54,6 @@ E5_CONDITIONS = [
     ("d", "+99 related questions on the same pair"),
     ("c", "+99 unrelated short questions"),
     ("f", "+999 unrelated short questions (30 pairs)"),
-    ("g", "the E1 call on the same pair, at least 12 h earlier"),
 ]
 
 
@@ -282,10 +281,9 @@ def _probs(rec):
 
 
 def e5_independence(R):
-    """Is pref_choice bitwise the same alone, beside other questions, and 12 h later?"""
+    """Is pref_choice bitwise the same alone and beside other questions?"""
     e5 = R.exp("E5")
     base = {r["pair_id"]: r for r in e5 if r["condition"] == "a"}
-    e1 = {r["pair_id"]: r for r in R.exp("E1") if r["order"] == "12"}
     header = ["condition", "what is in the request", "pairs", "bitwise_same_as_alone", "choice_changed",
               "max_abs_diff_p_a"]
     rows = []
@@ -293,7 +291,7 @@ def e5_independence(R):
         if cond == "a":
             rows.append([cond, desc, len(base), "", "", ""])
             continue
-        other = e1 if cond == "g" else {r["pair_id"]: r for r in e5 if r["condition"] == cond}
+        other = {r["pair_id"]: r for r in e5 if r["condition"] == cond}
         ids = sorted(set(base) & set(other))
         same = changed = 0
         diff = 0.0
