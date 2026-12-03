@@ -1,0 +1,4 @@
+pairs	n	longer_wins_accuracy
+all 1,920 non-tie HS3 validation pairs	1920	0.5805
+the 1,000 sampled pairs	1000	0.61
+pairs in the headline table	234	0.6047
