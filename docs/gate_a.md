@@ -4,7 +4,7 @@ Full detail: `docs/brief.md`, `docs/plan.md`, `docs/checks.md`, `docs/ledger.md`
 
 **Question.** Can you trust Gemini Decision 1's probabilities as a pairwise judge, and is it a better deal than prompting Gemini 3.5 Flash-Lite?
 
-**Promise.** On 1,000 HelpSteer3 preference pairs, Gemini Decision 1's probabilities are (or are not) better calibrated than a prompted Flash-Lite judge's, flip with response order less (or more) often, stay bitwise the same beside 999 other questions, and cost N times less per verdict with M pairs a day on a free key, so it is (or is not) the better deal as a pairwise judge.
+**Promise (original; revised 2026-12-03, see brief.md).** On 1,000 HelpSteer3 preference pairs, Gemini Decision 1's probabilities are (or are not) better calibrated than a prompted Flash-Lite judge's, flip with response order less (or more) often, stay bitwise the same beside 999 other questions, and cost N times less per verdict with M pairs a day on a free key, so it is (or is not) the better deal as a pairwise judge.
 
 **Reader.** ML engineers running pairwise LLM-as-judge evals or pairwise AI feedback; know position bias and calibration, have not used the Decisions API.
 

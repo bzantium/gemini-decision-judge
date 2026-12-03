@@ -12,10 +12,12 @@
   (RLAIF, pairwise reward models, DPO-style preference labeling). They know preference data,
   position bias and why judges must be calibrated; they know the Gemini API in outline but have
   not used the Decisions API.
-- **Promise:** On 1,000 HelpSteer3 preference pairs, Gemini Decision 1's probabilities are (or
-  are not) better calibrated than a prompted Flash-Lite judge's, flip with response order less (or
-  more) often, stay bitwise the same beside 999 other questions, and cost N times less per verdict
-  with M pairs a day on a free key, so it is (or is not) the better deal as a pairwise judge.
+- **Promise:** (revised 2026-12-03 after E1/E2, approved by the author) On 1,000 HelpSteer3
+  preference pairs, Gemini Decision 1 judges as accurately and as well calibrated as a prompted
+  Flash-Lite judge, but it flips with response order less often, gives the same answer every time
+  (bitwise, alone or beside 999 other questions), and costs about 3x less per verdict, so it is the
+  steadier and cheaper pairwise judge. Original promise ("better calibrated, or not") kept in the
+  journal entry of this date; H1 is reported as a tie, not dropped.
 - **Main question:** Can you trust Decision 1's probabilities as a pairwise judge, and is it a
   better deal than prompting Flash-Lite?
 - **Prior work:**
