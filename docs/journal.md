@@ -158,3 +158,7 @@
   FL 27 / 33k at launch. USD 0.
 - **Next:** watch status; record FL limits in `docs/notes.md` when the first 429 arrives; E7 and
   E12 analysis on the finished records.
+
+## 2026-12-03 (KST ~12:30): author decision on Flash-Lite pacing
+
+- Author declined a second project (would breach the Gemini API terms on circumventing quotas) and paid tier. Decision: body first. E2 (FL, 1,000 pairs x 2 orders) keeps running first at 500 RPD; when E2 completes (~2026-12-06 afternoon KST), final analysis and the draft start immediately. E8 and E4_fl (repo checks) keep running afterwards and fill the repo tables when done; the post does not wait for them.
