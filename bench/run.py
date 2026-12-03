@@ -64,7 +64,28 @@ def _both(pairs, prefix, extra=None):
     return out
 
 
+def _override(exp: str) -> dict:
+    """Per-run-tag plan changes taken mid-run (results/raw/<tag>/plan_override.json), e.g. after a
+    quota turns out lower than planned: {"E3": {"skip": true}, "E4_fl": {"n_items": 200}}."""
+    tag = os.environ.get("RUN_TAG")
+    f = Path(__file__).resolve().parent.parent / "results" / "raw" / str(tag) / "plan_override.json"
+    if not tag or not f.is_file():
+        return {}
+    return json.loads(f.read_text()).get(exp, {})
+
+
 def tasks_for(exp: str) -> list[dict]:
+    o = _override(exp)
+    if o.get("skip"):
+        return []
+    tasks = _tasks_for(exp)
+    if "n_items" in o:  # keep the first n items (both orders), so they stay paired with the other judge
+        keep = list(dict.fromkeys(t["pair"]["pair_id"] for t in tasks))[: o["n_items"]]
+        tasks = [t for t in tasks if t["pair"]["pair_id"] in set(keep)]
+    return tasks
+
+
+def _tasks_for(exp: str) -> list[dict]:
     if exp in ("E1", "E2"):
         return _both(D.hs3_sample(), exp)
     if exp == "E8":
