@@ -1,7 +1,6 @@
 condition	what is in the request	pairs	bitwise_same_as_alone	choice_changed	max_abs_diff_p_a
-a	alone	0			
-a2	alone, repeated back to back (noise floor)	0			
-d	+99 related questions on the same pair	0			
-c	+99 unrelated short questions	0			
-f	+999 unrelated short questions (30 pairs)	0			
-g	the E1 call on the same pair, at least 12 h earlier	0			
+a	alone	100			
+a2	alone, repeated back to back (noise floor)	100	100	0	0
+d	+99 related questions on the same pair	100	100	0	0
+c	+99 unrelated short questions	100	100	0	0
+f	+999 unrelated short questions (30 pairs)	30	30	0	0

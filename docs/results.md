@@ -30,10 +30,11 @@ table below covers only what is listed here.
 |---|---|---:|---:|---:|---|---|---|
 | E1 | D1 | 2,000 | 2,000 | 1 | 2026-12-02T23:58:38 | 2026-12-03T01:20:09 | free-2026-12-03/E1.jsonl |
 | E2 | FL | 2,000 | 2,000 | 1 | 2026-12-02T23:58:42 | 2026-12-03T05:43:41 | free-2026-12-03/E2.jsonl |
+| E5 | D1 | 430 | 430 | 0 | 2026-12-03T05:57:17 | 2026-12-03T07:23:31 | free-2026-12-03/E5.jsonl |
 | E8 | FL | 200 | 200 | 0 | 2026-12-03T05:29:31 | 2026-12-03T05:33:01 | free-2026-12-03/E8.jsonl |
-| E3 | FL | 292 | 300 | 0 | 2026-12-03T05:52:08 | 2026-12-03T05:57:13 | free-2026-12-03/E3.jsonl |
+| E3 | FL | 300 | 300 | 0 | 2026-12-03T05:52:08 | 2026-12-03T05:57:21 | free-2026-12-03/E3.jsonl |
 | E4_d1 | D1 | 800 | 800 | 0 | 2026-12-03T01:20:11 | 2026-12-03T01:38:27 | free-2026-12-03/E4_d1.jsonl |
-| E4_fl | FL | 690 | 800 | 0 | 2026-12-03T05:29:31 | 2026-12-03T05:57:12 | free-2026-12-03/E4_fl.jsonl |
+| E4_fl | FL | 800 | 800 | 0 | 2026-12-03T05:29:31 | 2026-12-03T05:59:08 | free-2026-12-03/E4_fl.jsonl |
 <!-- /AUTO:progress -->
 
 ## E1/E2. Are the probabilities honest, and do they survive an order swap?
@@ -125,12 +126,11 @@ equal to the last bit; condition `a2` is the noise floor (the alone request sent
 <!-- AUTO:e5_independence -->
 | condition | what is in the request | pairs | bitwise_same_as_alone | choice_changed | max_abs_diff_p_a |
 |---|---|---:|---|---|---|
-| a | alone | 0 |  |  |  |
-| a2 | alone, repeated back to back (noise floor) | 0 |  |  |  |
-| d | +99 related questions on the same pair | 0 |  |  |  |
-| c | +99 unrelated short questions | 0 |  |  |  |
-| f | +999 unrelated short questions (30 pairs) | 0 |  |  |  |
-| g | the E1 call on the same pair, at least 12 h earlier | 0 |  |  |  |
+| a | alone | 100 |  |  |  |
+| a2 | alone, repeated back to back (noise floor) | 100 | 100 | 0 | 0 |
+| d | +99 related questions on the same pair | 100 | 100 | 0 | 0 |
+| c | +99 unrelated short questions | 100 | 100 | 0 | 0 |
+| f | +999 unrelated short questions (30 pairs) | 30 | 30 | 0 | 0 |
 <!-- /AUTO:e5_independence -->
 
 ## E7. What a verdict costs

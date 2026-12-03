@@ -1,0 +1,18 @@
+2026-12-03T05:52:07Z E4_fl (gemini-3.5-flash-lite): 800 tasks, 400 done, 400 to go; cap so far 2628 requests, 3,800,027 tokens
+2026-12-03T05:52:34Z E4_fl: 25/400 sent this run (25 ok, 0 gave up); cap 2653 req, 3,824,281 tok
+2026-12-03T05:53:00Z E4_fl: 50/400 sent this run (50 ok, 0 gave up); cap 2678 req, 3,842,224 tok
+2026-12-03T05:53:25Z E4_fl: 75/400 sent this run (75 ok, 0 gave up); cap 2703 req, 3,866,877 tok
+2026-12-03T05:53:52Z E4_fl: 100/400 sent this run (100 ok, 0 gave up); cap 2728 req, 3,892,772 tok
+2026-12-03T05:54:18Z E4_fl: 125/400 sent this run (125 ok, 0 gave up); cap 2753 req, 3,918,152 tok
+2026-12-03T05:54:44Z E4_fl: 150/400 sent this run (150 ok, 0 gave up); cap 2778 req, 3,940,834 tok
+2026-12-03T05:55:11Z E4_fl: 175/400 sent this run (175 ok, 0 gave up); cap 2803 req, 3,964,636 tok
+2026-12-03T05:55:36Z E4_fl: 200/400 sent this run (200 ok, 0 gave up); cap 2828 req, 3,985,540 tok
+2026-12-03T05:56:05Z E4_fl: 225/400 sent this run (225 ok, 0 gave up); cap 2853 req, 4,006,963 tok
+2026-12-03T05:56:32Z E4_fl: 250/400 sent this run (250 ok, 0 gave up); cap 2878 req, 4,034,493 tok
+2026-12-03T05:56:58Z E4_fl: 275/400 sent this run (275 ok, 0 gave up); cap 2903 req, 4,058,497 tok
+2026-12-03T05:57:25Z E4_fl: 300/400 sent this run (300 ok, 0 gave up); cap 2928 req, 4,080,359 tok
+2026-12-03T05:57:50Z E4_fl: 325/400 sent this run (325 ok, 0 gave up); cap 2953 req, 4,098,676 tok
+2026-12-03T05:58:16Z E4_fl: 350/400 sent this run (350 ok, 0 gave up); cap 2978 req, 4,121,755 tok
+2026-12-03T05:58:42Z E4_fl: 375/400 sent this run (375 ok, 0 gave up); cap 3003 req, 4,142,824 tok
+2026-12-03T05:59:09Z E4_fl: 400/400 sent this run (400 ok, 0 gave up); cap 3028 req, 4,166,976 tok
+2026-12-03T05:59:09Z E4_fl finished: {'ok': 400, 'failed': 0, 'todo': 400}

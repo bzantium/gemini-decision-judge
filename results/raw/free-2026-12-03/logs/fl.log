@@ -1,0 +1,95 @@
+2026-12-02T23:58:36Z == E2
+2026-12-02T23:58:37Z E2 (gemini-3.5-flash-lite): 2000 tasks, 0 done, 2000 to go; cap so far 27 requests, 32,670 tokens
+2026-12-03T00:01:22Z E2: 25/2000 sent this run (25 ok, 0 gave up); cap 52 req, 73,322 tok
+2026-12-03T00:04:10Z E2: 50/2000 sent this run (50 ok, 0 gave up); cap 77 req, 118,419 tok
+2026-12-03T00:06:57Z E2: 75/2000 sent this run (75 ok, 0 gave up); cap 102 req, 156,904 tok
+2026-12-03T00:09:42Z E2: 100/2000 sent this run (100 ok, 0 gave up); cap 127 req, 186,946 tok
+2026-12-03T00:12:30Z E2: 125/2000 sent this run (125 ok, 0 gave up); cap 152 req, 233,004 tok
+2026-12-03T00:15:17Z E2: 150/2000 sent this run (150 ok, 0 gave up); cap 177 req, 260,569 tok
+2026-12-03T00:18:02Z E2: 175/2000 sent this run (175 ok, 0 gave up); cap 202 req, 286,662 tok
+2026-12-03T00:20:50Z E2: 200/2000 sent this run (200 ok, 0 gave up); cap 227 req, 347,712 tok
+2026-12-03T00:23:38Z E2: 225/2000 sent this run (225 ok, 0 gave up); cap 252 req, 390,835 tok
+2026-12-03T00:26:22Z E2: 250/2000 sent this run (250 ok, 0 gave up); cap 277 req, 420,128 tok
+2026-12-03T00:29:11Z E2: 275/2000 sent this run (275 ok, 0 gave up); cap 302 req, 454,977 tok
+2026-12-03T00:31:57Z E2: 300/2000 sent this run (300 ok, 0 gave up); cap 327 req, 493,261 tok
+2026-12-03T00:34:31Z E2: 325/2000 sent this run (325 ok, 0 gave up); cap 352 req, 525,080 tok
+2026-12-03T00:37:07Z E2: 350/2000 sent this run (350 ok, 0 gave up); cap 377 req, 565,980 tok
+2026-12-03T00:39:42Z E2: 375/2000 sent this run (375 ok, 0 gave up); cap 402 req, 603,877 tok
+2026-12-03T00:42:30Z E2: 400/2000 sent this run (400 ok, 0 gave up); cap 427 req, 652,394 tok
+2026-12-03T00:45:03Z E2: 425/2000 sent this run (425 ok, 0 gave up); cap 452 req, 698,641 tok
+2026-12-03T00:47:32Z E2: 450/2000 sent this run (450 ok, 0 gave up); cap 477 req, 749,264 tok
+2026-12-03T00:49:26Z FL limit observed: day GenerateRequestsPerDayPerProjectPerModel-FreeTier = 500
+2026-12-03T00:49:26Z sleeping 435.6 min: per-day quota (429)
+2026-12-03T04:29:52Z == E2 (paid tier)
+2026-12-03T04:29:54Z E2 (gemini-3.5-flash-lite): 2000 tasks, 468 done, 1532 to go; cap so far 496 requests, 777,982 tokens
+2026-12-03T04:32:29Z E2: 25/1532 sent this run (25 ok, 0 gave up); cap 521 req, 823,846 tok
+2026-12-03T04:35:05Z E2: 50/1532 sent this run (50 ok, 0 gave up); cap 546 req, 865,128 tok
+2026-12-03T04:37:39Z E2: 75/1532 sent this run (75 ok, 0 gave up); cap 571 req, 898,317 tok
+2026-12-03T04:40:15Z E2: 100/1532 sent this run (100 ok, 0 gave up); cap 596 req, 933,114 tok
+2026-12-03T04:42:51Z E2: 125/1532 sent this run (125 ok, 0 gave up); cap 621 req, 966,860 tok
+2026-12-03T04:45:25Z E2: 150/1532 sent this run (150 ok, 0 gave up); cap 646 req, 1,006,937 tok
+2026-12-03T04:48:01Z E2: 175/1532 sent this run (175 ok, 0 gave up); cap 671 req, 1,035,509 tok
+2026-12-03T04:50:37Z E2: 200/1532 sent this run (200 ok, 0 gave up); cap 696 req, 1,069,614 tok
+2026-12-03T04:53:12Z E2: 225/1532 sent this run (225 ok, 0 gave up); cap 721 req, 1,110,601 tok
+2026-12-03T04:55:49Z E2: 250/1532 sent this run (250 ok, 0 gave up); cap 746 req, 1,150,232 tok
+2026-12-03T04:58:25Z E2: 275/1532 sent this run (275 ok, 0 gave up); cap 771 req, 1,191,859 tok
+2026-12-03T05:01:02Z E2: 300/1532 sent this run (300 ok, 0 gave up); cap 796 req, 1,225,691 tok
+2026-12-03T05:03:36Z E2: 325/1532 sent this run (325 ok, 0 gave up); cap 821 req, 1,258,803 tok
+2026-12-03T05:06:11Z E2: 350/1532 sent this run (350 ok, 0 gave up); cap 846 req, 1,295,126 tok
+2026-12-03T05:08:48Z E2: 375/1532 sent this run (375 ok, 0 gave up); cap 871 req, 1,335,079 tok
+2026-12-03T05:11:25Z E2: 400/1532 sent this run (400 ok, 0 gave up); cap 896 req, 1,364,397 tok
+2026-12-03T05:13:59Z E2: 425/1532 sent this run (425 ok, 0 gave up); cap 921 req, 1,411,634 tok
+2026-12-03T05:16:36Z E2: 450/1532 sent this run (450 ok, 0 gave up); cap 946 req, 1,443,337 tok
+2026-12-03T05:19:13Z E2: 475/1532 sent this run (475 ok, 0 gave up); cap 971 req, 1,470,386 tok
+2026-12-03T05:21:48Z E2: 500/1532 sent this run (500 ok, 0 gave up); cap 996 req, 1,527,738 tok
+2026-12-03T05:24:25Z E2: 525/1532 sent this run (525 ok, 0 gave up); cap 1021 req, 1,561,223 tok
+2026-12-03T05:26:20Z == E2 (paid tier)
+2026-12-03T05:26:21Z E2 (gemini-3.5-flash-lite): 2000 tasks, 1010 done, 990 to go; cap so far 1038 requests, 1,576,340 tokens
+2026-12-03T05:26:48Z E2: 25/990 sent this run (25 ok, 0 gave up); cap 1063 req, 1,625,464 tok
+2026-12-03T05:27:14Z E2: 50/990 sent this run (50 ok, 0 gave up); cap 1088 req, 1,662,785 tok
+2026-12-03T05:27:41Z E2: 75/990 sent this run (75 ok, 0 gave up); cap 1113 req, 1,693,814 tok
+2026-12-03T05:28:06Z E2: 100/990 sent this run (100 ok, 0 gave up); cap 1138 req, 1,740,941 tok
+2026-12-03T05:28:32Z E2: 125/990 sent this run (125 ok, 0 gave up); cap 1163 req, 1,778,664 tok
+2026-12-03T05:28:59Z E2: 150/990 sent this run (150 ok, 0 gave up); cap 1188 req, 1,813,765 tok
+2026-12-03T05:29:25Z E2: 175/990 sent this run (175 ok, 0 gave up); cap 1213 req, 1,859,877 tok
+2026-12-03T05:29:52Z E2: 200/990 sent this run (200 ok, 0 gave up); cap 1238 req, 1,901,769 tok
+2026-12-03T05:30:17Z E2: 225/990 sent this run (225 ok, 0 gave up); cap 1263 req, 1,947,858 tok
+2026-12-03T05:30:43Z E2: 250/990 sent this run (250 ok, 0 gave up); cap 1288 req, 1,982,937 tok
+2026-12-03T05:31:10Z E2: 275/990 sent this run (275 ok, 0 gave up); cap 1313 req, 2,033,462 tok
+2026-12-03T05:31:36Z E2: 300/990 sent this run (300 ok, 0 gave up); cap 1338 req, 2,067,226 tok
+2026-12-03T05:32:01Z E2: 325/990 sent this run (325 ok, 0 gave up); cap 1363 req, 2,106,876 tok
+2026-12-03T05:32:27Z E2: 350/990 sent this run (350 ok, 0 gave up); cap 1388 req, 2,140,513 tok
+2026-12-03T05:32:54Z E2: 375/990 sent this run (375 ok, 0 gave up); cap 1413 req, 2,183,003 tok
+2026-12-03T05:33:20Z E2: 400/990 sent this run (400 ok, 0 gave up); cap 1438 req, 2,226,974 tok
+2026-12-03T05:33:47Z E2: 425/990 sent this run (425 ok, 0 gave up); cap 1463 req, 2,272,493 tok
+2026-12-03T05:34:12Z E2: 450/990 sent this run (450 ok, 0 gave up); cap 1488 req, 2,306,460 tok
+2026-12-03T05:34:39Z E2: 475/990 sent this run (475 ok, 0 gave up); cap 1513 req, 2,341,886 tok
+2026-12-03T05:35:05Z E2: 500/990 sent this run (500 ok, 0 gave up); cap 1538 req, 2,375,576 tok
+2026-12-03T05:35:31Z E2: 525/990 sent this run (525 ok, 0 gave up); cap 1563 req, 2,406,618 tok
+2026-12-03T05:35:57Z E2: 550/990 sent this run (550 ok, 0 gave up); cap 1588 req, 2,446,222 tok
+2026-12-03T05:36:23Z E2: 575/990 sent this run (575 ok, 0 gave up); cap 1613 req, 2,481,620 tok
+2026-12-03T05:36:50Z E2: 600/990 sent this run (600 ok, 0 gave up); cap 1638 req, 2,517,035 tok
+2026-12-03T05:37:16Z E2: 625/990 sent this run (625 ok, 0 gave up); cap 1663 req, 2,546,654 tok
+2026-12-03T05:37:42Z E2: 650/990 sent this run (650 ok, 0 gave up); cap 1688 req, 2,578,844 tok
+2026-12-03T05:38:08Z E2: 675/990 sent this run (675 ok, 0 gave up); cap 1713 req, 2,622,241 tok
+2026-12-03T05:38:34Z E2: 700/990 sent this run (700 ok, 0 gave up); cap 1738 req, 2,662,268 tok
+2026-12-03T05:39:01Z E2: 725/990 sent this run (725 ok, 0 gave up); cap 1763 req, 2,697,835 tok
+2026-12-03T05:39:27Z E2: 750/990 sent this run (750 ok, 0 gave up); cap 1788 req, 2,720,584 tok
+2026-12-03T05:39:52Z E2: 775/990 sent this run (775 ok, 0 gave up); cap 1813 req, 2,754,384 tok
+2026-12-03T05:40:20Z E2: 800/990 sent this run (800 ok, 0 gave up); cap 1838 req, 2,809,003 tok
+2026-12-03T05:40:46Z E2: 825/990 sent this run (825 ok, 0 gave up); cap 1863 req, 2,854,857 tok
+2026-12-03T05:41:12Z E2: 850/990 sent this run (850 ok, 0 gave up); cap 1888 req, 2,900,703 tok
+2026-12-03T05:41:38Z E2: 875/990 sent this run (875 ok, 0 gave up); cap 1913 req, 2,936,627 tok
+2026-12-03T05:42:04Z E2: 900/990 sent this run (900 ok, 0 gave up); cap 1938 req, 2,985,096 tok
+2026-12-03T05:42:30Z E2: 925/990 sent this run (925 ok, 0 gave up); cap 1963 req, 3,023,953 tok
+2026-12-03T05:42:56Z E2: 950/990 sent this run (950 ok, 0 gave up); cap 1988 req, 3,055,351 tok
+2026-12-03T05:43:27Z E2: 975/990 sent this run (975 ok, 0 gave up); cap 2013 req, 3,096,882 tok
+2026-12-03T05:43:42Z E2: 990/990 sent this run (990 ok, 0 gave up); cap 2028 req, 3,127,963 tok
+2026-12-03T05:43:42Z E2 finished: {'ok': 990, 'failed': 0, 'todo': 990}
+2026-12-03T05:43:42Z == E8 (paid tier)
+2026-12-03T05:43:43Z E8 (gemini-3.5-flash-lite): 200 tasks, 200 done, 0 to go; cap so far 2628 requests, 3,800,027 tokens
+2026-12-03T05:43:43Z E8 finished: {'ok': 0, 'failed': 0, 'todo': 0}
+2026-12-03T05:43:43Z == E4_fl (paid tier)
+2026-12-03T05:43:43Z E4_fl (gemini-3.5-flash-lite): 400 tasks, 400 done, 0 to go; cap so far 2628 requests, 3,800,027 tokens
+2026-12-03T05:43:43Z E4_fl finished: {'ok': 0, 'failed': 0, 'todo': 0}
+2026-12-03T05:43:44Z fl chain (paid) ended
