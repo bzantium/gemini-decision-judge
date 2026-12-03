@@ -37,6 +37,30 @@ calibration tie, since FL is not behind. The 300 calls (100 pairs, first order, 
 Flash-Lite's defaults) had already run; records kept in `results/raw/free-2026-12-03/E3.jsonl`,
 not summarized, not cited by the post.
 
+## Moved from the post (2026-12-03 trims)
+
+Kept here so the post can stay on its point; every number is in the tables named.
+
+- **Longer response as a judge.** Picking the response with more characters agrees with the human
+  label on 61% of the 1,000 pairs (`results/length_baseline.tsv`), against 78.6% (Decision 1) and
+  77.8% (prompted Flash-Lite): neither judge is just counting words.
+- **Calibration numbers in full.** Brier 0.1516 vs 0.1562 (difference CI [-0.0145, 0.0048]), ECE
+  0.0758 vs 0.0573 (difference CI [-0.0238, 0.0436]), accuracy difference CI [-0.0095, 0.0280]
+  (`results/paired.tsv`). Decision 1's bins above 0.8 have humans preferring response 1 at least
+  97% of the time (`results/reliability.tsv`).
+- **MT-Bench expert votes.** On 400 MT-Bench pairs (chatbot answers judged by experts, whose votes
+  can split), accuracy 86.0% for Decision 1 and 84.6% for prompted Flash-Lite, flips 7.0% vs
+  10.8%; Decision 1's Brier score is lower there with an interval that excludes zero (tables
+  below).
+- **Input tokens beside companion questions.** 1,583 alone, 7,190 with 99 related questions,
+  6,524 with 99 unrelated ones, 52,935 with 999 (`results/e5_independence.tsv`); each companion's
+  text is billed.
+- **Not tested: several pairs in one input.** Packing several pairs into one input with one
+  question per pair is a different request, where each question sees the other pairs' text; E5
+  says nothing about it (`docs/notes.md`, "Packing several pairs").
+- **Tokens per call.** 1,556 input for Decision 1; 1,528 input and 19 output for prompted
+  Flash-Lite (`results/e7_cost.tsv`).
+
 ## Expert votes that disagree (E4)
 
 HelpSteer3's labels are consensus-filtered. Do the calibration and accuracy comparisons hold on
