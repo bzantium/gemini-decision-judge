@@ -1,3 +1,3 @@
 judge	limits_used	mean_tokens_per_request	binding_limit	requests_per_day	verdicts_per_day_one_order	pairs_per_day_both_orders
-D1	rpm=200, tpm=50,000, rpd=10,000	1543.8	RPD	10000	10000	5000
+D1	rpm=200, tpm=50,000, rpd=10,000	1556.0	RPD	10000	10000	5000
 FL	rpd=500	1592.5	RPD	500	500	250

@@ -28,8 +28,9 @@ table below covers only what is listed here.
 <!-- AUTO:progress -->
 | exp | judge | ok_requests | planned | failed_records | first_call_utc | last_call_utc | source |
 |---|---|---:|---:|---:|---|---|---|
-| E1 | D1 | 1,826 | 2,000 | 1 | 2026-12-02T23:58:38 | 2026-12-03T01:12:49 | free-2026-12-03/E1.jsonl |
+| E1 | D1 | 2,000 | 2,000 | 1 | 2026-12-02T23:58:38 | 2026-12-03T01:20:09 | free-2026-12-03/E1.jsonl |
 | E2 | FL | 468 | 2,000 | 1 | 2026-12-02T23:58:42 | 2026-12-03T00:49:26 | free-2026-12-03/E2.jsonl |
+| E4_d1 | D1 | 800 | 800 | 0 | 2026-12-03T01:20:11 | 2026-12-03T01:38:27 | free-2026-12-03/E4_d1.jsonl |
 <!-- /AUTO:progress -->
 
 ## E1/E2. Are the probabilities honest, and do they survive an order swap?
@@ -149,7 +150,7 @@ tokens per request. A pair in both orders is two requests.
 <!-- AUTO:e7_throughput -->
 | judge | limits_used | mean_tokens_per_request | binding_limit | requests_per_day | verdicts_per_day_one_order | pairs_per_day_both_orders |
 |---|---|---:|---|---:|---:|---:|
-| D1 | rpm=200, tpm=50,000, rpd=10,000 | 1,543.8 | RPD | 10,000 | 10,000 | 5,000 |
+| D1 | rpm=200, tpm=50,000, rpd=10,000 | 1,556.0 | RPD | 10,000 | 10,000 | 5,000 |
 | FL | rpd=500 | 1,592.5 | RPD | 500 | 500 | 250 |
 <!-- /AUTO:e7_throughput -->
 

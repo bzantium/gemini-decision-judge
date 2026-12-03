@@ -78,6 +78,7 @@ and the `server-timing` header:
 <!-- AUTO:latency -->
 | exp | judge | calls | client_p50_ms | client_p90_ms | server_p50_ms | server_p90_ms |
 |---|---|---:|---:|---:|---:|---:|
-| E1 | D1 | 1,826 | 459.6 | 553.3 | 430.0 | 493.0 |
+| E1 | D1 | 2,000 | 463.2 | 556.5 | 432.0 | 494.1 |
 | E2 | FL | 468 | 753.5 | 944.5 | 662.0 | 838.9 |
+| E4_d1 | D1 | 800 | 483.6 | 645.6 | 435.0 | 595.1 |
 <!-- /AUTO:latency -->
