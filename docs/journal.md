@@ -125,3 +125,36 @@
   later" made "12 h", thread ids defined, check-sentence rule unified, ledger `where`/status and
   out-of-scope lists aligned, leftover latency text removed).
 - **Next:** Gate A (`docs/gate_a.md`).
+
+## Round 4: run harness, smoke, launch, 2026-12-03
+
+- **Built:** `bench/data.py` (fixed-seed samples: 1,000 HS3 non-tie pairs with the 100 E5 pairs
+  first, 100-pair subset, 400 of the 1,253 MTB majority items), `bench/judges.py` (D1
+  `pref_choice` and E5 companions: 99 fillers, 99 related questions, 999 fillers; FL JSON prompt
+  with schema, `thinking_level=MINIMAL`, no sampling parameters; parsers), `bench/ratelimit.py`
+  (token buckets, usage-corrected token estimates, 429 quota parsing, stop signs, Pacific-midnight
+  reset), `bench/run.py` (one process per experiment, one JSON line per request, resume by request
+  id, own backoff with SDK retries off, cap counter over all run folders plus probes, `STOP`
+  file), `bench/status.py` and `scripts/{run_all,launch,status}.sh`. 28 CPU tests pass
+  (`tests/test_bench.py`: parsers, buckets, estimator, quota parsing, stop signs, cap, resume,
+  runner with fake clients, FL limit learning). Details in `docs/notes.md` ("Run harness").
+- **Smoke** (`results/raw/smoke-2026-12-03/`, 2026-12-02 23:54-23:57 UTC): 36 requests (D1 16,
+  FL 20), all 200, every record parsed, no 429. D1: latency 427-911 ms client (first call cold),
+  `server-timing` 426-536 ms; E5(f) with 1,000 questions billed 52,633 tokens, 1,355 ms. E5(a)
+  and (a') bitwise identical, and E5(d) (99 related questions) on hs3-0178 gave the same
+  `pref_choice` probabilities, to the last digit, as E1's alone call on that pair. FL: 14-22 output
+  tokens, no thought tokens reported, `finish_reason` STOP, no `p_a`/`better` conflicts in 20;
+  its `p_a` is mostly extreme (0, 5, 10, 90-100), which is what H1 measures. FL responses carry
+  `x-gemini-service-tier: standard` as the probes did (processing tier, not billing).
+- **Launched:** 2026-12-02 23:58:38 UTC (2026-12-03 08:58 KST), run tag `free-2026-12-03`,
+  `RUN_TAG=free-2026-12-03 bash scripts/launch.sh` (detached; PIDs in
+  `results/raw/free-2026-12-03/logs/`). D1 chain E1, E4_d1, E5 (E5 gated 12 h after E1's
+  first-order calls on its pairs); FL chain E2, E8, E4_fl, E3.
+- **Flash-Lite limits seen so far:** none (no 429 in the smoke or the first minutes of E2 at 10
+  RPM). The runner records them in `fl_limits.jsonl` on the first 429 and stops if the daily
+  limit is under 286.
+- **First minutes:** by 00:05 UTC E1 170 records, E2 62, no failures, no parse errors, billed/estimated tokens 0.97 (D1) and 0.96 (FL); D1 about 23 requests a minute (TPM-bound), FL about 9.
+- **Compute:** smoke 36 requests; cap so far (all tags plus probes) D1 25 requests / 145k tokens,
+  FL 27 / 33k at launch. USD 0.
+- **Next:** watch status; record FL limits in `docs/notes.md` when the first 429 arrives; E7 and
+  E12 analysis on the finished records.
