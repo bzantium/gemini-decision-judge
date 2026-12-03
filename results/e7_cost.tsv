@@ -1,3 +1,3 @@
 judge	pairs	mean_input_tokens	mean_output_tokens	usd_per_call	usd_per_pair_both_orders	usd_per_1000_pairs	fl_over_d1_median_per_pair
-D1	234	1600.4	0.0	0.00016	0.00032	0.3201	3.29
-FL	234	1573.1	19.47	0.000521	0.00104	1.0412	3.29
+D1	1000	1556.0	0.0	0.000156	0.000311	0.3112	3.3
+FL	1000	1528.2	19.42	0.000507	0.00101	1.0141	3.3

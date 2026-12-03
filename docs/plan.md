@@ -53,8 +53,8 @@ reason), `parked`, `needs approval`.
 Dropped or parked in round 3 (journal round 3 has the reasons): old E6 packing (parked,
 `docs/notes.md`), E7's latency grid, E9 (FL with more thinking), E10 (wording), E11 (MT-Bench
 ceiling), D1 on the other 920 HS3 pairs, per-domain results, the `pref_score` question, MT-Bench
-per-judgment agreement and the Zheng et al. comparison, E5's +9 and renamed-key conditions, a separate late repeat for
-E5(g) (E1's call is reused), the length splits (only the longer-wins baseline stays).
+per-judgment agreement and the Zheng et al. comparison, E5's +9 and renamed-key conditions, the late repeat
+E5(g) (dropped 2026-12-03 by the author), the length splits (only the longer-wins baseline stays).
 
 ## What a skeptical expert asks first, and where it is answered
 
@@ -84,7 +84,7 @@ characters per domain and corrects from each response's `usage.total_input_token
 |---|---|---:|---:|
 | gemini-decision-1 | E1 | 2,000 | 3.4M |
 | | E4 | 800 | 0.7M |
-| | E5 ((a), (a') 0.34M; (c) 0.67M; (d) 1.55M; (f) 30 x ~52k = 1.56M; (g) reuses E1) | 430 | 4.1M |
+| | E5 ((a), (a') 0.34M; (c) 0.67M; (d) 1.55M; (f) 30 x ~52k = 1.56M) | 430 | 4.1M |
 | | **total** | **3,230** | **8.2M** |
 | gemini-3.5-flash-lite | E2 | 2,000 | 3.3M |
 | | E3 | 300 | 0.5M |
