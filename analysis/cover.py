@@ -134,11 +134,10 @@ def candidate_dials():
     ps = _pair_probs(EXAMPLE_PAIR)
     sw = {r["judge"]: r for r in tsv("order_swap")}
     fig, ax, s = pk.cover_canvas("paper")
-    _dial(ax, s, 44, 21, 30, ps["FL"], s.accent, "prompted judge")
+    _dial(ax, s, 44, 21, 30, ps["FL"], s.accent, "prompted Flash-Lite")
     _dial(ax, s, 116, 21, 30, ps["D1"], s.accent2, "Decision 1")
-    assert int(sw["D1"]["end_to_end"]) == 0
-    pk.cover_message(ax, s, 80, 75, f"swap the two responses: {int(sw['FL']['end_to_end'])} confident\n"
-                                    "reversals, none from Decision 1", ha="center")  # fmt: skip
+    assert int(sw["D1"]["end_to_end"]) == 0 < int(sw["FL"]["end_to_end"])
+    pk.cover_message(ax, s, 80, 75, "swap the two responses:\none verdict swings, the other holds", ha="center")
     return fig
 
 
@@ -148,7 +147,7 @@ def candidate_coins():
     h = {r["judge"]: float(r["accuracy"]) for r in tsv("headline")}
     fig, ax, s = pk.cover_canvas("mint")
     w, t = 22, 3.4  # coin width and thickness, in units
-    for cx, judge, col, name in ((62, "FL", s.ink2, "prompted judge"), (122, "D1", s.accent, "Decision 1")):
+    for cx, judge, col, name in ((62, "FL", s.ink2, "prompted Flash-Lite"), (122, "D1", s.accent, "Decision 1")):
         n = round(c[judge] / 0.10)
         for i in range(n):
             y = 16 + i * t
@@ -176,7 +175,7 @@ def candidate_split_fields():
 
     fig, ax, s = pk.cover_canvas("paper")
     cols, rows, c = 40, 25, 1.55
-    for x0, flags, col, name in ((10, ends(fl), s.accent, "prompted judge"), (88, ends(d1), s.accent2, "Decision 1")):
+    for x0, flags, col, name in ((10, ends(fl), s.accent, "prompted Flash-Lite"), (88, ends(d1), s.accent2, "Decision 1")):
         y0 = 18
         for k, on in enumerate(flags):
             i, j = k % cols, k // cols

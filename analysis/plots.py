@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "docs", "figures")
-NAMES = {"D1": "Decision 1", "FL": "Flash-Lite (verbalized)"}
+NAMES = {"D1": "Decision 1", "FL": "Flash-Lite (prompted)"}
 
 
 def tsv(name):
@@ -27,14 +27,22 @@ def _lean(h):
     return "under" if float(h["mean_confidence"]) < float(h["accuracy"]) else "over"
 
 
+def _seg_dist(px, py, ax_, ay, bx, by):
+    """Distance from (px, py) to the segment (ax_, ay)-(bx, by)."""
+    dx, dy = bx - ax_, by - ay
+    t = max(0.0, min(1.0, ((px - ax_) * dx + (py - ay) * dy) / ((dx * dx + dy * dy) or 1)))
+    return ((px - ax_ - t * dx) ** 2 + (py - ay - t * dy) ** 2) ** 0.5
+
+
 def reliability(size="blog"):
     """Two panels: observed share vs mean predicted P(response 1 better) per bin, with bin counts."""
     rows = tsv("reliability")
     head = _headline()
     t = pk.current()
     n = head["D1"]["pairs"]
-    title = ("A tie on calibration error, leaning opposite ways" if _lean(head["D1"]) != _lean(head["FL"])
-             else f"A tie on calibration error, both {_lean(head['D1'])}confident")  # fmt: skip
+    title = ("Calibration error: a tie within the intervals, leaning opposite ways"
+             if _lean(head["D1"]) != _lean(head["FL"])
+             else f"Calibration error: a tie within the intervals, both {_lean(head['D1'])}confident")  # fmt: skip
     fig, axes = pk.figure(
         size, ncols=2, height=7.2, title=title,
         subtitle=(f"Human share for response 1 by the judge's P(response 1 better), both orders averaged; "
@@ -45,7 +53,7 @@ def reliability(size="blog"):
         pk.style_axes(ax, "Humans preferred response 1" if judge == "D1" else None,
                       "Judge's P(response 1 better)", grid="both", yfmt="{:.1f}", xfmt="{:.1f}")  # fmt: skip
         ax.set_xlim(0, 1)
-        ax.set_ylim(-0.04, 1.06)
+        ax.set_ylim(-0.04, 1.1)
         ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
         ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
         ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}")
@@ -56,10 +64,32 @@ def reliability(size="blog"):
         xs = [float(r["mean_p"]) for r in bins]
         ys = [float(r["observed"]) for r in bins]
         pk.line(ax, xs, ys, color)
-        for x, y, r in zip(xs, ys, bins):
-            above = y > x  # put the count on the side away from the diagonal
-            pk.value_label(ax, r["n"], (x, y), 0, 7 if above else -7, va="bottom" if above else "top",
-                           size=7, color=t.ink2)  # fmt: skip
+        placed = []  # label centers already used, so later labels keep clear of them
+        for k, (x, y, r) in enumerate(zip(xs, ys, bins)):
+            # put the count where it is farthest from the curve, the diagonal, the points and the
+            # labels placed so far
+            best, pos = -1.0, None
+            for dx, dy, ha, va in ((0, 9, "center", "bottom"), (0, -9, "center", "top"),
+                                   (-9, 0, "right", "center"), (9, 0, "left", "center"),
+                                   (-7, 7, "right", "bottom"), (7, 7, "left", "bottom"),
+                                   (-7, -7, "right", "top"), (7, -7, "left", "top")):
+                # approximate label center in data units (about 200 points per axis unit)
+                lx = x + (dx + (8 if ha == "left" else -8 if ha == "right" else 0)) / 200
+                ly = y + (dy + (4 if va == "bottom" else -4 if va == "top" else 0)) / 200
+                segs = [(xs[j], ys[j], xs[j + 1], ys[j + 1]) for j in range(len(xs) - 1)] + [(0, 0, 1, 1)]
+                gap = min([_seg_dist(lx, ly, *sg) for sg in segs] +
+                          [((lx - u) ** 2 + (ly - v) ** 2) ** 0.5 for u, v in zip(xs, ys)] +
+                          [0.5 * ((lx - u) ** 2 + (4 * (ly - v)) ** 2) ** 0.5 for u, v in placed])
+                own = ((lx - x) ** 2 + (ly - y) ** 2) ** 0.5
+                nearest_other = min([((lx - u) ** 2 + (ly - v) ** 2) ** 0.5
+                                     for j, (u, v) in enumerate(zip(xs, ys)) if j != k] or [9])
+                if own > 0.8 * nearest_other:  # the label must read as this point's
+                    continue
+                if 0.02 <= lx <= 0.99 and -0.02 <= ly <= 1.08 and gap > best:
+                    best, pos = gap, (dx, dy, ha, va, lx, ly)
+            dx, dy, ha, va, lx, ly = pos or (0, 9, "center", "bottom", x, y + 0.06)
+            placed.append((lx, ly))
+            pk.value_label(ax, r["n"], (x, y), dx, dy, va=va, ha=ha, size=7, color=t.ink2)  # fmt: skip
     axes[1].text(0.97, 1.0, "calibrated", ha="right", va="bottom", fontsize=pk.fs(7.5), color=t.ink2)
     return fig
 
@@ -69,9 +99,9 @@ def alt_reliability():
     d, f = h["D1"], h["FL"]
     return (f"Reliability diagrams on {int(d['pairs']):,} HelpSteer3 pairs. Decision 1's points lie "
             f"{'on a steeper line than' if _lean(d) == 'under' else 'on a flatter line than'} the diagonal: mean confidence {float(d['mean_confidence']):.2f} "
-            f"against accuracy {float(d['accuracy']):.2f}, ECE {float(d['ece_15']):.3f}. Flash-Lite piles its "
+            f"against accuracy {float(d['accuracy']):.2f}, ECE {float(d['ece_15']):.3f}. Prompted Flash-Lite piles its "
             f"probabilities at the extremes: mean confidence {float(f['mean_confidence']):.2f} against accuracy "
-            f"{float(f['accuracy']):.2f}, ECE {float(f['ece_15']):.3f}.")
+            f"{float(f['accuracy']):.2f}, ECE {float(f['ece_15']):.3f}. The 95% interval of the ECE difference contains zero.")
 
 
 def _order_swap():
@@ -111,7 +141,7 @@ def order_swap(size="blog"):
         ss = [pk.fs(900) * int(r["n"]) / peak for r in cells]
         ax.scatter(xs, ys, s=ss, color=color, alpha=0.85, lw=0, zorder=3)
         r = sw[judge]
-        pk.panel_title(ax, f"{NAMES[judge].split(' (')[0]}   flips {float(r['flip_rate']) * 100:.1f}%, "
+        pk.panel_title(ax, f"{NAMES[judge]}   flips {float(r['flip_rate']) * 100:.1f}%, "
                            f"{int(r['end_to_end'])} end to end")  # fmt: skip
     return fig
 
@@ -121,7 +151,7 @@ def alt_order_swap():
     d, f = sw["D1"], sw["FL"]
     return (f"For each of {int(d['pairs']):,} HelpSteer3 pairs, the judge's probability with response 1 shown "
             f"first against shown second. Decision 1's dots stay on a band along the diagonal: it flips on "
-            f"{float(d['flip_rate']) * 100:.1f}% of pairs, never by 0.5 or more. Flash-Lite's sit in the corners, and "
+            f"{float(d['flip_rate']) * 100:.1f}% of pairs, never by 0.5 or more. Prompted Flash-Lite's sit in the corners, and "
             f"{int(f['end_to_end'])} pairs jump from one end to the other: 0.2 or less in one order and 0.8 or more in "
             f"the other; it flips on {float(f['flip_rate']) * 100:.1f}%.")
 
