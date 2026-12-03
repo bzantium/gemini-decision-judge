@@ -17,10 +17,25 @@ share of repeated calls that pick the other response, next to FL's flip rate on 
 | 200 | 0.07 | 0.063 | 0.47 | 0.17 | 100 |
 <!-- /AUTO:e8_repeat -->
 
+The same comparison at the level of P(response 1 better): a repeat in the same order against the
+order swap, on the same 100 pairs. With 7% of verdicts changing on a plain repeat, two independent
+calls would disagree on roughly 7 of FL's 17 flips on these pairs even without any order effect;
+end-to-end jumps (<= 0.2 in one call, >= 0.8 in the other) happen on a repeat too, but far less
+often than under the swap. Decision 1 has no repeat noise (E5 `a2`: 100 of 100 bitwise identical).
+
+<!-- AUTO:e8_decomp -->
+| comparison | comparisons | pick_changed | gap_ge_0_5 | end_to_end | pick_changed_rate | end_to_end_rate |
+|---|---:|---:|---:|---:|---:|---:|
+| repeat, same order (E8 vs E2) | 200 | 14 | 8 | 5 | 0.07 | 0.025 |
+| order swapped (E2, same pairs) | 100 | 17 | 13 | 12 | 0.17 | 0.12 |
+<!-- /AUTO:e8_decomp -->
+
 ## FL sampled confidence (E3)
 
-Run (300 calls: 100 pairs, first order, k = 5 samples at Flash-Lite's defaults) after billing was
-linked; not summarized here and not cited by the post. Records: `results/raw/free-2026-12-03/E3.jsonl`.
+Dropped: the premise ("is FL only behind because verbalized confidence is weak?") is moot after the
+calibration tie, since FL is not behind. The 300 calls (100 pairs, first order, k = 5 samples at
+Flash-Lite's defaults) had already run; records kept in `results/raw/free-2026-12-03/E3.jsonl`,
+not summarized, not cited by the post.
 
 ## Expert votes that disagree (E4)
 

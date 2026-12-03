@@ -14,7 +14,7 @@ import plotkit as pk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "docs", "figures")
-TITLE = "A Steadier Judge, Not a Better One: Gemini Decision 1 on Human Preference Pairs"
+TITLE = "A Steadier, Cheaper Judge: Gemini Decision 1 on Human Preference Pairs"
 
 
 def tsv(name):
@@ -56,7 +56,7 @@ def candidate_fanout():
     for i in range(5):
         ax.plot([13, 23 - 3 * (i % 2)], [52 - i * 3.6] * 2, color=s.ink2, lw=1.2, zorder=4)
     pk.cover_label(ax, s, 18, 29, "one pair", ha="center", size=10)
-    xs = np.linspace(26, 150, 160)
+    xs = np.linspace(26, 166, 180)
     t = (xs - xs[0]) / (xs[-1] - xs[0])
     for k in range(180):
         end = rng.uniform(-6, 96)
@@ -66,7 +66,7 @@ def candidate_fanout():
     for r, a in ((2.6, 1.0),):
         ax.add_patch(Circle((118, 45), r, color=s.accent, lw=0, zorder=6, alpha=a))
     pk.cover_label(ax, s, 118, 38, "pref_choice", ha="center", size=11, color=s.ink)
-    pk.cover_message(ax, s, 10, 80, "beside 999 other questions,\nthe same answer to the last bit")
+    pk.cover_message(ax, s, 10, 74, "beside 999 other questions,\nthe same answer to the last bit")
     return fig
 
 

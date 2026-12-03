@@ -189,3 +189,9 @@
 - Not run: the post's code block (no API calls in this phase); run it before publishing.
 - Author delegated three draft decisions ("think it over, go with your call"): (1) title becomes "A Steadier, Cheaper Judge: Gemini Decision 1 on Human Preference Pairs" ("Not a Better One" overstates: AUROC and MT-Bench Brier lean to D1 with CIs off zero); (2) "free key" stays out of the subtitle, the paid-tier FL calls are disclosed once in the measurement note, the free-key pairs/day figures stay; (3) cover: the dollar ruler. Applied after the round-2 draft review.
 - Author: no free/paid tier talk in the post at all (overrides decision 2 above): drop the free-key pairs/day figures and the paid-tier disclosure from the post body and measurement note; cost stays as USD per verdict at list price. Repo docs keep the tier record. Applied with the round-2 review fixes.
+
+## 2026-12-03: round-2 draft review applied
+
+- 12 verified gaps recorded as D2-1..D2-12 in `docs/ledger.md` (10 done, 2 moot). Author decisions: title "A Steadier, Cheaper Judge: Gemini Decision 1 on Human Preference Pairs"; no free/paid tier wording anywhere in the post (cost at list price only; repo keeps the tier record); cover switched to B (fan-out), redrawn inside the 80 px margin; E3 closed as dropped.
+- New repo table `e8_decomp` (FL repeat noise next to its order swap on the same 100 pairs) in `docs/checks.md`.
+- The post's snippet was run once as written (1 Decisions call, the only API call since the runs finished): `{'A': 0.9828789370888875, 'B': 0.017121062911112504}`, pasted under it.
