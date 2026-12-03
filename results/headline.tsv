@@ -1,3 +1,3 @@
 judge	pairs	accuracy	brier	log_loss	ece_15	auroc	flip_rate	mean_confidence	no_preference	source
-D1	234	0.7991	0.1498	0.4615	0.0986	0.8847	0.1581	0.6995	0	free-2026-12-03/E1.jsonl
-FL	234	0.7628	0.1623	0.5105	0.0679	0.8437	0.1795	0.8125	19	free-2026-12-03/E2.jsonl
+D1	1000	0.786	0.1516	0.4651	0.0758	0.8726	0.132	0.7138	0	free-2026-12-03/E1.jsonl
+FL	1000	0.778	0.1562	0.4912	0.0573	0.8573	0.183	0.8209	70	free-2026-12-03/E2.jsonl

@@ -164,7 +164,7 @@ def test_e5_bitwise(tmp_path):
     header, rows = S.e5_independence(S.Records([str(r)]))
     by = {row[0]: dict(zip(header, row)) for row in rows}
     assert by["a"]["pairs"] == 2
-    assert by["a2"]["bitwise_same_as_alone"] == 2 and by["g"]["bitwise_same_as_alone"] == 2
+    assert by["a2"]["bitwise_same_as_alone"] == 2 and "g" not in by
     assert by["d"]["bitwise_same_as_alone"] == 1 and by["d"]["choice_changed"] == 0
     assert float(by["d"]["max_abs_diff_p_a"]) == pytest.approx(1.1e-16, rel=0.1)
     assert by["c"]["pairs"] == 0 and by["c"]["bitwise_same_as_alone"] == ""
