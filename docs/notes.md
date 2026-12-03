@@ -132,7 +132,7 @@ are noise.
 - One Decision 1 request with 1,000 questions (51,385 input tokens) is accepted on the free tier
   above the 50k TPM (`results/probe/p11_big_999.json`).
 
-- 2026-12-03: the user confirmed the project `the API project` has no billing account linked, so the `x-gemini-service-tier: standard` header on Flash-Lite responses is a processing tier, not billing; no spend is possible.
+- 2026-12-03: the user confirmed the API project has no billing account linked, so the `x-gemini-service-tier: standard` header on Flash-Lite responses is a processing tier, not billing; no spend is possible.
 
 ## Flash-Lite free-tier limit (observed 2026-12-03)
 
