@@ -138,3 +138,4 @@ are noise.
 
 - First 429 at 2026-12-03T00:49:26Z after ~494 requests: `GenerateRequestsPerDayPerProjectPerModel-FreeTier` = **500 requests/day** for gemini-3.5-flash-lite (`results/raw/free-2026-12-03/fl_limits.jsonl`). No per-minute limit was hit at 10 RPM. Resets at midnight Pacific (08:00 UTC).
 - At 500/day the full FL plan (3,300) would take ~6.6 days. Applied the cut list pre-agreed at Gate A (`results/raw/free-2026-12-03/plan_override.json`): E4_fl to the first 200 of the 400 MT-Bench items (still paired with D1), E3 dropped. E2 (body) stays at all 1,000 pairs. FL total 2,600; expected to finish around 2026-12-06 evening KST.
+- 2026-12-03: the user confirmed the cut list ("축소안대로 진행해").
