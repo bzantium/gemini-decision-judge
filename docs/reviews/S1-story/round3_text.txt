@@ -1,0 +1,208 @@
+[Cover image: Two gauges reading one real preference pair asked in both orders, A first and B first: prompted Flash-Lite's needle swings from one end of the dial to the other, while Decision 1's two needles sit almost on top of each other]
+
+# A Steadier, Cheaper Judge: Gemini Decision 1 on Human Preference Pairs
+
+I wanted a grader with honest probabilities. On 1,000 HelpSteer3 preference pairs, Decision 1 was no better calibrated than a prompted Gemini 3.5 Flash-Lite, but steadier and a third of the price
+
+(Link-preview description: Gemini Decision 1 judges human preference pairs as accurately as a prompted Flash-Lite, but holds steadier when the responses swap, at a third of the cost.)
+
+I run a side project where one model writes short explainers and another model grades them. The
+grader bothered me. It gave full marks to a set I ranked below another one, and when I showed it
+two sets in both orders, it didn't always pick the same one. It hands back a verdict, but nothing
+that says how far to trust it.
+
+In November, Google released Gemini Decision 1, the first model of its
+Decisions API.
+It writes no text: it reads one input and returns a probability for every option of every
+question. Google says those probabilities are well calibrated, that questions in one request don't
+see each other, and that the model is much cheaper than Gemini 3.5 Flash-Lite. Judging is not
+among the uses it names. Still, a grader that says "A, with probability 0.8" and is right about
+80% of the time is what I wanted, so I asked whether Decision 1 could be a better judge.
+
+To test that against answers I could check, I used public human labels: 1,000
+preference pairs from HelpSteer3, each a conversation with two responses where annotators agreed
+on the better one. Decision 1 judged every pair in both orders, and so did the usual alternative,
+a prompted Gemini 3.5 Flash-Lite. The plan ran into a daily quota first, and then into its own
+answer: on calibration, the thing I came for, the two judges tied. What differed was how steady
+the verdict is, and what it costs. The post follows the run in that order.
+
+> **TL;DR: Gemini Decision 1 vs prompted Gemini 3.5 Flash-Lite on HelpSteer3 preference pairs**
+> - **As accurate and as calibrated.** Both agree with the human label on about 78% of pairs
+>   (78.6% and 77.8%), and neither is better calibrated: Decision 1 is underconfident, prompted
+>   Flash-Lite overconfident.
+> - **Same answer on a rerun.** Decision 1 returned identical probabilities on every repeat;
+>   prompted Flash-Lite changed 7% of its verdicts.
+> - **Steadier under an order swap.** When the two responses trade places, prompted Flash-Lite
+>   often reverses with confidence, while Decision 1 only wavers on pairs near 0.5 (Flash-Lite
+>   flips on 18.3% of pairs, Decision 1 on 13.2%).
+> - **A third of the price.** Prompted Flash-Lite costs 3.3x as much per judged pair.
+
+## Probabilities instead of a written verdict
+
+A Decisions request has one shared `input` and a map of named `questions`. A `choice` question
+lists its options under `criteria` and gets a probability per option, so one with options `A` and
+`B` comes back as two numbers that sum to one. There are no output tokens: the request is billed by its input, and the input
+includes each question's own text. This is the whole judge:
+
+```python
+# pip install google-genai==3.6.1 ; export GEMINI_API_KEY=...
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+pair = ("## Conversation\n\n[user]\nName a prime number larger than 10.\n\n"
+        "## Response A\n\n13\n\n## Response B\n\n12\n")
+r = client.decisions.create(
+    model="gemini-decision-1",
+    input=pair,
+    questions={"pref_choice": {
+        "type": "choice",
+        "instructions": "Two assistant responses (Response A and Response B) answer the final user "
+                        "turn of the conversation. Judge which response is more helpful to the user "
+                        "overall: correctness, completeness, following the instructions, and "
+                        "clarity. Which response is better?",
+        "criteria": {"A": "Response A is the better response",
+                     "B": "Response B is the better response"},
+    }},
+)
+print(r.answers["pref_choice"].probabilities)
+```
+
+```text
+{'A': 0.9828789370888875, 'B': 0.017121062911112504}
+```
+
+The 1,000 pairs are drawn at random from the 1,920 validation pairs of
+HelpSteer3-Preference where annotators preferred one response
+(general chat, STEM, code and multilingual). Each pair went to both judges twice, once with
+response 1 shown as Response A and once with it shown as Response B. The baseline is the model
+Google compares against, Gemini 3.5 Flash-Lite, prompted the usual way: the same rendered pair and
+the same instruction sentence, with a request for JSON holding the better response and `p_a`, the
+probability in percent that A is better. I call it prompted Flash-Lite from here on. It runs at
+its defaults (`thinking_level=MINIMAL`; sampling settings are
+ignored from 3.5 Flash-Lite on, so
+its run-to-run variation is part of what you get), and
+since it returns no logprobs, the probability it writes down is the only one it has.
+
+## Five hundred calls a day
+
+I started on a free API key. Decision 1's free tier allows 10,000 requests a day, and its 2,000
+judge calls were done in under an hour and a half. Flash-Lite's daily limit wasn't in the docs. I
+found it about 50 minutes into the run, when its requests started coming back with HTTP 429: 500
+requests a day per project. At that rate, Flash-Lite's 2,000 judge calls alone would take four
+days, and the checks I had planned after them longer still.
+
+A second project would have doubled the free quota, but getting around a quota that way is
+against the Gemini API terms. So I linked
+billing to the same project, set myself a cap of USD 5, and decided to stop and rethink if the run
+would pass it. The remaining Flash-Lite judge calls finished in a little over an hour. At list
+price, everything that ran after billing was linked came to under two dollars.
+
+## The calibration I came for was a tie
+
+With 890 of the 1,000 pairs judged, I looked at the interim numbers. Decision 1's probabilities
+were no more honest than prompted Flash-Lite's. That was the result I had built the plan around,
+and it wasn't there. The full set said the same.
+
+For each pair, each judge gives one number: how likely it thinks response 1 is the better one,
+averaged over the two orders (the repo's checks have the single-order numbers too). A probability is honest, or calibrated, if it comes true as often as
+it says: of the pairs a judge gives 0.8, about 80% should be pairs where humans preferred response
+1. The Brier score is the mean squared gap between probability and label (0 is perfect; always
+saying 0.5 scores 0.25). Expected calibration error (ECE) sorts the probabilities into 15 bins and
+averages each bin's gap between what the judge said and what humans chose; the reliability diagram
+draws those bins. Intervals are 95% intervals from a paired bootstrap over pairs.
+
+[Figure: Reliability diagrams on 1,000 HelpSteer3 pairs. Decision 1's points lie on a steeper line than the diagonal: mean confidence 0.71 against accuracy 0.79, ECE 0.076. Prompted Flash-Lite piles its probabilities at the extremes: mean confidence 0.82 against accuracy 0.78, ECE 0.057. The 95% interval of the ECE difference contains zero.]
+
+The two judges are wrong in opposite directions. Decision 1 is underconfident: its average
+confidence is 0.71 on pairs it gets right 79% of the time, so its points climb more steeply than
+the diagonal.
+Prompted Flash-Lite writes round numbers such as 95% and 10%, and they claim more than they
+deliver: average confidence 0.82, accuracy 0.78. Summed up, the errors come out even: Brier score,
+ECE and accuracy (78.6% against 77.8%) all tie within their intervals. Prompted Flash-Lite's
+lower ECE is inside that noise: the interval of the difference contains zero.
+
+One caveat on the tie: HelpSteer3 releases only the annotations that agree most, and on every pair used here all
+annotators preferred the same response, so "honest" here means honest against a clear human
+consensus. (A smaller check on expert votes that can split, from MT-Bench, is in the repo.)
+
+## Ask twice, then swap the order
+
+The interim numbers did show one difference: prompted Flash-Lite changed its pick more often when
+the two responses swapped places. That was the other thing that had bothered me about my own
+grader, so I measured steadiness directly.
+
+The simplest test is to send the same request twice. I repeated 100 of the pairs. Prompted
+Flash-Lite got both orders again, 200 calls, and on 14 of them (7%) it picked the other response
+than the first time. Decision 1 got the first order again, 100 calls (this repeat was also the
+baseline for the next check), and returned the same probabilities to the last bit every time. Its answer also stayed identical with up to 999 other questions in the same
+request, so one request can score several criteria without one answer leaning on another (each
+extra question's text is billed).
+
+Then the swap. Every pair went in both orders, so the test is direct: count the pairs where the
+judge picks response 1 in one order and response 2 in the other. Decision 1 flips on 13.2% of
+pairs, prompted Flash-Lite on 18.3%, a 5.1-point gap whose interval stays above zero.
+
+The count understates the difference, because it treats every flip alike. The figure puts each
+pair at its two probabilities, one per order: a judge that ignores order puts every pair on the
+diagonal, and a flip lands in a shaded corner.
+
+[Figure: For each of 1,000 HelpSteer3 pairs, the judge's probability with response 1 shown first against shown second. Decision 1's dots stay on a band along the diagonal: it flips on 13.2% of pairs, never by 0.5 or more. Prompted Flash-Lite's sit in the corners, and 89 pairs jump from one end to the other: 0.2 or less in one order and 0.8 or more in the other; it flips on 18.3%.]
+
+Decision 1's probabilities move a little when the order swaps, and its flips are pairs it was
+unsure about anyway: no pair moves by 0.5 or more. Prompted Flash-Lite's flips are of a different
+kind. On 89 pairs it says 0.2 or less in one order and 0.8 or more in the other, a confident
+verdict in each direction. Some of its flips would happen on a plain repeat too (the 7% above),
+but not the confident ones: on the 100 repeated pairs, such a jump happened on 5 of 200 repeats
+and on 12 of the 100 swaps.
+
+## A third of the price per verdict
+
+Decision 1 bills only input tokens, at a list price of $0.10 per million. Flash-Lite lists $0.30
+per million input tokens and $2.50 per million output tokens, thought tokens included. The two
+judges read inputs of similar size, and prompted Flash-Lite adds a short JSON verdict on top.
+Judging 1,000 pairs in both orders costs $0.31 with Decision 1 and $1.01 with prompted
+Flash-Lite, 3.3 times as much per pair. That is short of Google's "nearly 5x", because the input
+prices alone differ by 3x and a judge's input dwarfs its output.
+
+## When to hand the verdict to Decision 1
+
+On these pairs, Decision 1 doesn't judge more accurately than prompted Flash-Lite, and its
+probabilities are no better calibrated. It judges as well, more steadily and for less, and it
+gives up the written reasoning:
+
+| if you need | use | because |
+|---|---|---|
+| labels that don't change on a rerun | Decision 1 | its answers repeat exactly |
+| verdicts that depend less on order | Decision 1 | fewer flips, mostly near 0.5 |
+| several criteria per pair | Decision 1, in one request | adding up to 999 questions left the judging answer unchanged |
+| labels at volume | Decision 1 | a third of the price per verdict |
+| a reason with each verdict | prompted Flash-Lite | Decision 1 returns probabilities, never text |
+
+**Where this can break.** The labels are clear-consensus labels on chat responses, and the
+expert-vote check covers only 400 pairs. I did not split results by domain or language. Prompted
+Flash-Lite ran at its default, minimal thinking; more thinking may judge better, and would bill
+more thought tokens. The question had one fixed wording.
+
+**How it was measured.** Every call went through `google-genai` 3.6.1 with the SDK's own retries
+off; the early Flash-Lite calls ran on the free tier and the rest after billing was linked,
+same model and settings. Prompted Flash-Lite's repeat noise next to its order flips, the MT-Bench
+expert votes, single-order numbers and per-call latency are in
+the repo's checks, and
+every request's record and the commands to rerun each number are in
+the repo.
+
+I went looking for probabilities I could trust more than a prompted model's, and on these pairs I
+didn't find them: both judges are about as honest, wrong in opposite directions. What I found was
+a verdict that comes back identical when I ask again and moves less when the order swaps, at a
+third of the price. That is one of the two things that bothered me about my own grader. Whether it
+helps with the other, leniency, and whether any of this carries over from chat answers to
+explainers, I haven't tested.
+
+## Further reading
+
+- Gemini Decisions API: Fast, calibrated multimodal decisions (Google blog)
+- Decisions API guide and
+  API reference
+- HelpSteer3-Preference (Wang et al., 2025)
+- Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+  (Zheng et al., 2023)
