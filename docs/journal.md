@@ -245,3 +245,7 @@
      its grader was lenient; a steadier verdict is not a stricter one; what I haven't tested.
 - **Process:** blog branch `judge-struggle-story`; three fresh-reader rounds on the rendered text,
   saved in `docs/reviews/S1-story/`; LinkedIn draft `docs/linkedin.md` rewritten to the same motive.
+
+## History rewrite (2026-12-05)
+
+History was rewritten on 2026-12-05 to remove personal emails from commit metadata (author and committer now the GitHub noreply address); `docs/commit-map-2026-12-05.txt` maps old commit SHAs to new ones.
