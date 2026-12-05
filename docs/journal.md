@@ -207,11 +207,13 @@
 - **Why:** owner feedback on the blog-post skill (struggle story with each wall and its fix, a real
   personal motive, no lone hook line, no slogan ending). The post is live but not announced, so it
   is revised in place; URL, file name and every number stay. No new API calls.
-- **Motive (owner-chosen):** a side project where one model writes short explainers and another
-  model grades them; the grader was lenient and, shown the same two sets in the other order, did
-  not always pick the same one. Decision 1 returns probabilities that Google calls calibrated, so
-  could it be the better grader? (Owner's side project is named nowhere in the post; the post does
-  not claim the side project uses Decision 1.)
+- **Motive (owner-approved, corrected to the true chronology):** the post opens on the general
+  need (pairwise judges turn outputs into preference labels) and why Decision 1 was worth trying
+  as one. The personal beat sits in the ending: the side project (one model writes short
+  explainers, another grades them) started 2026-12-04, the day after these runs, and its grader
+  was recorded lenient that day. An earlier draft claimed that grader flipped with order; that was
+  not recorded and was removed from the post and the LinkedIn draft. The side project is named
+  nowhere; the post does not claim it uses Decision 1.
 - **Reverses an earlier decision:** the 2026-12-03 "no free/paid tier talk in the post" rule is
   lifted by the owner's new story: the free-key quota and the billing step are the first wall.
 - **Spend, computed from the records at list price** (not a billing statement): Flash-Lite calls
@@ -220,8 +222,7 @@
   if billed (results.md says Decision 1 stayed on the free tier). Under USD 2 either way, inside
   the USD 5 cap.
 - **Outline (headings and the one job of each):**
-  1. (opening, no heading) The grader in my side project was lenient and its verdict moved with the
-     order; Decision 1 returns probabilities instead of text, Google says calibrated; I asked if
+  1. (opening, no heading) Pairwise judges and their written, asked-for confidence; Decision 1 returns probabilities instead of text, Google says calibrated; I asked if
      it could be a better judge. The plan: 1,000 HelpSteer3 human-labeled pairs, both orders,
      against prompted Flash-Lite. TL;DR.
   2. **Probabilities instead of a written verdict:** what a Decisions request is; the snippet; the
@@ -240,6 +241,7 @@
   7. **When to hand the verdict to Decision 1:** the table, one limits paragraph, how it was
      measured (link checks.md).
   8. Ending (inside 7, no slogan): I went looking for honest probabilities and found a steadier
-     verdict; for a grader that was the part I had been missing; what I still don't know.
+     verdict; I ran the test before I had a reason to, the side project started the next day and
+     its grader was lenient; a steadier verdict is not a stricter one; what I haven't tested.
 - **Process:** blog branch `judge-struggle-story`; three fresh-reader rounds on the rendered text,
   saved in `docs/reviews/S1-story/`; LinkedIn draft `docs/linkedin.md` rewritten to the same motive.
