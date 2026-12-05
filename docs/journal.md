@@ -201,3 +201,45 @@
 - Cover (author): message without numbers, "swap the two responses: one verdict swings, the other holds"; dials kept, left dial labeled "prompted Flash-Lite" (the post's name for the baseline); margins re-measured (top 82, bottom 130, sides 137 px).
 - Readability review applied to the post: FL's ignored sampling parameters stated where its settings are (Gemini 3.6 release notes); P(response 1 better) scoped to calibration and accuracy, clip detail left to `analysis/summary.py`; repeat sizes explained (FL 200 = 100 pairs x 2 orders, D1 100 = first order); MT-Bench introduced and both judges named; opening tightened; calibration section compressed with "differently wrong" first; repeat test moved before the swap ("Ask twice, then swap the order"), companion section retitled; TL;DR split into rerun and companion items; one baseline name ("prompted Flash-Lite"); description "a third of the cost"; "bitwise" once; Platt glossed; "Where this can break" as a bold lead-in.
 - Figures: baseline named "Flash-Lite (prompted)"; reliability labels placed away from the curve, diagonal, points and each other; title "Calibration error: a tie within the intervals, leaning opposite ways".
+
+## 2026-12-05: post rewritten as a first-person struggle story (published, not announced)
+
+- **Why:** owner feedback on the blog-post skill (struggle story with each wall and its fix, a real
+  personal motive, no lone hook line, no slogan ending). The post is live but not announced, so it
+  is revised in place; URL, file name and every number stay. No new API calls.
+- **Motive (owner-chosen):** a side project where one model writes short explainers and another
+  model grades them; the grader was lenient and, shown the same two sets in the other order, did
+  not always pick the same one. Decision 1 returns probabilities that Google calls calibrated, so
+  could it be the better grader? (Owner's side project is named nowhere in the post; the post does
+  not claim the side project uses Decision 1.)
+- **Reverses an earlier decision:** the 2026-12-03 "no free/paid tier talk in the post" rule is
+  lifted by the owner's new story: the free-key quota and the billing step are the first wall.
+- **Spend, computed from the records at list price** (not a billing statement): Flash-Lite calls
+  after billing was linked (2026-12-03 04:29:52 UTC): 2,832 calls, 3.81M input and 55k output
+  tokens, USD 1.28; Decision 1 calls after that time (E5, 430 calls, 3.28M input tokens), USD 0.33
+  if billed (results.md says Decision 1 stayed on the free tier). Under USD 2 either way, inside
+  the USD 5 cap.
+- **Outline (headings and the one job of each):**
+  1. (opening, no heading) The grader in my side project was lenient and its verdict moved with the
+     order; Decision 1 returns probabilities instead of text, Google says calibrated; I asked if
+     it could be a better judge. The plan: 1,000 HelpSteer3 human-labeled pairs, both orders,
+     against prompted Flash-Lite. TL;DR.
+  2. **Probabilities instead of a written verdict:** what a Decisions request is; the snippet; the
+     pairs and the baseline.
+  3. **Five hundred calls a day** (wall 1): free key; Flash-Lite stopped at 500 requests/day about
+     50 minutes in; 2,000 calls meant four days; a second project to dodge the quota declined
+     (terms); billing linked with a USD 5 cap; the rest finished in a little over an hour; spend
+     under USD 2.
+  4. **The calibration I came for was a tie** (wall 2): interim on 890 pairs, then the full 1,000:
+     accuracy, Brier, ECE all tie, differently wrong; the promise had to change. Reliability figure,
+     consensus-label caveat.
+  5. **Asked twice, and then swapped** (what was different): Flash-Lite changed 7% of verdicts on a
+     plain repeat; Decision 1 bitwise identical, also beside 99 or 999 other questions; order swap
+     13.2% vs 18.3%, 89 pairs reversed with confidence. Order-swap figure.
+  6. **A third of the price per verdict:** $0.31 vs $1.01 per 1,000 pairs, why not 5x.
+  7. **When to hand the verdict to Decision 1:** the table, one limits paragraph, how it was
+     measured (link checks.md).
+  8. Ending (inside 7, no slogan): I went looking for honest probabilities and found a steadier
+     verdict; for a grader that was the part I had been missing; what I still don't know.
+- **Process:** blog branch `judge-struggle-story`; three fresh-reader rounds on the rendered text,
+  saved in `docs/reviews/S1-story/`; LinkedIn draft `docs/linkedin.md` rewritten to the same motive.
