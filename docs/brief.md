@@ -169,7 +169,7 @@
   per-domain results; multimodal judging; paid tiers and any spend; judges from other vendors and
   stronger Gemini models.
 - **Companion repo:** `gemini-decision-judge`, private GitHub repo `bzantium/gemini-decision-judge` (approved at Gate A).
-- **Published:** 2026-12-05 15:00 KST, https://bzantium.github.io/posts/gemini-decision-judge/ ; **Announced:** 2026-12-05 on LinkedIn, https://www.linkedin.com/feed/update/urn:li:share:7534910142312751104/
+- **Published:** 2026-12-05 15:00 KST, https://bzantium.github.io/posts/gemini-decision-judge/ ; **Announced:** 2026-12-05 on LinkedIn, https://www.linkedin.com/feed/update/urn:li:share:7534910804567969792/
 
 ## Gate A
 
