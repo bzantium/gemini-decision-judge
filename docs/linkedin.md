@@ -21,7 +21,7 @@ Then the result I came for didn't show up. On calibration, the two judges tied.
 
 What did differ was steadiness. Ask Decision 1 the same thing twice and you get the same probabilities, to the last digit. Swap the two answers and it wavers only where it was unsure anyway, while Flash-Lite sometimes reverses with confidence. It also costs about a third as much.
 
-The day after the test, I started a side project where one model writes short explainers and another grades them, and the grader was lenient. That's when the question stopped being academic.
+The day after the test, I started a side project where one model grades another's writing, so this is now a question I have to answer for myself.
 
 The walls along the way, the numbers and the code to rerun them:
 📝 https://bzantium.github.io/posts/gemini-decision-judge/
